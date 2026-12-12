@@ -821,7 +821,7 @@ function open(id){
 }
 dlg.addEventListener('click',e=>{
  if(e.target===dlg||e.target.closest('[data-close]')){dlg.close();return}
- const sb=e.target.closest('[data-say]');if(sb){const id=dlg.dataset.pid,p=by[id];if(p&&!en()){playList(sb,[`audio/p_${id}.mp3?v=1`]);return}if(p){const x=E(p);say(sb,en()?[x.n+'.',x.c+'.',x.b,'What we can learn: '+x.le]:[p.name+'。',T(p.catch)+'。',p.body,'この人から学べること。'+p.learn])}return}
+ const sb=e.target.closest('[data-say]');if(sb){const id=dlg.dataset.pid,p=by[id];if(p&&!en()){playList(sb,[`audio/p_${id}.mp3?v=2`]);return}if(p){const x=E(p);say(sb,en()?[x.n+'.',x.c+'.',x.b,'What we can learn: '+x.le]:[p.name+'。',T(p.catch)+'。',p.body,'この人から学べること。'+p.learn])}return}
  const g=e.target.closest('[data-go]');if(g){open(g.dataset.go);return}
  const pp=e.target.closest('[data-poem]');if(pp){openPoem(pp.dataset.poem);return}
  const a=e.target.closest('[data-a]');
@@ -849,7 +849,7 @@ function openPoem(id){
  const prev=POEMS[(i+POEMS.length-1)%POEMS.length],next=POEMS[(i+1)%POEMS.length];
  dc.innerHTML=`<div style="--c:${col(p.g)}"><div class="dh"><div class="tt"><div class="kana">${nm(p)}</div><h3 id="dn">${m.t}</h3><div class="meta">${m.sub?m.sub+'　':''}${m.src}</div></div>${HAS.has(p.id)?`<img class="bust" src="${bust(p)}" alt="" width="384" height="384">`:`<span class="bust kjd" aria-hidden="true">${p.k}</span>`}<button class="x" data-close aria-label="${en()?'Close':'閉じる'}">×</button></div>
  <div class="db">${en()?`<p>${m.en}</p>`:''}
- ${AUD.has(id)?`<audio controls preload="none" src="audio/y_${id}.mp3?v=1" style="width:100%"></audio><p class="soon">${en()?'Narration: VOICEVOX:Aoyama Ryusei':'朗読：VOICEVOX:青山龍星'}</p>`:`<p class="soon">${en()?'Narration (VOICEVOX: Aoyama Ryusei) is coming soon.':'朗読（VOICEVOX:青山龍星）は準備中です。'}</p>`}
+ ${AUD.has(id)?`<audio controls preload="none" src="audio/y_${id}.mp3?v=2" style="width:100%"></audio><p class="soon">${en()?'Narration: VOICEVOX:Aoyama Ryusei':'朗読：VOICEVOX:青山龍星'}</p>`:`<p class="soon">${en()?'Narration (VOICEVOX: Aoyama Ryusei) is coming soon.':'朗読（VOICEVOX:青山龍星）は準備中です。'}</p>`}
  <div class="pv-wrap"><div class="pv" lang="ja">${esc(m.body)}</div></div>
  <p class="soon">${en()?'Text: Aozora Bunko (public domain). Scroll sideways to read.':'本文：青空文庫。縦書きです。横にスクロールして読めます。'}</p>
  <div class="rel"><button data-go="${p.id}">${fimg(p,34)}${en()?'About ':''}${nm(p)}${en()?'':'のページへ'}</button></div>
@@ -1053,9 +1053,9 @@ function tourFrom(btn,i){const c=COURSES[curC];if(i>=c.stops.length){sayStop();r
  const keep=sayBtn===btn;if(!keep)say(btn,[...intro,...stopText(c,i)],()=>tourFrom2(btn,i+1));else{sayQ=[...intro,...stopText(c,i)].map(READ);sayDone=()=>tourFrom2(btn,i+1);sayNext()}}
 function tourFrom2(btn,i){if(sayBtn!==btn)return;const c=COURSES[curC];if(i>=c.stops.length){sayQ=[en()?'That is the end of the tour. Enjoy your walk!':'案内は以上です。どうぞ、よいおさんぽを。'];sayDone=()=>sayStop();sayNext();return}tourFrom(btn,i)}
 cmeta.addEventListener('click',e=>{const b=e.target.closest('[data-say=course]');if(!b)return;if(sayBtn===b){sayStop();return}
- if(!en()){const c=COURSES[curC],n=c.stops.length,f=x=>`audio/c_${c.id}_${x}.mp3?v=1`;playList(b,[f('in'),...c.stops.map((_,i)=>f(String(i+1).padStart(2,'0'))),f('out')],k=>{const i=k-1;mapsvg.querySelectorAll('.pin').forEach(x=>x.classList.toggle('say-on',+x.dataset.i===i));if(i>=0&&i<n)pickStop(i,true)});return}
+ if(!en()){const c=COURSES[curC],n=c.stops.length,f=x=>`audio/c_${c.id}_${x}.mp3?v=2`;playList(b,[f('in'),...c.stops.map((_,i)=>f(String(i+1).padStart(2,'0'))),f('out')],k=>{const i=k-1;mapsvg.querySelectorAll('.pin').forEach(x=>x.classList.toggle('say-on',+x.dataset.i===i));if(i>=0&&i<n)pickStop(i,true)});return}
  tourFrom(b,0)});
-stops.addEventListener('click',e=>{const sb=e.target.closest('[data-say=stop]');if(sb){const i=+sb.closest('li').dataset.i;pickStop(i,false);if(!en()){const c=COURSES[curC];playList(sb,[`audio/c_${c.id}_${String(i+1).padStart(2,'0')}.mp3?v=1`]);return}say(sb,stopText(COURSES[curC],i));return}if(e.target.closest('a'))return;const l=e.target.closest('li');if(l)pickStop(+l.dataset.i,false)});
+stops.addEventListener('click',e=>{const sb=e.target.closest('[data-say=stop]');if(sb){const i=+sb.closest('li').dataset.i;pickStop(i,false);if(!en()){const c=COURSES[curC];playList(sb,[`audio/c_${c.id}_${String(i+1).padStart(2,'0')}.mp3?v=2`]);return}say(sb,stopText(COURSES[curC],i));return}if(e.target.closest('a'))return;const l=e.target.closest('li');if(l)pickStop(+l.dataset.i,false)});
 
 // ---- 投票（Supabase）。url と key（anon/publishable）を入れると動きます
 const SB={url:'',key:''};
