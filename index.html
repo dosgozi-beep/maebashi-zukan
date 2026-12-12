@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前橋図鑑</title>
+<meta name="claude:search" content="前橋ゆかりの先人12人を集めた人物図鑑。剣聖・藩主・初代市長・県令・製糸と農業の先駆者・終戦の首相・詩人たちを、カードと年表とクイズで紹介します。広瀬川と赤城山を描いた水と緑の色合いの、郷土の偉人事典・人物名鑑のようなページです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a19);--ink:light-dark(#14211f,#e6efec);--sub:light-dark(#4d5f5b,#a8bbb6);--line:light-dark(#d5e3df,#23403c);--card:light-dark(#f2f8f6,#11262a);--teal:light-dark(#0d5c58,#3fb3a5);--deep:#0b4744;--leaf:#a9d46b;--bu:#9c3d2a;--ma:#0d6c66;--it:#a47a12;--sh:#3a55a0;--mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;line-break:strict}
+h1,h2,h3,.kp{word-break:keep-all;overflow-wrap:anywhere;font-family:var(--mincho);line-height:1.2;margin:0}
+.ph{display:inline-block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden;min-height:min(78vh,640px);display:grid;align-items:end}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:48px;padding-bottom:40px;width:100%}
+.hero h1{font-size:clamp(44px,9vw,92px);font-weight:800;letter-spacing:.04em;white-space:nowrap;text-shadow:0 2px 24px rgba(0,30,28,.45)}
+.hero p{max-width:34em;margin:14px 0 0;font-size:17px;color:#e3f2ee;word-break:keep-all;overflow-wrap:anywhere}
+.hero .sub{font-family:var(--mincho);font-size:clamp(18px,2.6vw,24px);color:var(--leaf);margin:0 0 10px;word-break:keep-all}
+.hero nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero nav a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 18px;font-size:15px;background:rgba(11,71,68,.35);backdrop-filter:blur(4px)}
+.hero nav a:hover{background:rgba(255,255,255,.15)}
+.ripple{animation:flow 9s linear infinite}
+.ripple2{animation:flow 13s linear infinite reverse}
+@keyframes flow{to{transform:translateX(-120px)}}
+.sway{transform-origin:860px 120px;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(1.6deg)}}
+</style>
+<header class="hero">
+<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4744"/><stop offset=".55" stop-color="#2f8a7b"/><stop offset="1" stop-color="#9fd1b9"/></linearGradient>
+<linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3a6"/><stop offset="1" stop-color="#0b4744"/></linearGradient>
+</defs>
+<rect width="1200" height="640" fill="url(#sky)"/>
+<circle cx="980" cy="120" r="46" fill="#f4f9e9" opacity=".85"/>
+<path d="M0 330 C120 300 200 250 300 200 C360 170 400 150 450 160 C500 130 540 90 590 110 C640 80 680 95 720 130 C780 120 820 150 860 175 C930 200 1020 240 1200 300 L1200 420 L0 420Z" fill="#1f6b62" opacity=".75"/>
+<path d="M0 370 C160 340 260 320 380 300 C520 280 640 270 780 290 C920 305 1060 330 1200 350 L1200 460 L0 460Z" fill="#2d7d5a"/>
+<path d="M0 410 C200 395 420 380 640 388 C840 395 1020 405 1200 415 L1200 480 L0 480Z" fill="#5c9f4e"/>
+<path d="M-20 640 C180 560 360 520 560 505 C760 490 980 470 1220 440 L1220 640Z" fill="url(#riv)"/>
+<g stroke="#e9f6f1" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55">
+<g class="ripple"><path d="M140 600 h70 M300 570 h90 M520 545 h60 M700 530 h110 M900 500 h70 M1080 470 h80 M1240 520 h80"/></g>
+<g class="ripple2" opacity=".7"><path d="M60 625 h50 M420 590 h70 M640 575 h50 M820 552 h80 M1000 528 h60 M1180 500 h70"/></g>
+</g>
+<path d="M600 640 Q720 470 860 470 Q1000 470 1120 640" fill="none" stroke="#123f3b" stroke-width="10" opacity=".55"/>
+<g class="sway" fill="none" stroke="#c7e88f" stroke-width="2.2" stroke-linecap="round" opacity=".9">
+<path d="M880 60 C870 120 860 180 860 300"/>
+<path d="M880 70 C840 140 820 200 812 330 M884 80 C900 150 910 220 905 340 M876 90 C850 170 842 240 840 360 M886 100 C930 170 940 240 936 330 M870 110 C820 190 800 260 796 330 M890 120 C960 190 972 250 968 320"/>
+</g>
+<path d="M860 300 L866 470" stroke="#264f2c" stroke-width="10"/>
+</svg>
+<div class="wrap">
+<p class="sub">水と緑と詩のまち</p>
+<h1>前橋図鑑</h1>
+<p>剣聖から詩人まで。<wbr>前橋に生まれ、<wbr>前橋で学び、<wbr>前橋を形づくった先人12人を、<wbr>一人ずつ紹介します。</p>
+<nav><a href="#people">人物をみる</a><a href="#nenpyo">年表</a><a href="#sagasu">似た先人さがし</a><a href="#sanpo">ゆかりの地</a></nav>
+</div>
+</header>
+
+<style>
+#people{padding:56px 20px 24px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.head h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+.head p{margin:6px 0 0;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 16px;font-size:15px;word-break:keep-all}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:16px}
+.card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(13,92,88,.45)}
+.med{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--mincho);font-size:40px;font-weight:800;position:relative;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.med::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 110%,rgba(255,255,255,.14) 0 2px,transparent 2px 9px)}
+.med span{position:relative;z-index:1}
+.med img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:inherit}
+.card .nm{font-family:var(--mincho);font-weight:800;font-size:21px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.card .yr{font-size:13px;color:var(--sub);margin-top:2px}.nw{white-space:nowrap}
+.card .ct{font-size:14.5px;line-height:1.55;margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12.5px;line-height:1;padding:5px 9px;border-radius:999px;color:#fff;margin-inline-end:6px;vertical-align:2px}
+.g-bu{background:var(--bu)}.g-ma{background:var(--ma)}.g-it{background:var(--it)}.g-sh{background:var(--sh)}
+.note{font-size:13px;color:var(--sub);margin-top:14px}
+</style>
+<section id="people" class="wrap">
+<div class="head">
+<div><h2>12人の先人</h2><p>カードを押すと、<wbr>くわしい解説と<wbr>クイズが開きます。</p></div>
+<div class="chips" id="chips"></div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note">収録は1967年以前に亡くなった人に限っています（作品の著作権の保護期間が切れている人）。肖像はChatGPTで描いたイメージ画で、実際の顔を写したものではありません。</p>
+</section>
+
+<style>
+#nenpyo{background:var(--deep);color:#eaf6f2;padding:56px 0;margin-top:40px}
+#nenpyo h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+#nenpyo p.lead{color:#bfe0d7;margin:6px 0 24px;word-break:keep-all;overflow-wrap:anywhere}
+.tl{position:relative}
+.axis{position:relative;height:22px;margin-inline-start:var(--lab);font-size:12.5px;color:#9fd1c3}
+.axis span{position:absolute;transform:translateX(-50%)}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:38px}
+.row button{all:unset;cursor:pointer;font-family:var(--mincho);font-weight:600;font-size:15px;padding-inline-end:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row button:focus-visible{outline:2px solid var(--leaf)}
+.track{position:relative;height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px calc(100%/9))}
+.bar{position:absolute;top:0;height:14px;border-radius:7px;min-width:6px}
+.tl{--lab:8.5em}
+@media(max-width:600px){.tl{--lab:6.2em}.row button{font-size:13.5px}}
+</style>
+<section id="nenpyo">
+<div class="wrap">
+<h2>450年の年表</h2>
+<p class="lead">戦国の剣から、<wbr>明治の生糸、<wbr>昭和の終戦まで。<wbr>横の帯は、<wbr>その人が生きた年です。</p>
+<div class="tl" id="tl"></div>
+</div>
+</section>
+
+<style>
+#sagasu{padding:56px 20px}
+#sagasu .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){#sagasu .box{grid-template-columns:minmax(0,1fr)}}
+#sagasu h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+#sagasu label{display:block;margin:14px 0 8px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+#sagasu textarea{width:100%;min-height:132px;font:inherit;font-size:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.go{margin-top:12px;min-height:48px;padding:10px 26px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:16px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ex button{word-break:keep-all;overflow-wrap:anywhere;border:1px dashed var(--line);background:none;border-radius:10px;padding:8px 12px;font-size:14.5px;text-align:start;min-height:44px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;min-height:220px}
+.res .empty{color:var(--sub)}
+.res h3{font-size:26px;font-weight:800;margin:8px 0 4px}
+.res dl{margin:14px 0 0}.res dt{font-weight:700;color:var(--teal);margin-top:10px}.res dd{margin:2px 0 0}
+.res .open{margin-top:16px;min-height:44px;border:1px solid var(--teal);color:var(--teal);background:none;border-radius:999px;padding:8px 18px}
+</style>
+<section id="sagasu" class="wrap">
+<div class="box">
+<div>
+<h2>あなたに似た先人さがし</h2>
+<label for="q">いまの状況や、<wbr>これからやりたいことを<wbr>書いてください。<wbr>いちばん近い先人を<wbr>えらびます。</label>
+<textarea id="q" placeholder="例：地元のために、自分のお金や時間を使って何か始めたい"></textarea>
+<button class="go" id="go">さがす</button>
+<div class="ex" id="ex"></div>
+</div>
+<div class="res" id="res" aria-live="polite"><p class="empty">ここに結果が出ます。<wbr>入力した言葉と、<wbr>先人の生き方の<wbr>共通点も示します。</p></div>
+</div>
+</section>
+
+<style>
+#sanpo{background:var(--card);padding:56px 0;border-top:1px solid var(--line)}
+#sanpo h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+#sanpo .lead{color:var(--sub);margin:6px 0 22px;word-break:keep-all;overflow-wrap:anywhere}
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.spots li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.spots .pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin-top:4px}
+.spots b{font-family:var(--mincho);font-size:17px;word-break:keep-all;overflow-wrap:anywhere}
+.spots small{display:block;color:var(--sub);font-size:14px}
+</style>
+<section id="sanpo">
+<div class="wrap">
+<h2>ゆかりの地めぐり</h2>
+<p class="lead">前橋の街なかと<wbr>赤城のふもとで、<wbr>先人の足あとに<wbr>出会えます。<wbr>開館日や料金は<wbr>各施設でご確認ください。</p>
+<ul class="spots" id="spots"></ul>
+</div>
+</section>
+
+<style>
+footer{padding:48px 20px 64px;font-size:14px;color:var(--sub)}
+footer h2{font-size:22px;color:var(--ink);margin-bottom:10px}
+footer ul{padding-inline-start:1.2em;margin:8px 0}
+footer a{color:var(--teal)}
+</style>
+<footer class="wrap">
+<h2>この図鑑について</h2>
+<p>生没年と業績は、<wbr>前橋市・群馬県・群馬県立図書館・<wbr>群馬県立世界遺産センターなどの公開資料で<wbr>2026年12月に確かめました。<wbr>年はおおよそのものを「ごろ」と書いています。<wbr>詩の引用は、<wbr>1929年より前に発表され、<wbr>著作権の保護期間が切れた作品からです。</p>
+<ul>
+<li><a href="https://www.pref.gunma.jp/site/gunma-gaiyo/1056.html">群馬県「ぐんまの偉人」</a></li>
+<li><a href="https://www.library.pref.gunma.jp/">群馬県立図書館 人物関連資料リスト</a></li>
+<li><a href="https://www.maebashibungakukan.jp/">前橋文学館</a></li>
+<li><a href="https://worldheritage.pref.gunma.jp/">群馬県立世界遺産センター 紀要</a></li>
+</ul>
+</footer>
+
+<style>
+dialog{width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(6,30,28,.6);backdrop-filter:blur(3px)}
+.dh{position:relative;color:#fff;padding:28px 24px 22px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+.dh .med{width:96px;height:96px;font-size:46px;background:rgba(255,255,255,.16)!important}
+.dh h3{font-size:clamp(28px,5vw,38px);font-weight:800}
+.dh .kana{font-size:14px;opacity:.9}
+.dh .meta{font-size:14px;margin-top:6px;opacity:.95}
+.x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px}
+.db{padding:22px 24px 28px}
+.db .catch{font-family:var(--mincho);font-size:21px;font-weight:800;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 10px}
+.db h4{font-size:15px;color:var(--teal);margin:22px 0 8px}
+.life{list-style:none;padding:0;margin:0;border-inline-start:2px solid var(--line)}
+.life li{position:relative;padding:0 0 10px 18px}
+.life li::before{content:"";position:absolute;left:-7px;top:.6em;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px var(--bg)}
+blockquote{margin:0;padding:16px 18px;border-radius:14px;background:var(--card);font-family:var(--mincho);font-size:19px;line-height:1.7}
+blockquote small{display:block;font-family:inherit;font-size:13px;color:var(--sub);margin-top:6px}
+.qz button{display:block;width:100%;text-align:start;margin-top:8px;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.qz button.ok{background:#d9f0d2;border-color:#5aa04a;color:#183d12}
+.qz button.ng{background:#f8dcd6;border-color:#c0553e;color:#4a160b}
+.qz .msg{margin-top:8px;font-weight:700}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 14px;min-height:44px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.nav2 button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px}
+</style>
+<dialog id="dlg" aria-labelledby="dn"><div id="dc"></div></dialog>
+
+<script>
+{
+// 2026-12-12 Web裏取り：前橋市報道資料・群馬県「ぐんまの偉人」・群馬県立図書館資料リスト・群馬県立文書館・世界遺産センター紀要・前橋文学館ほか
+const G={bu:['武士と藩','--bu'],ma:['まちと国','--ma'],it:['糸と土','--it'],sh:['詩と言葉','--sh']};
+const P=[
+{id:'nobutsuna',k:'綱',name:'上泉伊勢守信綱',kana:'かみいずみ いせのかみ のぶつな',en:'Kamiizumi Nobutsuna',b:1508,d:1577,yr:'1508ごろ〜1577ごろ',era:'戦国',g:'bu',
+catch:'新陰流をひらいた|「剣聖」',
+body:'前橋市上泉町にあった上泉城で生まれたと伝わる、戦国時代の兵法家です。陰流・神道流・念流などを学び、陰流をもとに「新陰流」を大成しました。のちに諸国を旅して剣を広め、弟子の柳生宗厳（石舟斎）に受け継がれた新陰流は、いまも柳生新陰流として伝わっています。',
+life:['1508年ごろ　上泉城主の家に生まれたと伝わる','若いころ　いくつもの流派を学び、奥義をきわめる','長野氏に仕えたのち、諸国をめぐって新陰流を広める','柳生宗厳に新陰流を伝え、印可状を授ける','没年は1577年とする説が有力（ほかに諸説あり）'],
+quote:{t:'其上之儀ハ可寄真實之人候',r:'そのうえのぎは しんじつのひとに よるべくそうろう',s:'柳生石舟斎への印可状より。技の先は、まことの人柄しだい、と受けとめられています。'},
+tri:'稽古用の「袋竹刀」を考え出したとも伝えられます。上泉町では秋に「新陰流流祖祭」がひらかれ、受験生には印可状の一文を記した木札が配られたこともあります。',
+place:'上泉城跡・玉泉寺（上泉町）',learn:'技をみがくだけでなく、人としての誠実さを大切にすること。',
+kw:['剣','武道','スポーツ','部活','稽古','練習','極める','流派','師匠','弟子','教える','旅','修行','技','道'],
+quiz:['信綱が大成した剣術の流派は？',['新陰流','北辰一刀流','示現流'],0],rel:[]},
+{id:'tadakiyo',k:'清',name:'酒井忠清',kana:'さかい ただきよ',en:'Sakai Tadakiyo',b:1624,d:1681,yr:'1624〜1681',era:'江戸',g:'bu',
+catch:'前橋の藩主から、|幕府の大老へ',
+body:'前橋（当時は「厩橋」と書きました）の藩主で、4代将軍・徳川家綱のもとで老中、そして大老をつとめました。江戸城大手門の下馬札の近くに屋敷があったことから「下馬将軍」と呼ばれるほどの力を持ちました。強い権力をふるった人物として語られる一方、近年はその評価の見直しも進んでいます。',
+life:['1624年　江戸の酒井家屋敷で生まれる','1636年　厩橋藩の4代藩主となる','老中をへて大老に。将軍家綱の政治を支える','1681年　亡くなる。墓は前橋の龍海院にある'],
+tri:'将軍家綱は家臣の意見に「左様せい」と答えることが多く「左様せい様」と呼ばれました。その横で政治を動かしたのが忠清です。',
+place:'龍海院（紅雲町）酒井家の墓所',learn:'大きな組織を、裏方として長く動かしつづける力。',
+kw:['リーダー','組織','会社','政治','管理','調整','裏方','支える','上司','責任','権力','まとめる','仕事'],
+quiz:['忠清のあだ名は？',['下馬将軍','犬公方','鬼平'],0],rel:['naokatsu']},
+{id:'naokatsu',k:'克',name:'松平直克',kana:'まつだいら なおかつ',en:'Matsudaira Naokatsu',b:1840,d:1897,yr:'1840〜1897',era:'幕末',g:'bu',
+catch:'城を建て直し、|前橋に藩を|とりもどした殿さま',
+body:'江戸時代の中ごろ、前橋城は利根川の水害で傷み、1769年に廃城となって、藩の中心は武蔵国の川越へ移っていました。幕末、生糸の商いで豊かになった前橋の商人たちが帰還運動を起こし、寄付を集めて城の再建を支えます。1867年（慶応3年）、川越藩主の松平直克は再建された前橋城に入り、約100年ぶりに前橋へ藩がもどりました。',
+life:['川越藩主として、前橋城の再建を進める','1863年　前橋城の再建工事が始まる','幕府では政事総裁職もつとめる','1867年　前橋城に入り、前橋藩が復活','1869年　版籍奉還。藩の時代が終わりへ向かう'],
+tri:'前橋公園に残る土塁や砲台跡は、この幕末の前橋城の名残です。本丸があった場所には、いま群馬県庁が建っています。',
+place:'前橋公園・群馬県庁（前橋城跡）',learn:'みんなの願いを受け止めて、ふるさとに戻る決断をすること。',
+kw:['帰る','ふるさと','地元','戻る','再建','建て直す','復活','立て直し','Uターン','願い','期待','応える'],
+quiz:['前橋城の再建を支えたのは？',['生糸商人たちの寄付','金山の収入','外国からの借金'],0],rel:['zentaro','tadakiyo']},
+{id:'zentaro',k:'善',name:'下村善太郎',kana:'しもむら ぜんたろう',en:'Shimomura Zentaro',b:1827,d:1893,yr:'1827〜1893',era:'明治',g:'ma',
+catch:'生糸で富を築き、|まちに注いだ初代市長',
+body:'前橋本町の小間物屋に生まれました。若いころは家業を傾けたこともありましたが、23歳で八王子へ移って再出発し、生糸の商いで大きな成功をおさめます。前橋にもどると、県庁を前橋に移す運動に私財を投じ、鉄道の前橋延長にも力を尽くしました。1892年に市制がしかれると、初代前橋市長に選ばれます。',
+life:['1827年　前橋本町の小間物屋「三好善」の長男に生まれる','23歳ごろ　八王子の糸屋を頼り、新天地で再出発','生糸の大荷主となり、横浜との取引で成功','1876年　県庁が前橋へ。誘致運動を私財で支える','1892年　初代前橋市長。翌1893年に亡くなる'],
+tri:'前橋公園の桜は、善太郎が私費で吉野山から苗木を取り寄せて植えたのが始まりと伝わります。公園には銅像も建てられましたが、戦時中に供出されました。',
+place:'前橋公園（桜の名所）',learn:'失敗しても場所を変えてやり直し、得たものを地元に返すこと。',
+kw:['お金','起業','商売','ビジネス','失敗','やり直し','再出発','地元','寄付','まちづくり','投資','貢献','私財','成功'],
+quiz:['善太郎が富を築いた商いは？',['生糸','醤油','材木'],0],rel:['katori','naokatsu','hayami']},
+{id:'katori',k:'楫',name:'楫取素彦',kana:'かとり もとひこ',en:'Katori Motohiko',b:1829,d:1912,yr:'1829〜1912',era:'明治',g:'ma',
+catch:'群馬の土台をつくった|初代県令',
+body:'長州藩（今の山口県）の出身で、吉田松陰と深い縁がありました。妻は松陰の妹で、最初は寿、のちに文（美和子）です。1876年に群馬県令（今の知事）となり、県庁を前橋に移しました。産業、教育、文化財の保護に先がけて取り組み、近代群馬の基礎を築いた名県令とされています。',
+life:['1829年　長州・萩に藩医の次男として生まれる','吉田松陰の松下村塾にかかわる','1876年　群馬県令に就任。県庁が前橋の仮庁舎へ','1881年　県庁を前橋に置くことが正式に決まる','1884年　元老院議官へ転任。1912年に亡くなる'],
+tri:'転任のうわさが流れると、前橋の人々は留任運動を起こしました。大手町の高浜公園には、その功績をたたえる「前群馬県令楫取君功徳之碑」が残ります。',
+place:'前橋公園「楫取素彦と松陰の短刀」像',learn:'よその土地から来ても、その土地の未来に本気で尽くすこと。',
+kw:['教育','学校','先生','転勤','引っ越し','新しい土地','行政','公務員','文化','守る','基礎','土台','改革'],
+quiz:['楫取素彦の妻は、だれの妹？',['吉田松陰','坂本龍馬','勝海舟'],0],rel:['zentaro']},
+{id:'suzuki',k:'貫',name:'鈴木貫太郎',kana:'すずき かんたろう',en:'Suzuki Kantaro',b:1868,d:1948,yr:'1868〜1948',era:'昭和',g:'ma',
+catch:'前橋で育ち、|戦争を終わらせた首相',
+body:'今の大阪府堺市で生まれ、父が群馬県の職員になったため前橋に移りました。桃井小学校を卒業し、群馬県中学校（今の県立前橋高校）へ。海軍で連合艦隊司令長官などをつとめたのち、昭和天皇の侍従長になります。二・二六事件で銃撃されながら命をとりとめ、1945年4月、77歳で首相に。同年8月、ポツダム宣言を受け入れ、戦争を終わらせました。',
+life:['1868年　和泉（今の堺市）の陣屋で生まれる','少年時代　前橋へ。桃井小・群馬県中学校で学ぶ','1923年　海軍大将。のち連合艦隊司令長官・軍令部長','1929年　侍従長。1936年、二・二六事件で重傷を負う','1945年　首相として終戦へ。1948年に亡くなる'],
+tri:'前橋市には「前橋鈴木貫太郎顕彰会」があります。2025年には前橋市・野田市・堺市などが中心となり、大河ドラマ化をめざす会が発足しました。',
+place:'県立前橋高校（母校）・桃井小学校',learn:'つらい役目でも引き受け、最後に一番むずかしい決断をすること。',
+kw:['平和','戦争','終わらせる','決断','責任','引き受ける','年齢','高齢','難しい','覚悟','命','止める','和解'],
+quiz:['鈴木貫太郎が首相として行ったことは？',['ポツダム宣言の受け入れ','日露戦争の開戦','廃藩置県'],0],rel:[]},
+{id:'funatsu',k:'伝',name:'船津伝次平',kana:'ふなつ でんじべい',en:'Funatsu Denjibei',b:1832,d:1898,yr:'1832〜1898',era:'明治',g:'it',
+catch:'数学の目で|農業を変えた|明治の老農',
+body:'今の前橋市富士見町原之郷の旧家に生まれました。和算（日本の数学）の免許皆伝で、勘や目分量にたよっていた農作業に数理を取り入れます。赤城山のふもとの植林にも力を注ぎ、のちに駒場農学校で農場を任され、外国人教師と並んで日本の農業を学生に教えました。「明治の三老農」の一人に数えられます。',
+life:['1832年　勢多郡富士見村原之郷に生まれる','若くして名主に。寺子屋の師匠もつとめる','赤城山麓の植林事業に力を注ぐ','駒場農学校で農場を任され、学生に教える','1898年　亡くなる'],
+tri:'俳句もたしなみ、俳号は「冬扇」でした。静岡のイチゴの石垣栽培の指導者としても知られます。',
+place:'富士見地区・原之郷（生まれた土地）',learn:'昔からのやり方に、数字と工夫を足して良くしていくこと。',
+kw:['農業','畑','野菜','自然','数学','数字','データ','工夫','改善','効率','研究','田舎','木','植える'],
+quiz:['伝次平が農業に取り入れたのは？',['数理（数学）','蒸気機関','化学肥料の工場'],0],rel:['hayami']},
+{id:'hayami',k:'曹',name:'速水堅曹',kana:'はやみ けんそう',en:'Hayami Kenso',b:1839,d:1913,yr:'1839〜1913',era:'明治',g:'it',
+catch:'日本で最初の|器械製糸を|前橋で動かした人',
+body:'前橋藩士です。1870年、前橋藩はスイス人のミューラーを雇って藩営前橋製糸所をひらき、堅曹にヨーロッパの製糸技術を学ばせました。これが、1872年に開業した官営富岡製糸場より2年早い、日本で最初の器械製糸所です。堅曹はその後も生涯をかけて日本の製糸業の改良に取り組み、「日本製糸業の先覚」と呼ばれています。',
+life:['1839年　生まれる（のちに前橋藩士）','1870年　藩営前橋製糸所を開く（はじめ3釜、のち12釜）','1872年　官営富岡製糸場が開業（300釜）','明治期を通じて、製糸の改良と生糸の輸出に尽くす','1913年　亡くなる'],
+tri:'製糸所の跡は今の住吉町1丁目。敷島公園ばら園の中にある前橋市蚕糸記念館で、「糸のまち」前橋の歴史にふれられます。',
+place:'前橋市蚕糸記念館（敷島公園）',learn:'外国の新しい技術に、だれより先に飛びこむこと。',
+kw:['技術','エンジニア','ものづくり','工場','海外','外国','新しい','最初','挑戦','学ぶ','仕組み','機械','先駆け'],
+quiz:['藩営前橋製糸所は、富岡製糸場より何年早い？',['2年','10年','20年'],0],rel:['zentaro','funatsu']},
+{id:'bocho',k:'鳥',name:'山村暮鳥',kana:'やまむら ぼちょう',en:'Yamamura Bocho',b:1884,d:1924,yr:'1884〜1924',era:'大正',g:'sh',
+catch:'前橋の教会で|洗礼を受けた|「雲」の詩人',
+body:'今の高崎市棟高町の農家に生まれました。17歳のころ、前橋聖マッテア教会の英語夜学校を知り、往復七里の道を毎晩欠かさず通って、キリスト教の洗礼を受けます。伝道師として秋田、仙台、水戸などの教会につとめながら詩を書き、萩原朔太郎・室生犀星と「人魚詩社」をつくりました。1915年の詩集『聖三稜玻璃』は、日本で初の実験的な詩集として知られます。',
+life:['1884年　西群馬郡棟高村に生まれる','1899年ごろ　代用教員に。前橋聖マッテア教会の夜学に通い受洗','築地の聖三一神学校で学び、伝道師になる','1915年　朔太郎・犀星と雑誌『卓上噴水』。詩集『聖三稜玻璃』','1924年　亡くなる。翌年、詩集『雲』'],
+quote:{t:'おうい雲よ\nゆうゆうと\n馬鹿にのんきさうぢやないか',s:'「雲」より（詩集『雲』1925年）'},
+tri:'本名は土田八九十（つちだ はくじゅう）。前橋文学館の展示でも紹介されています。',
+place:'前橋聖マッテア教会・前橋文学館',learn:'学びたい気持ちを、毎晩の長い道のりで形にすること。',
+kw:['信仰','教会','キリスト','祈り','神','聖書','夜学','勉強','通う','雲','空','詩','書く','言葉','のんびり'],
+quiz:['暮鳥が洗礼を受けるきっかけになったのは？',['教会の英語夜学校','海外留学','軍隊生活'],0],rel:['sakutaro','kyojiro']},
+{id:'sakutaro',k:'朔',name:'萩原朔太郎',kana:'はぎわら さくたろう',en:'Hagiwara Sakutaro',b:1886,d:1942,yr:'1886〜1942',era:'大正・昭和',g:'sh',
+catch:'口語自由詩を|完成させた|「日本近代詩の父」',
+body:'前橋の医師の家に長男として生まれました。11月1日（朔日）生まれの長男なので「朔太郎」です。学校にはなじめず、マンドリンや写真に夢中になりながら詩を書きつづけました。1917年の第一詩集『月に吠える』で、ふだんの話し言葉による自由な詩（口語自由詩）を確立し、その後の日本の詩の流れを大きく変えました。',
+life:['1886年　前橋・北曲輪町の医師の家に生まれる','前橋中学のころから、短歌を文芸雑誌に投稿','1913年　北原白秋の雑誌『朱欒』に詩が載る','1917年『月に吠える』、1923年『青猫』','1942年　亡くなる。墓は前橋の政淳寺'],
+quote:{t:'広瀬川白く流れたり\n時さればみな幻想は消えゆかん。',s:'「広瀬川」より（『純情小曲集』1925年）。広瀬川のほとりに詩碑があります。'},
+tri:'生家の土蔵や書斎は広瀬川のほとりに移され、「萩原朔太郎記念館」として公開されています。命日の5月11日ごろには前橋で「朔太郎忌」がひらかれます。',
+place:'前橋文学館・萩原朔太郎記念館・広瀬川の詩碑',learn:'まわりになじめなくても、自分の感じ方を言葉にしつづけること。',
+kw:['詩','文学','言葉','書く','孤独','さみしい','なじめない','学校','不登校','音楽','ギター','写真','芸術','感性','川'],
+quiz:['朔太郎の第一詩集は？',['月に吠える','みだれ髪','道程'],0],rel:['bocho','kyojiro','banson']},
+{id:'kyojiro',k:'恭',name:'萩原恭次郎',kana:'はぎわら きょうじろう',en:'Hagiwara Kyojiro',b:1899,d:1938,yr:'1899〜1938',era:'大正・昭和',g:'sh',
+catch:'『死刑宣告』で|詩の形をこわした|前衛詩人',
+body:'勢多郡（今の前橋市）の農家に生まれました。前橋中学を卒業後、ダダイズムなどの前衛芸術に飛びこみ、1925年に詩集『死刑宣告』を出します。大胆な文字組みや版画を使ったこの本は、日本のアヴァンギャルド芸術の記念碑とされています。のちに前橋へもどり、農民の暮らしを題材にした詩を書きました。39歳の若さで亡くなっています。',
+life:['1899年　勢多郡（今の前橋市）に生まれる','旧制前橋中学を卒業','1923年　ダダの雑誌『赤と黒』の創刊に参加','1925年　詩集『死刑宣告』','1928年ごろ前橋へもどる。1938年に亡くなる'],
+tri:'血のつながりはありませんが、同じ前橋出身・同じ姓の朔太郎を兄のように慕っていました。',
+place:'前橋文学館・林倉寺（石倉町）',learn:'決まった形をこわして、新しい表現をつくること。',
+kw:['アート','デザイン','前衛','新しい表現','こわす','反抗','自由','若い','グラフィック','印刷','実験','個性','とがる'],
+quiz:['恭次郎の代表的な詩集は？',['死刑宣告','月に吠える','雲'],0],rel:['sakutaro','bocho']},
+{id:'banson',k:'晩',name:'平井晩村',kana:'ひらい ばんそん',en:'Hirai Banson',b:1884,d:1919,yr:'1884〜1919',era:'明治・大正',g:'sh',
+catch:'民謡詩から|少年小説まで書いた|前橋の詩人',
+body:'前橋に生まれた詩人・作家です。豊かな表現力で、民謡風の詩、少年少女小説、歴史小説など、はば広い分野で活躍しました。前橋は朔太郎をはじめ、晩村、高橋元吉、萩原恭次郎など多くの詩人を生み、「近代詩のふるさと」と呼ばれます。晩村は、その早い時期を担った一人です。',
+life:['1884年　前橋に生まれる','民謡詩・少年少女小説・歴史小説を発表','1919年　亡くなる。同じ年に詩集『麦笛』','2024年　前橋文学館で生誕140年記念展'],
+tri:'前橋文学館の近代文学展示室で、晩村の資料にふれることができます。',
+place:'前橋文学館（千代田町）',learn:'ひとつに決めず、書きたいものを幅広く書いてみること。',
+kw:['小説','物語','子ども','歌','民謡','歴史','幅広い','いろいろ','作家','書く','本'],
+quiz:['晩村が活躍した分野ではないものは？',['映画監督','民謡詩','少年少女小説'],0],rel:['sakutaro']}
+];
+const W=t=>t.split('|').join('<wbr>'),T=t=>t.replace(/\|/g,'');
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=g=>`var(${G[g][1]})`;
+const med=p=>`<div class="med" style="background:${col(p.g)}"><span>${p.k}</span><img src="img/${p.id}.webp?v=1" alt="" loading="lazy" onerror="this.remove()"></div>`;
+const tag=g=>`<span class="tag g-${g}">${G[g][0]}</span>`;
+
+// filter + grid
+let cur='all';
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+const opts=[['all','すべて'],...Object.entries(G).map(([k,v])=>[k,v[0]])];
+function drawChips(){chips.innerHTML=opts.map(([k,l])=>`<button data-g="${k}" aria-pressed="${k===cur}">${l}</button>`).join('')}
+function drawGrid(){grid.innerHTML=P.filter(p=>cur==='all'||p.g===cur).map(p=>`<button class="card" data-id="${p.id}">${med(p)}<div>${tag(p.g)}<div class="nm" style="margin-top:6px">${p.name}</div><div class="yr"><span class="nw">${p.era}</span>　<span class="nw">${p.yr}</span></div><div class="ct">${W(p.catch)}</div></div></button>`).join('')}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;drawChips();drawGrid()});
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id)});
+drawChips();drawGrid();
+
+// dialog
+const dlg=document.getElementById('dlg'),dc=document.getElementById('dc');
+function open(id){
+ const p=by[id];if(!p)return;const i=P.indexOf(p);
+ const prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];
+ const q=p.quote?`<h4>ことば</h4><blockquote>${esc(p.quote.t).replace(/\n/g,'<br>')}${p.quote.r?`<small>${p.quote.r}</small>`:''}<small>${p.quote.s}</small></blockquote>`:'';
+ const rel=p.rel.length?`<h4>つながる人</h4><div class="rel">${p.rel.map(r=>`<button data-go="${r}">${by[r].name}</button>`).join('')}</div>`:'';
+ dc.innerHTML=`<div class="dh" style="background:${col(p.g)}">${med(p)}<div><div class="kana">${p.kana}</div><h3 id="dn">${p.name}</h3><div class="meta"><span class="nw">${p.en}</span>　<span class="nw">${p.yr}</span>　<span class="nw">${p.era}</span></div></div><button class="x" data-close aria-label="閉じる">×</button></div>
+ <div class="db"><p class="catch">${W(p.catch)}</p><p>${p.body}</p>
+ <h4>あゆみ</h4><ul class="life">${p.life.map(l=>`<li>${l}</li>`).join('')}</ul>${q}
+ <h4>豆知識</h4><p>${p.tri}</p>
+ <h4>ゆかりの地</h4><p>${p.place}</p>
+ <h4>この人から学べること</h4><p>${p.learn}</p>
+ <h4>クイズ</h4><div class="qz"><p style="margin:0">${p.quiz[0]}</p>${shuffle(p.quiz[1].map((c,j)=>[c,j])).map(([c,j])=>`<button data-a="${j}">${c}</button>`).join('')}<div class="msg" aria-live="polite"></div></div>
+ ${rel}
+ <div class="nav2"><button data-go="${prev.id}">← ${prev.name}</button><button data-go="${next.id}">${next.name} →</button></div></div>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dc.parentElement.scrollTop=0;
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+dlg.addEventListener('click',e=>{
+ if(e.target===dlg||e.target.closest('[data-close]')){dlg.close();return}
+ const g=e.target.closest('[data-go]');if(g){open(g.dataset.go);return}
+ const a=e.target.closest('[data-a]');
+ if(a){const box=a.parentElement;if(box.dataset.done)return;box.dataset.done=1;const ok=a.dataset.a==='0';a.classList.add(ok?'ok':'ng');if(!ok)box.querySelector('[data-a="0"]').classList.add('ok');box.querySelector('.msg').textContent=ok?'正解です！':'おしい！ 緑の答えが正解です。'}
+});
+dlg.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+
+// timeline
+const tl=document.getElementById('tl'),y0=1500,y1=1950,sp=y1-y0;
+const ticks=[1500,1600,1700,1800,1900];
+tl.innerHTML=`<div class="axis">${ticks.map(t=>`<span style="left:${(t-y0)/sp*100}%">${t}</span>`).join('')}</div>`+
+ [...P].sort((a,b)=>a.b-b.b).map(p=>`<div class="row"><button data-id="${p.id}">${p.name.replace('上泉伊勢守信綱','上泉信綱')}</button><div class="track"><div class="bar" title="${p.yr}" style="left:${(p.b-y0)/sp*100}%;width:${(p.d-p.b)/sp*100}%;background:${col(p.g)};box-shadow:0 0 0 1px rgba(255,255,255,.35)"></div></div></div>`).join('');
+tl.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
+
+// matcher
+const exs=['地元のために、自分のお金や時間を使って何か始めたい','学校になじめないけれど、言葉や音楽で表現したい','新しい技術を海外から学んで、ものづくりに生かしたい','部活の技をきわめて、後輩に教えられるようになりたい'];
+const ex=document.getElementById('ex'),qi=document.getElementById('q'),res=document.getElementById('res');
+ex.innerHTML=exs.map(s=>`<button>${s.replace(/、/g,'、<wbr>')}</button>`).join('');
+ex.addEventListener('click',e=>{const b=e.target.closest('button');if(b){qi.value=b.textContent;run()}});
+document.getElementById('go').addEventListener('click',run);
+function run(){
+ const t=qi.value.trim();
+ if(!t){res.innerHTML='<p class="empty">まず、ひとこと書いてみてください。</p>';return}
+ let best=null,bs=-1,hits=[];
+ for(const p of P){const h=p.kw.filter(k=>t.includes(k));const s=h.reduce((a,k)=>a+k.length,0);if(s>bs){bs=s;best=p;hits=h}}
+ if(bs<=0){best=P[[...t].reduce((a,c)=>a+c.charCodeAt(0),0)%P.length];hits=[]}
+ res.innerHTML=`<div style="display:flex;gap:14px;align-items:center">${med(best)}<div>${tag(best.g)}<h3>${best.name}</h3><div class="yr" style="color:var(--sub);font-size:14px">${best.yr}</div></div></div>
+ <dl><dt>共通点</dt><dd>${hits.length?`あなたの言葉「${hits.map(esc).join('」「')}」は、${best.name}の生き方に重なります。${T(best.catch)}。`:`はっきり重なる言葉は見つかりませんでしたが、${best.name}の歩みにヒントがあるかもしれません。${T(best.catch)}。`}</dd>
+ <dt>学べること</dt><dd>${best.learn}</dd></dl>
+ <button class="open" data-id="${best.id}">${best.name}のページを開く</button>`;
+}
+res.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
+
+// spots
+document.getElementById('spots').innerHTML=P.map(p=>`<li><span class="pin" style="background:${col(p.g)}"></span><div><b>${p.place}</b><small>${p.name}</small></div></li>`).join('');
+
+if(location.hash&&by[location.hash.slice(1)])open(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
