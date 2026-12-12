@@ -4,8 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>前橋図鑑</title>
-<meta name="claude:search" content="前橋ゆかりの先人12人を集めた人物図鑑。剣聖・藩主・初代市長・県令・製糸と農業の先駆者・終戦の首相・詩人たちを、水彩の肖像カード、先人どうしのつながり図、ゆかりの地をめぐるさんぽマップ、年表とクイズで紹介します。広瀬川と赤城山の水彩画を背景にした、詩集のように上品な郷土の偉人事典です。">
-<meta name="description" content="水と緑と詩のまち・前橋ゆかりの先人12人を、水彩の肖像と年表とクイズで紹介する図鑑。">
+<meta name="claude:search" content="前橋ゆかりの先人18人（Vol.1・Vol.2）を集めた人物図鑑。剣聖・藩主・初代市長・県令・製糸と農業の先駆者・助産師・終戦の首相・詩人たちを、水彩の肖像カード、つながり図、出来事入りの年表、朔太郎と暮鳥の詩の全文、5問の似た先人診断、さんぽマップ、投票、印刷用カードPDFで紹介します。日本語と英語に切り替えられる、詩集のように上品な郷土の偉人事典です。">
+<meta name="description" content="水と緑と詩のまち・前橋ゆかりの先人18人を、水彩の肖像・年表・詩・診断・さんぽマップで紹介する図鑑。英語版もあります。">
+<link rel="canonical" href="https://dosgozi-beep.github.io/maebashi-zukan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="前橋図鑑">
+<meta property="og:title" content="前橋図鑑 ― 水と緑と詩のまちの先人たち">
+<meta property="og:description" content="剣聖から詩人まで。前橋ゆかりの先人18人の図鑑。あなたに似た先人診断、詩の全文、さんぽマップも。">
+<meta property="og:url" content="https://dosgozi-beep.github.io/maebashi-zukan/">
+<meta property="og:image" content="https://dosgozi-beep.github.io/maebashi-zukan/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dosgozi-beep.github.io/maebashi-zukan/og.jpg">
+<link rel="alternate" hreflang="en" href="https://dosgozi-beep.github.io/maebashi-zukan/?lang=en"><link rel="alternate" hreflang="ja" href="https://dosgozi-beep.github.io/maebashi-zukan/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -23,10 +35,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
 .sec-h{display:flex;align-items:center;gap:14px;margin-bottom:8px}.sec-h img{width:64px;height:64px;flex:none}.sec-h h2{font-size:clamp(30px,4.6vw,46px)}
 .lead{color:var(--sub);margin:4px 0 26px;word-break:keep-all;overflow-wrap:anywhere}
+.lang{position:fixed;top:12px;inset-inline-end:12px;z-index:50;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid rgba(12,90,85,.3);background:rgba(255,255,255,.86);color:#0c5a55;font-weight:700;font-size:14px;backdrop-filter:blur(6px);box-shadow:0 6px 18px -10px rgba(0,0,0,.4)}
+.kj{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:var(--c);color:#fff;font-family:var(--mincho);font-weight:800;line-height:1}
+.soon{font-size:13px;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<button class="lang" id="lang" type="button">English</button>
 
 <style>
 .hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:center;overflow:hidden;background:#cfe3d6}
@@ -52,13 +68,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="hero" id="top">
 <img src="img/hero.webp?v=1" alt="柳の並木が続く広瀬川と、遠くの赤城山を描いた水彩画" width="1536" height="1024" fetchpriority="high">
 <div class="wrap in">
-<div class="tate">広瀬川白く流れたり<small>萩原朔太郎「広瀬川」</small></div>
+<div class="tate" lang="ja">廣瀬川白く流れたり<small>萩原朔太郎「廣瀬川」</small></div>
 <div>
-<p class="sub">水と緑と詩のまち</p>
-<h1>前橋図鑑</h1>
-<p class="d">剣聖から詩人まで。<wbr>前橋に生まれ、<wbr>前橋で学び、<wbr>前橋を形づくった<wbr>先人たちの物語。</p>
-<div class="stats"><div><b>12</b>人の先人</div><div><b>450</b>年の歴史</div><div><b>4</b>つの分野</div></div>
-<div class="cta"><a href="#people">図鑑をひらく</a><a href="#sanpo">さんぽマップ</a><a href="#tsunagari">つながり</a><a href="#nenpyo">年表</a></div>
+<p class="sub" data-en="A city of water, green and poetry">水と緑と詩のまち</p>
+<h1 data-en="Maebashi&#8203;<small style=&quot;display:block;font-size:.42em;letter-spacing:.02em&quot;>Zukan — Pioneers</small>">前橋図鑑</h1>
+<p class="d" data-en="From a sword saint to poets — the people who were born, studied and built the city of Maebashi.">剣聖から詩人まで。<wbr>前橋に生まれ、<wbr>前橋で学び、<wbr>前橋を形づくった<wbr>先人たちの物語。</p>
+<div class="stats"><div><b>18</b><span data-en="pioneers">人の先人</span></div><div><b>450</b><span data-en="years of history">年の歴史</span></div><div><b>8</b><span data-en="poems in full">編の詩</span></div></div>
+<div class="cta"><a href="#people" data-en="Open the guide">図鑑をひらく</a><a href="#shindan" data-en="Quiz: who are you?">似た先人診断</a><a href="#shi" data-en="Poems">詩</a><a href="#sanpo" data-en="Walking map">さんぽマップ</a><a href="#tsunagari" data-en="Connections">つながり</a><a href="#nenpyo" data-en="Timeline">年表</a></div>
 </div>
 </div>
 </header>
@@ -89,16 +105,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card:hover::after{transform:translateX(120%)}
 .nw{white-space:nowrap}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.card{border-radius:18px;padding-bottom:14px}.card .pic{height:150px}.card .pic::before{width:132px;height:132px;top:14px}.card .pic img{width:146px;height:146px}.card .tx{padding:8px 12px 0}.card .kn{display:none}.card .nm{font-size:17.5px}.card .yr{font-size:12px;margin-top:4px}.card .ct{font-size:13px;line-height:1.55}.card .gi{width:30px;height:30px;top:6px;right:6px}.card .no{font-size:12px;left:10px;top:8px}}
+.chips .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+.card .new{font-style:normal;font-size:11px;background:var(--teal);color:#fff;border-radius:999px;padding:2px 7px;margin-inline-start:4px;vertical-align:1px}
+.card .kjb{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:196px;height:196px;display:grid;place-items:center;font-family:var(--mincho);font-weight:800;font-size:104px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.25);line-height:1}
+@media(max-width:600px){.card .kjb{top:14px;width:132px;height:132px;font-size:70px}}
 .note{font-size:13px;color:var(--sub);margin-top:18px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
 <section id="people" class="wrap">
 <div class="bar">
-<div><div class="sec-h"><img src="img/ic-willow.webp?v=1" alt="" width="128" height="128"><h2>12人の先人</h2></div><p class="lead" style="margin-bottom:0">カードを押すと、<wbr>くわしい解説と<wbr>クイズが開きます。</p></div>
+<div><div class="sec-h"><img src="img/ic-willow.webp?v=1" alt="" width="128" height="128"><h2 data-en="18 pioneers">18人の先人</h2></div><p class="lead" style="margin-bottom:0" data-en="Tap a card to read the story and try a quiz. Vol.2 adds six more people.">カードを押すと、<wbr>くわしい解説と<wbr>クイズが開きます。<wbr>Vol.2で6人が加わりました。</p></div>
 <div class="chips" id="chips"></div>
 </div>
 <div class="grid" id="grid"></div>
-<p class="note">収録は1967年以前に亡くなった人に限っています（作品の著作権の保護期間が切れている人）。肖像はChatGPTで描いたイメージ画で、実際の顔を写したものではありません。</p>
+<p class="note" data-en="Only people who died in or before 1967 are included. Portraits are imagined illustrations made with ChatGPT, not real likenesses. Vol.2 people show a crest with one character of their name until their portraits are ready.">収録は1967年以前に亡くなった人に限っています（作品の著作権の保護期間が切れている人）。肖像はChatGPTで描いたイメージ画で、実際の顔を写したものではありません。Vol.2の6人は、肖像ができるまで名前の一字の紋章で表示しています。</p>
 </section>
 
 <style>
@@ -113,7 +133,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tg-fig .spoke{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 6}
 .tg-fig .nd{cursor:pointer}
 .tg-fig .nd circle.ring{fill:var(--c);transition:r .25s}
-.tg-fig .nd text{font-family:var(--mincho);font-weight:700;font-size:17px;fill:var(--ink);text-anchor:middle}
+.tg-fig .nd text.lb{font-family:var(--mincho);font-weight:700;font-size:21px;fill:var(--ink)}
+.tg-fig .nd text.kjt{font-family:var(--mincho);font-weight:800;font-size:40px;fill:#fff;text-anchor:middle;dominant-baseline:central}
 .tg-fig.focus .nd.dim{opacity:.35}
 .tg-fig .nd:focus-visible circle.ring{stroke:var(--leaf);stroke-width:5}
 .tg-fig .badge circle{fill:var(--paper);stroke:var(--teal);stroke-width:2}
@@ -121,7 +142,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tg-fig .cbg{fill:light-dark(#e3efe0,#16342c)}
 .tg-fig .center text{font-family:var(--mincho);font-weight:800;font-size:26px;fill:#0b3f3b;text-anchor:middle;dominant-baseline:central}
 .tg-hint{font-size:13px;color:var(--sub);margin:8px 4px 0}
-@media(max-width:600px){.tg-fig .nd text{font-size:30px}.tg-fig .badge circle{r:20px}.tg-fig .badge text{font-size:20px}}
+@media(max-width:600px){.tg-fig .nd text.lb{display:none}.tg-fig .nd circle.ring{r:46px}.tg-fig .badge circle{r:21px}.tg-fig .badge text{font-size:21px}}
+.tg-cap{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;margin:10px 4px 0}.tg-cap b{font-family:var(--mincho);font-size:18px}.tg-cap button{min-height:40px;border-radius:999px;border:1px solid var(--teal);background:none;color:var(--teal);padding:4px 14px;font-weight:700}
 .rels{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .rels li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .rels li.on{border-color:var(--teal);box-shadow:0 10px 24px -16px var(--teal)}
@@ -131,10 +153,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rels .who{display:flex;gap:4px;margin-top:6px}.rels .who img{width:30px;height:30px;border-radius:50%;background:var(--c)}
 </style>
 <section id="tsunagari" class="wrap">
-<div class="sec-h"><img src="img/ic-sh.webp?v=1" alt="" width="128" height="128"><h2>先人のつながり</h2></div>
-<p class="lead">同じ時代を生きた仲間、<wbr>同じ城や学校、<wbr>同じ生糸。<wbr>肖像を押すと、<wbr>その人のつながりが光ります。</p>
+<div class="sec-h"><img src="img/ic-sh.webp?v=1" alt="" width="128" height="128"><h2 data-en="Connections">先人のつながり</h2></div>
+<p class="lead" data-en="Friends of the same age, the same castle or school, the same silk. Tap a portrait to light up its connections.">同じ時代を生きた仲間、<wbr>同じ城や学校、<wbr>同じ生糸。<wbr>肖像を押すと、<wbr>その人のつながりが光ります。</p>
 <div class="tg">
-<div><div class="tg-fig" id="tgfig"><svg id="tgsvg" viewBox="0 0 800 800" role="img" aria-label="12人の先人のつながりを表した図"></svg></div><p class="tg-hint">図の番号は、説明の番号と対応しています。肖像をもう一度押すと元に戻ります。</p></div>
+<div><div class="tg-fig" id="tgfig"><svg id="tgsvg" viewBox="0 0 1000 1000" role="img" aria-label="18人の先人のつながりを表した図"></svg></div><div class="tg-cap" id="tgcap" aria-live="polite"></div><p class="tg-hint" data-en="Numbers in the diagram match the list. Tap the portrait again to reset.">図の番号は、説明の番号と対応しています。肖像をもう一度押すと元に戻ります。</p></div>
 <ol class="rels" id="rels"></ol>
 </div>
 </section>
@@ -155,49 +177,89 @@ button{font:inherit;color:inherit;cursor:pointer}
 .row button:focus-visible{outline:2px solid var(--leaf)}
 .track{position:relative;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 1px,transparent 1px calc(100%/4.5))}
 .bar2{position:absolute;top:0;height:12px;border-radius:6px;min-width:8px;box-shadow:0 0 14px var(--c);background:var(--c)}
-@media(max-width:600px){.tl{--lab:6.6em;padding:14px 10px 6px}.row button{font-size:13px}.row button img{display:none}}
+.evrow .evl{font-family:var(--mincho);font-weight:700;font-size:15px;color:#f3d9a0}
+.evrow .track{height:22px;background:none;border-top:1px dashed rgba(255,255,255,.25)}
+.evd{all:unset;position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg);background:#f3d9a0;cursor:pointer;box-shadow:0 0 10px #f3d9a0}
+.evd.on,.evd:focus-visible{background:#fff;outline:2px solid var(--leaf)}
+.evs{list-style:none;padding:0;margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px 18px;font-size:14px}
+.evs li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer}
+.evs li b{color:#f3d9a0;font-family:var(--mincho)}
+.evs li.on{background:rgba(243,217,160,.16)}
+.row button .kj{background:var(--c)}
+@media(max-width:600px){.tl{--lab:6.6em;padding:14px 10px 6px}.row button{font-size:13px}.row button img,.row button .kj{display:none}}
 </style>
 <section id="nenpyo">
 <img src="img/night.webp?v=1" alt="" loading="lazy" width="1536" height="988">
 <div class="wrap">
-<div class="sec-h"><img src="img/ic-akagi.webp?v=1" alt="" width="128" height="128"><h2>450年の年表</h2></div>
-<p class="lead">戦国の剣から、<wbr>明治の生糸、<wbr>昭和の終戦まで。<wbr>光の帯は、<wbr>その人が生きた年です。</p>
+<div class="sec-h"><img src="img/ic-akagi.webp?v=1" alt="" width="128" height="128"><h2 data-en="450 years">450年の年表</h2></div>
+<p class="lead" data-en="From Sengoku swords to Meiji silk and the end of the war in Showa. Each glowing bar is a lifetime; gold diamonds are events in Maebashi.">戦国の剣から、<wbr>明治の生糸、<wbr>昭和の終戦まで。<wbr>光の帯は、<wbr>その人が生きた年。<wbr>金のひし形は、<wbr>前橋の出来事です。</p>
 <div class="tl" id="tl"></div>
 </div>
 </section>
 
+
 <style>
-#sagasu{padding-block:72px}
-#sagasu .box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:stretch}
-@media(max-width:820px){#sagasu .box{grid-template-columns:minmax(0,1fr)}}
-#sagasu label{display:block;margin:6px 0 10px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
-#sagasu textarea{width:100%;min-height:140px;font:inherit;font-size:16px;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
-.go{margin-top:12px;min-height:50px;padding:10px 30px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 22px -12px var(--teal)}
-.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.ex button{border:1px dashed var(--line);background:none;border-radius:12px;padding:8px 12px;font-size:14.5px;text-align:start;min-height:44px;word-break:keep-all;overflow-wrap:anywhere}
-.res{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:260px;overflow:hidden}
-.res .empty{color:var(--sub);display:grid;place-items:center;text-align:center;height:100%;min-height:210px;word-break:keep-all}
-.res .empty img{width:120px;height:120px;opacity:.85;margin:0 auto 8px}
-.res .top{display:flex;gap:16px;align-items:center}
-.res .top .pp{width:120px;height:120px;flex:none;border-radius:50%;background:var(--c);overflow:hidden}
-.res .top .pp img{width:120px;height:120px}
-.res h3{font-size:28px;margin:6px 0 2px}
-.res dl{margin:16px 0 0}.res dt{font-weight:700;color:var(--teal);margin-top:12px}.res dd{margin:2px 0 0}
-.res .open{margin-top:16px;min-height:44px;border:1px solid var(--teal);color:var(--teal);background:none;border-radius:999px;padding:8px 18px}
-.tag{display:inline-block;font-size:12.5px;line-height:1;padding:5px 10px;border-radius:999px;color:#fff;background:var(--c)}
+#shi{padding-block:72px;background:linear-gradient(180deg,var(--bg),light-dark(#eaf2ec,#0e2320))}
+.poems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.poem{position:relative;text-align:start;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;min-height:190px;display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s}
+.poem:hover{transform:translateY(-3px);box-shadow:0 18px 32px -22px rgba(10,61,58,.6)}
+.poem .pt{font-family:var(--mincho);font-weight:800;font-size:24px;line-height:1.3}
+.poem .ps{font-size:13px;color:var(--sub)}
+.poem .pl{font-family:var(--mincho);font-size:16px;line-height:1.7;color:var(--ink);margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.poem .who{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:var(--c)}
+.poem .au{font-size:12.5px;color:var(--teal);font-weight:700}
+.pv{writing-mode:vertical-rl;font-family:var(--mincho);font-size:20px;line-height:2.1;letter-spacing:.08em;max-height:min(62vh,560px);overflow-x:auto;padding:6px 4px;margin:0 auto;white-space:pre-wrap}
+.pv-wrap{overflow-x:auto;direction:rtl;padding-bottom:8px}.pv-wrap>*{direction:ltr}
+.poem-play{display:inline-flex;align-items:center;gap:8px;min-height:46px;border-radius:999px;border:1px solid var(--teal);background:none;color:var(--teal);font-weight:700;padding:6px 18px;margin-top:10px}
 </style>
-<section id="sagasu" class="wrap">
-<div class="box">
-<div>
-<div class="sec-h"><img src="img/ic-sh.webp?v=1" alt="" width="128" height="128"><h2>似た先人さがし</h2></div>
-<label for="q">いまの状況や、<wbr>これからやりたいことを<wbr>書いてください。<wbr>いちばん近い先人を<wbr>えらびます。</label>
-<textarea id="q" placeholder="例：地元のために、自分のお金や時間を使って何か始めたい"></textarea>
-<button class="go" id="go">さがす</button>
-<div class="ex" id="ex"></div>
-</div>
-<div class="res" id="res" aria-live="polite"><div class="empty"><div><img src="img/ic-akagi.webp?v=1" alt="" width="128" height="128">ここに結果が出ます。<br>あなたの言葉と、<wbr>先人の生き方の<wbr>共通点も示します。</div></div></div>
+<section id="shi">
+<div class="wrap">
+<div class="sec-h"><img src="img/ic-sh.webp?v=1" alt="" width="128" height="128"><h2 data-en="Poems of Maebashi">前橋の詩</h2></div>
+<p class="lead" data-en="Full texts of poems by Hagiwara Sakutaro and Yamamura Bocho, from Aozora Bunko (public domain).">萩原朔太郎と山村暮鳥の詩を、<wbr>青空文庫の本文で<wbr>全文掲載しています。<wbr>どちらも著作権の<wbr>保護期間が終わった作品です。</p>
+<div class="poems" id="poems"></div>
 </div>
 </section>
+
+
+<style>
+#shindan{padding-block:72px}
+.sd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.sd{grid-template-columns:minmax(0,1fr)}}
+.sd-q{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:24px}
+.sd-prog{display:flex;gap:6px;margin-bottom:14px}.sd-prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}.sd-prog i.on{background:var(--teal)}
+.sd-q h3{font-size:clamp(21px,3vw,26px);line-height:1.4;margin:4px 0 16px}
+.sd-q .n{font-size:13px;color:var(--sub)}
+.sd-opts{display:grid;gap:10px}
+.sd-opts button{min-height:52px;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 16px;font-size:16px;transition:border-color .2s,transform .15s}
+.sd-opts button:hover{border-color:var(--teal);transform:translateX(3px)}
+.sd-back{margin-top:12px;background:none;border:0;color:var(--sub);text-decoration:underline;min-height:40px}
+.sd-res{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:24px;min-height:300px;overflow:hidden}
+.sd-res .empty{color:var(--sub);text-align:center;display:grid;place-items:center;min-height:250px}
+.sd-res .empty img{width:120px;height:120px;margin:0 auto 8px}
+.sd-top{display:flex;gap:16px;align-items:center}
+.sd-top .pp{width:140px;height:140px;flex:none;border-radius:50%;background:var(--c);overflow:hidden;display:grid;place-items:center;color:#fff;font-family:var(--mincho);font-size:60px;font-weight:800}
+.sd-top .pp img{width:140px;height:140px}
+.sd-res h3{font-size:30px;margin:6px 0 2px}
+.sd-res dl{margin:16px 0 0}.sd-res dt{font-weight:700;color:var(--teal);margin-top:12px}.sd-res dd{margin:2px 0 0}
+.sd-also{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sd-also button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;border-radius:999px;padding:4px 14px 4px 4px;min-height:44px}
+.sd-also img,.sd-also .kj{width:34px;height:34px;border-radius:50%;background:var(--c)}
+.sd-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sd-btns button{min-height:46px;border-radius:999px;padding:8px 18px;font-weight:700}
+.sd-btns .p{background:var(--teal);color:#fff;border:0}.sd-btns .s{background:none;border:1px solid var(--teal);color:var(--teal)}
+.kj{display:grid;place-items:center;color:#fff;font-family:var(--mincho);font-weight:800}
+</style>
+<section id="shindan" class="wrap">
+<div class="sd">
+<div>
+<div class="sec-h"><img src="img/ic-akagi.webp?v=1" alt="" width="128" height="128"><h2 data-en="Which pioneer are you?">あなたに似た先人診断</h2></div>
+<p class="lead" data-en="Answer five quick questions to find the Maebashi pioneer closest to you.">5つの質問に答えると、<wbr>あなたにいちばん近い<wbr>前橋の先人がわかります。</p>
+<div class="sd-q" id="sdq"></div>
+</div>
+<div class="sd-res" id="sdres" aria-live="polite"></div>
+</div>
+</section>
+
 
 <style>
 #sanpo{padding:72px 0;background:var(--paper);border-top:1px solid var(--line)}
@@ -243,16 +305,59 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section id="sanpo">
 <div class="wrap">
-<div class="sec-h"><img src="img/ic-ma.webp?v=1" alt="" width="128" height="128"><h2>ゆかりの地さんぽ</h2></div>
-<p class="lead">先人の足あとを<wbr>たどる2つのコース。<wbr>番号を押すと、<wbr>見どころと地図アプリへの<wbr>リンクが出ます。</p>
+<div class="sec-h"><img src="img/ic-ma.webp?v=1" alt="" width="128" height="128"><h2 data-en="Walking map">ゆかりの地さんぽ</h2></div>
+<p class="lead" data-en="Two routes in the pioneers’ footsteps. Tap a number to see the spot and a link to your map app.">先人の足あとを<wbr>たどる2つのコース。<wbr>番号を押すと、<wbr>見どころと地図アプリへの<wbr>リンクが出ます。</p>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="sp">
-<div><div class="map"><svg id="mapsvg" viewBox="0 0 1000 720" role="img" aria-label="ゆかりの地の位置を示したイラスト地図"></svg></div><p class="cap">位置関係を簡略化したイラスト地図です（縮尺は正確ではありません）</p></div>
+<div><div class="map"><svg id="mapsvg" viewBox="0 0 1000 720" role="img" aria-label="ゆかりの地の位置を示したイラスト地図"></svg></div><p class="cap" data-en="A simplified illustrated map (not to scale).">位置関係を簡略化したイラスト地図です（縮尺は正確ではありません）</p></div>
 <div><div class="course-meta" id="cmeta"></div><ol class="stops" id="stops"></ol></div>
 </div>
-<p class="sp-note">開館時間・料金は2026年12月に各施設の案内や観光サイトで確かめた内容です。変わることがあるので、お出かけ前に公式サイトでご確認ください。教会や学校は、外からの見学にしましょう。</p>
+<p class="sp-note" data-en="Hours and fees were checked on official and tourism sites in December 2026 and may change. Please check before you go, and view churches and schools from outside.">開館時間・料金は2026年12月に各施設の案内や観光サイトで確かめた内容です。変わることがあるので、お出かけ前に公式サイトでご確認ください。教会や学校は、外からの見学にしましょう。</p>
 </div>
 </section>
+
+<style>
+#vote{padding-block:72px}
+.vt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.vt{grid-template-columns:minmax(0,1fr)}}
+.vt-box,.pr-box{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:24px}
+.vt-list{display:grid;gap:8px;margin:12px 0}
+.vt-list label{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--bg);cursor:pointer}
+.vt-list input{width:20px;height:20px;accent-color:var(--teal)}
+.vt-list small{display:block;color:var(--sub);font-size:13px}
+.vt-free{width:100%;min-height:48px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg);color:var(--ink)}
+.vt-go{margin-top:12px;min-height:50px;padding:10px 28px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:16px}
+.vt-go:disabled{opacity:.5}
+.vt-msg{margin-top:10px;font-weight:700;color:var(--teal);min-height:1.5em}
+.vt-rank{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.vt-rank li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14.5px}
+.vt-rank .b{height:12px;border-radius:6px;background:var(--teal)}
+.pr-box h3,.vt-box h3{font-size:24px;margin-bottom:8px}
+.pr-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:10px 24px;margin-top:10px}
+.pr-prev{display:flex;gap:8px;margin-top:16px}.pr-prev img{width:31%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+</style>
+<section id="vote" class="wrap">
+<div class="sec-h"><img src="img/ic-willow.webp?v=1" alt="" width="128" height="128"><h2 data-en="Join in">いっしょに図鑑をつくる</h2></div>
+<p class="lead" data-en="Vote for who should appear next, or print the cards for school or a tourist desk.">次に載せてほしい先人に投票したり、<wbr>人物カードを印刷して<wbr>学校や案内所で使ったりできます。</p>
+<div class="vt">
+<div class="vt-box">
+<h3 data-en="Who should be next?">次に載せてほしい先人</h3>
+<p style="margin:0;color:var(--sub);font-size:14.5px" data-en="One vote per browser. Results are shown below.">1つのブラウザから1票です。<wbr>結果はすぐ下に出ます。</p>
+<div class="vt-list" id="vtlist"></div>
+<input class="vt-free" id="vtfree" maxlength="20" placeholder="ほかの人の名前（20字まで）" aria-label="ほかの人の名前">
+<button class="vt-go" id="vtgo" data-en="Vote">投票する</button>
+<div class="vt-msg" id="vtmsg" aria-live="polite"></div>
+<ol class="vt-rank" id="vtrank"></ol>
+</div>
+<div class="pr-box">
+<h3 data-en="Printable cards (PDF)">印刷用の人物カード（PDF）</h3>
+<p style="margin:0" data-en="All 18 people on A4 sheets, 9 cards per page. Cut along the lines.">18人の人物カードを、<wbr>A4用紙1枚に9枚ずつ並べました。<wbr>線に沿って切ると、<wbr>カードとして使えます。</p>
+<a class="pr-btn" href="cards.pdf" target="_blank" rel="noopener" data-en="Open the PDF">PDFをひらく</a>
+<div class="pr-prev"><img src="img/cards-p1.webp?v=1" alt="印刷用カード1ページ目の見本" width="595" height="842" loading="lazy"><img src="img/cards-p2.webp?v=1" alt="印刷用カード2ページ目の見本" width="595" height="842" loading="lazy"></div>
+</div>
+</div>
+</section>
+
 
 
 <style>
@@ -269,16 +374,17 @@ footer .willow{position:absolute;right:-30px;top:-20px;width:220px;opacity:.25;p
 <img class="willow" src="img/ic-willow.webp?v=1" alt="" loading="lazy" width="128" height="128">
 <div class="wrap ft">
 <div>
-<h2>この図鑑について</h2>
-<p>生没年と業績は、<wbr>前橋市・群馬県・群馬県立図書館・<wbr>群馬県立世界遺産センターなどの公開資料で<wbr>2026年12月に確かめました。<wbr>年はおおよそのものを「ごろ」と書いています。<wbr>詩の引用は、<wbr>1929年より前に発表され、<wbr>著作権の保護期間が切れた作品からです。<wbr>肖像・風景・アイコンの絵はChatGPTで作成しました。</p>
+<h2 data-en="About this guide">この図鑑について</h2>
+<p data-en="Dates and achievements were checked in December 2026 against public sources from Maebashi City, Gunma Prefecture, the Gunma Prefectural Library and others. Approximate years are marked “c.” Poems are quoted in full from Aozora Bunko and are in the public domain. Portraits, scenery and icons were made with ChatGPT.">生没年と業績は、<wbr>前橋市・群馬県・群馬県立図書館・<wbr>群馬県立世界遺産センターなどの公開資料で<wbr>2026年12月に確かめました。<wbr>年はおおよそのものを「ごろ」と書いています。<wbr>詩は、<wbr>1929年より前に発表され、<wbr>著作権の保護期間が切れた作品を、<wbr>青空文庫の本文で載せています。<wbr>肖像・風景・アイコンの絵はChatGPTで作成しました。</p>
 <ul>
 <li><a href="https://www.pref.gunma.jp/site/gunma-gaiyo/1056.html">群馬県「ぐんまの偉人」</a></li>
 <li><a href="https://www.library.pref.gunma.jp/">群馬県立図書館</a></li>
 <li><a href="https://www.maebashibungakukan.jp/">前橋文学館</a></li>
 <li><a href="https://worldheritage.pref.gunma.jp/">群馬県立世界遺産センター</a></li>
+<li><a href="https://www.aozora.gr.jp/">青空文庫</a></li>
 </ul>
 </div>
-<div><div class="logo">前橋図鑑</div><p>水と緑と詩のまち・前橋ゆかりの先人12人。<br><a href="#top">ページの先頭へ</a></p></div>
+<div><div class="logo">前橋図鑑</div><p><span data-en="Pioneers of Maebashi, a city of water, green and poetry — 18 people.">水と緑と詩のまち・前橋ゆかりの先人18人。</span><br><a href="cards.pdf" data-en="Printable cards (PDF)">印刷用カード（PDF）</a>　<a href="#top" data-en="Back to top">ページの先頭へ</a></p></div>
 </div>
 </footer>
 
@@ -295,6 +401,9 @@ dialog::backdrop{background:rgba(6,30,28,.62);backdrop-filter:blur(4px)}
 .dh .meta{font-size:14px;margin-top:8px;opacity:.95}
 .dh .gi{width:48px;height:48px;background:rgba(255,255,255,.85);border-radius:50%;padding:4px}
 @media(max-width:560px){.dh{grid-template-columns:minmax(0,1fr) 140px}.dh .bust{width:140px;height:140px}}
+.dh .kjd{display:grid;place-items:center;font-family:var(--mincho);font-weight:800;font-size:150px;line-height:1;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.25)}
+@media(max-width:560px){.dh .kjd{font-size:100px}}
+.rel button .kj{background:var(--c)}
 .x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.22);color:#fff;font-size:22px;z-index:2}
 .db{padding:24px 26px 30px}
 .db .catch{font-family:var(--mincho);font-size:22px;font-weight:800;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 12px}
@@ -423,78 +532,353 @@ quiz:['晩村が活躍した分野ではないものは？',['映画監督','民
 ];
 const W=t=>t.split('|').join('<wbr>'),T=t=>t.replace(/\|/g,'');
 
-const by=Object.fromEntries(P.map(p=>[p.id,p]));
+let by={};function by_refresh(){by=Object.fromEntries(P.map(p=>[p.id,p]))}by_refresh();
+// ---- Vol.2（2026-12-12 裏取り：群馬県立図書館「津久井磯」資料リスト、コトバンク・前橋文学館（高橋元吉）、
+// コトバンク・Wikipedia（深沢雄象）、群馬県立文書館（松平朝矩の川越移転）、山口県立図書館（楫取寿 1839-1881）、tabi-mag（酒井重忠・龍海院）ほか）
+P.push(
+{id:'shigetada',vol:2,k:'重',name:'酒井重忠',kana:'さかい しげただ',en:'Sakai Shigetada',b:1549,d:1617,yr:'1549ごろ〜1617',era:'江戸',g:'bu',
+catch:'厩橋（前橋）藩の|初代藩主',
+body:'徳川家康に仕えた酒井家の武将です。関ヶ原の戦いのころの働きが認められ、1601年、武蔵国川越から上野国厩橋（今の前橋）へ移って、厩橋藩の初代藩主となりました。このとき家康の命で、三河国岡崎にあった酒井家の菩提寺・龍海院を厩橋に移しています。ひ孫の酒井忠清は、のちに幕府の大老となりました。',
+life:['1549年ごろ　三河に生まれる','徳川家康に仕える','1601年　川越から厩橋へ。厩橋藩の初代藩主に','家康の命で、菩提寺の龍海院を厩橋に移す','1617年　亡くなる。子の忠世があとを継ぐ'],
+tri:'「厩橋」が「前橋」と書かれるようになったのは、5代藩主・酒井忠挙のころといわれます。龍海院には重忠から9代忠恭までの墓があります。',
+place:'龍海院（紅雲町）',learn:'新しい土地に根を下ろし、次の世代の土台をつくること。',
+kw:['始める','初代','創業','新しい土地','移住','土台','次の世代','引っ越し','根を下ろす'],
+quiz:['重忠が厩橋に移したお寺は？',['龍海院','善光寺','清水寺'],0],rel:['tadakiyo']},
+{id:'tomonori',vol:2,k:'矩',name:'松平朝矩',kana:'まつだいら とものり',en:'Matsudaira Tomonori',b:1738,d:1768,yr:'1738〜1768',era:'江戸',g:'bu',
+catch:'前橋城を去り、|川越へ移った殿さま',
+body:'11歳で姫路藩を継いだのち、1749年に前橋藩主となった越前松平家の大名です。当時の前橋城は、利根川の流れに削られて傷みが進んでいました。藩の財政も苦しく城を直せなかったため、朝矩は居城を武蔵国の川越へ移す道を選びます。前橋城は1769年に廃城となり、前橋は約100年のあいだ川越藩の分領となりました。',
+life:['1738年　松平明矩の長男として生まれる','1748年　11歳で姫路藩を継ぐ','1749年　前橋藩主となる','1767年　居城を川越へ移す。翌1768年に亡くなる','1769年　前橋城が廃城に。約100年後、松平直克が前橋へもどる'],
+tri:'前橋東照宮の今の建物は、幕末に松平家が前橋へもどったとき、川越から移されたものです。',
+place:'前橋東照宮（大手町3丁目）',learn:'守りきれないときに退く決断が、のちの再出発につながること。',
+kw:['移転','撤退','決断','財政','お金がない','苦しい','退く','転校','転職','あきらめる','やめる'],
+quiz:['朝矩が前橋城を離れた大きな理由は？',['利根川に城が削られ、直せなかったから','大きな地震で城が崩れたから','戦に負けたから'],0],rel:['naokatsu']},
+{id:'fukasawa',vol:2,k:'象',name:'深沢雄象',kana:'ふかさわ ゆうぞう',en:'Fukasawa Yuzo',b:1833,d:1907,yr:'1833〜1907',era:'明治',g:'it',
+catch:'城を建て、製糸所をひらき、|教会を支えた藩士',
+body:'武蔵国川越の出身で、松平大和守家の家臣でした。藩主・松平直克の前橋への帰還にあたって前橋城の再建に奔走し、1867年に直克とともに前橋へ移ります。1870年には速水堅曹とともに、日本で最初の器械製糸所・藩営前橋製糸所を創設。その後も研業社や精糸原社をつくって前橋の製糸業を育てました。ロシア正教に入信し、前橋での布教にも力を注ぎました。',
+life:['1833年　川越に生まれる','前橋城の再建に奔走する','1867年　直克とともに前橋へ。町奉行となる','1870年　速水堅曹と藩営前橋製糸所を創設','1875年に研業社、1878年に精糸原社を設立。1907年に亡くなる'],
+tri:'製糸工場で働く工女たちに、土曜の夜と日曜の朝に説教をしたと伝わります。千代田町には、旧前橋藩の士族たちが設立した前橋ハリストス正教会があります。',
+place:'前橋ハリストス正教会（千代田町）',learn:'技術と信念の両方で、まちの土台をつくること。',
+kw:['創業','立ち上げ','会社','工場','信仰','教会','仲間','チーム','再建','技術','ものづくり'],
+quiz:['雄象が速水堅曹とつくったものは？',['藩営前橋製糸所','前橋駅','県立図書館'],0],rel:['hayami','naokatsu']},
+{id:'tsukui',vol:2,k:'磯',name:'津久井磯',kana:'つくい いそ',en:'Tsukui Iso',b:1829,d:1910,yr:'1829〜1910',era:'明治',g:'ma',
+catch:'群馬の産婆（助産師）を|一新した先駆者',
+body:'群馬郡青梨子村（今の前橋市）に生まれ、24歳で前橋の産科医・津久井文譲の妻となりました。夫を師に専門書を読み込んで腕をみがき、産婆として独立。お産の事故が多かった時代に、確かな技術で評判を高めます。貧しい人からはお礼を受け取らず、弟子を育てました。1888年には群馬産婆会の初代会長となり、私費で講習所をひらいて、医師を講師に解剖学や生理学を教えました。',
+life:['1829年　群馬郡青梨子村に生まれる','24歳　前橋の産科医・津久井文譲の妻となる','1873年　産婆が鑑札制となり、東京で免許を取る','1888年　群馬産婆会の初代会長に','私費で産婆講習所をひらく。1910年に亡くなる'],
+tri:'若いころ伯父に習った鎖鎌が、のちに往診のときの護身に役立ったと伝わります。弟子からは、のちに日本で3人目の女性医師となる高橋瑞子が育ちました。',
+place:'隆興寺（墓所・遺徳碑）',learn:'学び続けて腕をみがき、その力を弱い立場の人のために使うこと。',
+kw:['医療','看護','助産','出産','赤ちゃん','命','女性','資格','学び直し','人助け','福祉','健康'],
+quiz:['磯が初代会長になった団体は？',['群馬産婆会','群馬県医師会','前橋婦人会'],0],rel:[]},
+{id:'hisa',vol:2,k:'寿',name:'楫取寿',kana:'かとり ひさ',en:'Katori Hisa',b:1839,d:1881,yr:'1839〜1881',era:'明治',g:'ma',
+catch:'吉田松陰の妹。|県令・楫取素彦を支えた妻',
+body:'長州（今の山口県）に生まれた、吉田松陰の妹です。小田村伊之助（のちの楫取素彦）と結婚しました。浄土真宗のあつい信者で、夫が群馬県令をつとめた時代には、真宗の教えを女性たちに伝える活動にかかわったと伝えられます。その信仰の深さから、のちに「妙好人」としてたたえられました。1881年に亡くなり、のちに妹の文（美和子）が素彦と再婚します。',
+life:['1839年　長州・萩に生まれる（吉田松陰の妹）','小田村伊之助（のちの楫取素彦）と結婚','1876年　夫が群馬県令に','真宗の教えを女性たちに伝える活動にかかわる','1881年　亡くなる。のちに「妙好人」とたたえられる'],
+tri:'名前は「寿（ひさ）」のほか「寿子」「希子」とも書かれます。',
+place:'臨江閣・前橋公園（夫・素彦ゆかりの地）',learn:'表に立たなくても、信じる道で人を支えること。',
+kw:['家族','夫婦','支える','信仰','祈り','兄','妹','女性','裏方','心','やさしさ'],
+quiz:['寿の兄はだれ？',['吉田松陰','高杉晋作','坂本龍馬'],0],rel:['katori']},
+{id:'motokichi',vol:2,k:'元',name:'高橋元吉',kana:'たかはし もときち',en:'Takahashi Motokichi',b:1893,d:1965,yr:'1893〜1965',era:'大正・昭和',g:'sh',
+catch:'書店を営みながら、|群馬の文化を育てた詩人',
+body:'前橋の曲輪町（今の本町）に生まれ、前橋中学校を卒業して三省堂に入社。その後、父が営む書店・煥乎堂で働きながら詩を書きました。1922年の第一詩集『遠望』のあと、『耽視』『耶律』などを出しています。近くに住む萩原朔太郎と頻繁に行き来し、詩や宗教、哲学について語り合いました。戦後は煥乎堂を経営しながら、群馬ペンクラブ会長、群馬県詩人協会会長として、県内の文化活動の中心となりました。',
+life:['1893年　前橋・曲輪町に生まれる','前橋中学校を卒業し、三省堂に入社','家業の書店・煥乎堂で働きながら詩作','1922年　第一詩集『遠望』','戦後　群馬ペンクラブ会長など。1965年に亡くなる'],
+tri:'群馬県立前橋女子高校の校歌の作詞者で、この校歌は今も歌われています。',
+place:'前橋文学館（千代田町）',learn:'仕事をしながらでも、表現と地域の文化をあきらめないこと。',
+kw:['本','本屋','書店','両立','副業','地域','文化','読書','対話','議論','哲学','仕事'],
+quiz:['元吉が営んだ書店の名前は？',['煥乎堂','紀伊國屋','丸善'],0],rel:['sakutaro']}
+);
+by_refresh();
+// 暮鳥の引用を青空文庫の本文に合わせる（「いういうと」）
+by.bocho.quote.t='おうい雲よ\nいういうと\n馬鹿にのんきさうぢやないか';
+
+// ---- 年表の出来事（2026-12-12 裏取り）
+const EV=[
+ [1601,'酒井重忠が厩橋藩の初代藩主に','Sakai Shigetada becomes the first lord of Umayabashi'],
+ [1749,'松平朝矩が前橋藩主に','Matsudaira Tomonori becomes lord of Maebashi'],
+ [1769,'前橋城が廃城。藩の中心は川越へ','Maebashi Castle abandoned; the domain moves to Kawagoe'],
+ [1861,'本町に藩営の生糸改所','Domain silk inspection office opens on Honmachi'],
+ [1867,'前橋城が再建され、藩が前橋へもどる','Castle rebuilt; the domain returns to Maebashi'],
+ [1870,'藩営前橋製糸所（日本初の器械製糸）','Maebashi Silk Mill, Japan’s first machine reeling'],
+ [1876,'楫取素彦が群馬県令に','Katori Motohiko becomes governor of Gunma'],
+ [1884,'迎賓館・臨江閣が完成','Rinkokaku guest house completed'],
+ [1888,'前橋英和女学校（今の共愛学園）創立','Maebashi Eiwa Girls’ School (today’s Kyoai Gakuen) founded'],
+ [1892,'市制施行。初代市長に下村善太郎','City status; Shimomura Zentaro first mayor'],
+ [1905,'前橋公園が開園','Maebashi Park opens'],
+ [1917,'朔太郎『月に吠える』','Sakutaro publishes “Howling at the Moon”'],
+ [1945,'鈴木貫太郎内閣のもとで終戦','The war ends under PM Suzuki Kantaro']
+];
+
+// ---- 詩（青空文庫の本文。萩原朔太郎『純情小曲集』1925年、山村暮鳥『聖三稜玻璃』1915年・『雲』1925年）
+const POEMS=[
+ {id:'hirose',who:'sakutaro',t:'廣瀬川',src:'『純情小曲集』（1925年）',en:'Hirose River — the poet fishes in memory by the river of his hometown.',
+  body:'廣瀬川白く流れたり\n時さればみな幻想は消えゆかん。\nわれの生涯を釣らんとして\n過去の日川邊に糸をたれしが\nああかの幸福は遠きにすぎさり\nちひさき魚は眼にもとまらず。'},
+ {id:'ryojo',who:'sakutaro',t:'旅上',src:'『純情小曲集』（1925年）',en:'On a Journey — “I wish to go to France, but France is too far.”',
+  body:'ふらんすへ行きたしと思へども\nふらんすはあまりに遠し\nせめては新しき背廣をきて\nきままなる旅にいでてみん。\n汽車が山道をゆくとき\nみづいろの窓によりかかりて\nわれひとりうれしきことをおもはむ\n五月の朝のしののめ\nうら若草のもえいづる心まかせに。'},
+ {id:'kotei',who:'sakutaro',t:'中學の校庭',src:'『純情小曲集』（1925年）',en:'The Middle School Grounds — memories of Maebashi Middle School.',
+  body:'われの中學にありたる日は\n艶めく情熱になやみたり\nいかりて書物をなげすて\nひとり校庭の草に寢ころび居しが\nなにものの哀傷ぞ\nはるかに青きを飛びさり\n天日直射して熱く帽子に照りぬ。'},
+ {id:'saikawa',who:'sakutaro',t:'才川町',sub:'――十二月下旬――',src:'『純情小曲集』（1925年）',en:'Saikawa-cho — a winter street in Maebashi, with Mount Akagi beyond the roofs.',
+  body:'空に光つた山脈\nそれに白く雪風\nこのごろは道も惡く\n道も雪解けにぬかつてゐる。\nわたしの暗い故郷の都會\nならべる町家の家竝のうへに\nかの火見櫓をのぞめるごとく\nはや松飾りせる軒をこえて\n才川町こえて赤城をみる。\nこの北に向へる場末の窓窓\nそは黒く煤にとざせよ\n日はや霜にくれて\n荷車巷路に多く通る。'},
+ {id:'owatari',who:'sakutaro',t:'大渡橋',src:'『純情小曲集』（1925年）',en:'Owatari Bridge — crossing the long bridge over the Tone River at dusk.',
+  body:'ここに長き橋の架したるは\nかのさびしき惣社の村より　直として前橋の町に通ずるならん。\nわれここを渡りて荒寥たる情緒の過ぐるを知れり\n往くものは荷物を積み車に馬を曳きたり\nあわただしき自轉車かな\nわれこの長き橋を渡るときに\n薄暮の飢ゑたる感情は苦しくせり。\n\nああ故郷にありてゆかず\n鹽のごとくにしみる憂患の痛みをつくせり\nすでに孤獨の中に老いんとす\nいかなれば今日の烈しき痛恨の怒りを語らん\nいまわがまづしき書物を破り\n過ぎゆく利根川の水にいつさいのものを捨てんとす。\nわれは狼のごとく飢ゑたり\nしきりに欄干にすがりて齒を噛めども\nせんかたなしや　涙のごときもの溢れ出で\n頬につたひ流れてやまず\nああ我れはもと卑陋なり。\n往くものは荷物を積みて馬を曳き\nこのすべて寒き日の　平野の空は暮れんとす。'},
+ {id:'nanohana',who:'bocho',t:'風景',sub:'純銀もざいく',src:'『聖三稜玻璃』（1915年）',en:'Landscape: Pure Silver Mosaic — “a field of rape blossoms, everywhere.”',
+  body:'いちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nかすかなるむぎぶえ\nいちめんのなのはな\n\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nひばりのおしやべり\nいちめんのなのはな\n\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nいちめんのなのはな\nやめるはひるのつき\nいちめんのなのはな'},
+ {id:'kumo1',who:'bocho',t:'雲',src:'詩集『雲』（1925年）',en:'Clouds — an old man and a child gazing at the clouds on a hill.',
+  body:'丘の上で\nとしよりと\nこどもと\nうつとりと雲を\nながめてゐる'},
+ {id:'kumo2',who:'bocho',t:'おなじく（雲）',src:'詩集『雲』（1925年）',en:'Clouds (again) — “Hey, clouds! How carefree you look.”',
+  body:'おうい雲よ\nいういうと\n馬鹿にのんきさうぢやないか\nどこまでゆくんだ\nずつと磐城平の方までゆくんか'}
+];
+
+// ---- つながりの追加
+const REL2=[
+ ['tomonori','naokatsu','出ていった殿さまと、もどった殿さま','朝矩が城を去って約100年後、同じ松平大和守家の直克が前橋城を再建してもどりました。','The lord who left, and the lord who came back — about 100 years later.'],
+ ['fukasawa','hayami','日本初の器械製糸所をともに','藩営前橋製糸所を、深沢は藩の責任者、速水は実務の責任者として開きました。','Together they opened Japan’s first machine silk mill.'],
+ ['fukasawa','naokatsu','城の再建に奔走した家臣','深沢は、直克の前橋への帰還のため、前橋城の再建に奔走しました。','Fukasawa worked to rebuild the castle for Naokatsu’s return.'],
+ ['hisa','katori','夫婦','寿は素彦の最初の妻。寿の死後、妹の文が素彦と再婚しました。','Husband and wife.'],
+ ['motokichi','sakutaro','近所で語り合った詩の友','元吉と朔太郎は頻繁に行き来し、詩や宗教、哲学を語り合いました。','Neighbours who talked poetry and philosophy.'],
+ ['shigetada','tadakiyo','龍海院に眠る酒井家','初代の重忠も、ひ孫の忠清も、前橋藩主・酒井家の人です。','Great-grandfather and great-grandson of the Sakai lords.']
+];
+
+// ---- English version
+const EN={
+nobutsuna:{n:'Kamiizumi Ise-no-kami Nobutsuna',era:'Sengoku',c:'The “Sword Saint” who founded Shinkage-ryu',
+b:'A Sengoku-period master of strategy, said to have been born at Kamiizumi Castle in today’s Kamiizumi-machi, Maebashi. He studied several schools and perfected the Shinkage-ryu style of swordsmanship. Travelling the provinces to spread it, he passed it to his pupil Yagyu Munetoshi (Sekishusai), and it survives today as Yagyu Shinkage-ryu.',
+l:['c.1508: Said to be born into the family of the lord of Kamiizumi Castle','Youth: Studies several schools and masters them','Serves the Nagano clan, then travels the land spreading Shinkage-ryu','Passes Shinkage-ryu to Yagyu Munetoshi with a certificate','Most likely died in 1577 (other dates are also given)'],
+t:'He is said to have invented the fukuro-shinai, a padded practice sword. Every autumn the Shinkage-ryu Founder Festival is held in Kamiizumi-machi.',p:'Kamiizumi Castle ruins / Gyokusen-ji',le:'Polish your skill — but value sincerity as a person even more.',q:['Which school of swordsmanship did Nobutsuna perfect?',['Shinkage-ryu','Hokushin Itto-ryu','Jigen-ryu']]},
+tadakiyo:{n:'Sakai Tadakiyo',era:'Edo',c:'From lord of Maebashi to the shogun’s Great Elder',
+b:'Lord of Maebashi (then written “Umayabashi”), he served the 4th shogun Tokugawa Ietsuna as senior councillor and then Tairo, the highest office. His mansion stood near the “dismount” sign at Edo Castle’s main gate, so people called him the “Geba Shogun.” Long remembered as a man of great power, he is now being re-evaluated by historians.',
+l:['1624: Born at the Sakai residence in Edo','1636: Becomes the 4th lord of Umayabashi','Senior councillor, then Tairo, supporting shogun Ietsuna','1681: Dies; his grave is at Ryukai-in in Maebashi'],
+t:'Shogun Ietsuna so often answered “SaYo sei” (“Do as you say”) that he was nicknamed after it. Tadakiyo was the one running the government beside him.',p:'Ryukai-in Temple (Sakai family graves)',le:'The strength to keep a large organisation running from behind the scenes.',q:['What was Tadakiyo’s nickname?',['Geba Shogun','Dog Shogun','Demon Hei']]},
+naokatsu:{n:'Matsudaira Naokatsu',era:'Late Edo',c:'The lord who rebuilt the castle and brought the domain home',
+b:'In the mid-Edo period Maebashi Castle was damaged by floods of the Tone River; it was abandoned in 1769 and the domain moved to Kawagoe. In the 1860s, silk merchants of Maebashi, grown rich from trade, campaigned and donated to rebuild the castle. In 1867 Naokatsu entered the rebuilt castle, and after about 100 years the domain returned to Maebashi.',
+l:['As lord of Kawagoe, pushes the rebuilding of Maebashi Castle','1863: Rebuilding begins','Serves the shogunate as Seiji Sosai-shoku','1867: Enters Maebashi Castle; the domain is restored','1869: Returns his domain to the emperor'],
+t:'The earthworks and battery ruins in Maebashi Park are remains of this late-Edo castle. Gunma Prefectural Office now stands on the site of the main keep.',p:'Maebashi Park / Gunma Prefectural Office (castle site)',le:'Taking on everyone’s hopes and deciding to come home.',q:['Who funded the rebuilding of Maebashi Castle?',['Donations from silk merchants','Income from a gold mine','Foreign loans']]},
+zentaro:{n:'Shimomura Zentaro',era:'Meiji',c:'He made a fortune in silk and gave it back as the first mayor',
+b:'Born to a dry-goods shop in Honmachi, Maebashi, he once nearly ruined the family business, but started over in Hachioji at 23 and succeeded hugely in the silk trade. Back in Maebashi he spent his own money to bring the prefectural office to the city and pushed for the railway. When Maebashi became a city in 1892, he was elected its first mayor.',
+l:['1827: Born eldest son of the shop “Miyoshizen” in Honmachi','Around 23: Starts over with a silk dealer in Hachioji','Becomes a major silk shipper trading with Yokohama','1876: Supports bringing the prefectural office to Maebashi','1892: First mayor of Maebashi; dies the next year'],
+t:'The cherry trees of Maebashi Park are said to have begun with saplings he bought from Yoshino at his own expense.',p:'Maebashi Park (cherry blossoms)',le:'Even after failing, start over elsewhere — then give back to your hometown.',q:['What trade made Zentaro rich?',['Raw silk','Soy sauce','Timber']]},
+katori:{n:'Katori Motohiko',era:'Meiji',c:'The first governor who laid Gunma’s foundations',
+b:'From the Choshu domain (today’s Yamaguchi), he was closely tied to Yoshida Shoin; both his wives were Shoin’s sisters. Appointed governor of Gunma in 1876, he moved the prefectural office to Maebashi and worked early on for industry, education and protecting cultural heritage. He is remembered as a great governor who built modern Gunma.',
+l:['1829: Born in Hagi, Choshu','Involved with Shoin’s school Shoka Sonjuku','1876: Becomes governor of Gunma','1881: Maebashi is formally chosen for the prefectural office','1884: Moves to the Genro-in; dies in 1912'],
+t:'When rumours of his transfer spread, the people of Maebashi campaigned for him to stay. A monument praising him stands in Takahama Park.',p:'Statue “Katori Motohiko and Shoin’s Dagger,” Maebashi Park',le:'Coming from elsewhere, yet serving the future of the land with all your heart.',q:['Katori’s wives were the sisters of whom?',['Yoshida Shoin','Sakamoto Ryoma','Katsu Kaishu']]},
+suzuki:{n:'Suzuki Kantaro',era:'Showa',c:'Raised in Maebashi, the prime minister who ended the war',
+b:'Born in today’s Sakai, Osaka, he moved to Maebashi when his father took a job with Gunma Prefecture. He studied at Momoi Elementary and Gunma Middle School (now Maebashi High). After commanding the Combined Fleet he became Grand Chamberlain to Emperor Showa, survived being shot in the February 26 Incident, and at 77 became prime minister in April 1945. That August he accepted the Potsdam Declaration and ended the war.',
+l:['1868: Born in Izumi (today’s Sakai)','Boyhood in Maebashi, at Momoi Elementary and Gunma Middle School','1923: Admiral; later Commander of the Combined Fleet','1929: Grand Chamberlain; badly wounded in 1936','1945: Ends the war as prime minister; dies in 1948'],
+t:'Maebashi has a society honouring Suzuki, and in 2025 a group was formed hoping to make his life the subject of an NHK Taiga drama.',p:'Maebashi High School / Momoi Elementary',le:'Accepting a painful role — and making the hardest decision at the end.',q:['What did Suzuki do as prime minister?',['Accepted the Potsdam Declaration','Started the Russo-Japanese War','Abolished the domains']]},
+funatsu:{n:'Funatsu Denjibei',era:'Meiji',c:'The Meiji farmer who changed farming with mathematics',
+b:'Born to an old family in Harano-go, today’s Fujimi-machi, Maebashi. A master of wasan (Japanese mathematics), he brought numbers to farm work that had relied on guesswork. He also worked on afforestation at the foot of Mount Akagi, and later ran the farm at Komaba Agricultural School, teaching alongside foreign professors. He is counted as one of the “Three Great Farmers of Meiji.”',
+l:['1832: Born in Harano-go, Fujimi','Becomes village head young; teaches at a terakoya','Works on afforestation at the foot of Mount Akagi','Runs the farm at Komaba Agricultural School','1898: Dies'],
+t:'He also wrote haiku under the pen name “Tosen.”',p:'Fujimi district, Harano-go (birthplace)',le:'Improving traditional ways with numbers and ingenuity.',q:['What did Denjibei bring to farming?',['Mathematics','Steam engines','Chemical fertiliser factories']]},
+hayami:{n:'Hayami Kenso',era:'Meiji',c:'He ran Japan’s first machine silk mill — in Maebashi',
+b:'A Maebashi samurai. In 1870 the domain hired the Swiss Caspar Müller and opened the domain-run Maebashi Silk Mill, where Hayami learned European reeling. It was Japan’s first machine silk mill, two years before the famous Tomioka Silk Mill of 1872. He devoted his life to improving Japan’s silk industry and is called a pioneer of Japanese silk reeling.',
+l:['1839: Born (later a Maebashi samurai)','1870: Opens the domain silk mill (3 basins, later 12)','1872: Government Tomioka Silk Mill opens (300 basins)','Works through Meiji to improve and export silk','1913: Dies'],
+t:'The mill stood in today’s Sumiyoshi-cho 1-chome. The Maebashi Silk Memorial Hall in Shikishima Park tells the story of the “silk city.”',p:'Maebashi Silk Memorial Hall (Shikishima Park)',le:'Being the first to leap into new technology from abroad.',q:['How many years earlier than Tomioka was the Maebashi mill?',['2 years','10 years','20 years']]},
+bocho:{n:'Yamamura Bocho',era:'Taisho',c:'The poet of “Clouds,” baptised at a Maebashi church',
+b:'Born to a farming family in today’s Takasaki. Around age 17 he walked a long road every night to the English night school of St. Matthew’s Church in Maebashi, and was baptised. While serving churches in Akita, Sendai and Mito as an evangelist he wrote poetry, and formed the Ningyo Poetry Society with Hagiwara Sakutaro and Muro Saisei. His 1915 collection “Sei Sanryo Hari” is known as Japan’s first experimental poetry book.',
+l:['1884: Born in Nishi-Gunma district','c.1899: Substitute teacher; baptised after the church night school','Studies at a seminary in Tokyo and becomes an evangelist','1915: Magazine with Sakutaro and Saisei; “Sei Sanryo Hari”','1924: Dies; “Clouds” is published the next year'],
+t:'His real name was Tsuchida Hakuju. He is introduced in the Maebashi Literature Museum.',p:'St. Matthew’s Church / Maebashi Literature Museum',le:'Turning the wish to learn into a long walk every night.',q:['What led Bocho to baptism?',['The church’s English night school','Studying abroad','Army life']]},
+sakutaro:{n:'Hagiwara Sakutaro',era:'Taisho–Showa',c:'The “father of modern Japanese poetry”',
+b:'Born the eldest son of a doctor in Maebashi; born on the 1st (“saku”) of November, he was named Sakutaro. He never fitted in at school, loved the mandolin and photography, and kept writing. His first collection “Howling at the Moon” (1917) established free verse in everyday language and changed the course of Japanese poetry.',
+l:['1886: Born to a doctor’s family in Kita-Kuruwa-cho, Maebashi','Sends tanka to literary magazines from middle school','1913: Poems appear in Kitahara Hakushu’s magazine','1917: “Howling at the Moon”; 1923: “Blue Cat”','1942: Dies; buried at Seijun-ji in Maebashi'],
+t:'The storehouse and study of his family home were moved beside the Hirose River as the Sakutaro Memorial Hall.',p:'Maebashi Literature Museum / Sakutaro Memorial Hall / Hirose River poem stone',le:'Even if you don’t fit in, keep putting your feelings into words.',q:['What was Sakutaro’s first poetry collection?',['Howling at the Moon','Tangled Hair','The Journey']]},
+kyojiro:{n:'Hagiwara Kyojiro',era:'Taisho–Showa',c:'The avant-garde poet who broke the shape of poetry',
+b:'Born to a farming family in Seta district (now Maebashi). After Maebashi Middle School he plunged into Dada and the avant-garde, and in 1925 published “Death Sentence,” whose bold typography and prints make it a monument of Japanese avant-garde art. He later returned to Maebashi and wrote of farmers’ lives, dying at only 39.',
+l:['1899: Born in Seta district (now Maebashi)','Graduates from Maebashi Middle School','1923: Co-founds the Dada magazine “Red and Black”','1925: “Death Sentence”','c.1928: Returns to Maebashi; dies in 1938'],
+t:'Not related by blood, he admired Sakutaro — from the same town, with the same surname — like an older brother.',p:'Maebashi Literature Museum',le:'Breaking set forms to create new expression.',q:['Kyojiro’s best-known collection is…',['Death Sentence','Howling at the Moon','Clouds']]},
+banson:{n:'Hirai Banson',era:'Meiji–Taisho',c:'A Maebashi poet of folk-song verse and boys’ stories',
+b:'A poet and writer born in Maebashi, active across folk-song style poetry, stories for boys and girls, and historical fiction. Maebashi produced many poets — Sakutaro, Banson, Takahashi Motokichi, Hagiwara Kyojiro — and is called “the hometown of modern poetry.” Banson was one of its early figures.',
+l:['1884: Born in Maebashi','Publishes folk-song verse, children’s stories, historical novels','1919: Dies; the collection “Mugibue” appears the same year','2024: 140th-anniversary exhibition at the Literature Museum'],
+t:'You can see his materials in the modern literature gallery of the Maebashi Literature Museum.',p:'Maebashi Literature Museum',le:'Trying many kinds of writing instead of just one.',q:['Which was NOT one of Banson’s fields?',['Film directing','Folk-song verse','Children’s stories']]},
+shigetada:{n:'Sakai Shigetada',era:'Edo',c:'First lord of Umayabashi (Maebashi)',
+b:'A warrior of the Sakai family who served Tokugawa Ieyasu. Rewarded for his service around the Battle of Sekigahara, in 1601 he moved from Kawagoe to Umayabashi (today’s Maebashi) as its first lord. On Ieyasu’s order he also moved the Sakai family temple Ryukai-in there from Okazaki. His great-grandson Tadakiyo later became Tairo.',
+l:['c.1549: Born in Mikawa','Serves Tokugawa Ieyasu','1601: Moves from Kawagoe; first lord of Umayabashi','Moves the family temple Ryukai-in to Umayabashi','1617: Dies; his son Tadayo succeeds him'],
+t:'The name “Umayabashi” is said to have become “Maebashi” around the time of the 5th lord, Sakai Tadataka.',p:'Ryukai-in Temple',le:'Putting down roots in a new place and building a base for the next generation.',q:['Which temple did Shigetada move to Umayabashi?',['Ryukai-in','Zenko-ji','Kiyomizu-dera']]},
+tomonori:{n:'Matsudaira Tomonori',era:'Edo',c:'The lord who left Maebashi Castle for Kawagoe',
+b:'Lord of Himeji from age 11, he became lord of Maebashi in 1749. The castle was being eaten away by the Tone River, and with the domain short of money it could not be repaired, so Tomonori chose to move his seat to Kawagoe. Maebashi Castle was abandoned in 1769, and for about a century Maebashi was an outlying part of the Kawagoe domain.',
+l:['1738: Born eldest son of Matsudaira Akinori','1748: Inherits Himeji at 11','1749: Becomes lord of Maebashi','1767: Moves his seat to Kawagoe; dies in 1768','1769: Maebashi Castle abandoned — Naokatsu returns ~100 years later'],
+t:'The present buildings of Maebashi Toshogu Shrine were moved from Kawagoe when the Matsudaira family returned at the end of the Edo period.',p:'Maebashi Toshogu Shrine',le:'Sometimes deciding to step back leads to a new start later.',q:['Why did Tomonori leave Maebashi Castle?',['The Tone River was eroding it and it couldn’t be repaired','An earthquake destroyed it','He lost a battle']]},
+fukasawa:{n:'Fukasawa Yuzo',era:'Meiji',c:'He rebuilt the castle, opened a silk mill and supported a church',
+b:'From Kawagoe, a retainer of the Matsudaira family, he worked hard to rebuild Maebashi Castle and moved there with lord Naokatsu in 1867. In 1870, with Hayami Kenso, he founded the domain-run Maebashi Silk Mill, Japan’s first machine silk mill, then set up the companies Kengyosha and Seishi Gensha. Converting to Russian Orthodoxy, he also worked to spread the faith in Maebashi.',
+l:['1833: Born in Kawagoe','Works to rebuild Maebashi Castle','1867: Moves to Maebashi with Naokatsu; town magistrate','1870: Founds the domain silk mill with Hayami','1875 Kengyosha, 1878 Seishi Gensha; dies in 1907'],
+t:'He is said to have preached to mill girls on Saturday nights and Sunday mornings. Maebashi Orthodox Church, founded by former Maebashi samurai, stands in Chiyoda-machi.',p:'Maebashi Orthodox Church (Chiyoda-machi)',le:'Building the foundations of a town with both skill and conviction.',q:['What did Fukasawa found with Hayami Kenso?',['The Maebashi Silk Mill','Maebashi Station','The prefectural library']]},
+tsukui:{n:'Tsukui Iso',era:'Meiji',c:'The pioneer who transformed midwifery in Gunma',
+b:'Born in Aonashiko village (now Maebashi), she married the Maebashi obstetrician Tsukui Bunjo at 24. Learning from him and from medical books, she became an independent midwife famed for her sure skill in an age of frequent birth accidents. She took no fees from the poor and trained pupils; in 1888 she became first president of the Gunma Midwives’ Association and opened a training school at her own expense, inviting doctors to teach anatomy and physiology.',
+l:['1829: Born in Aonashiko village','At 24: Marries obstetrician Tsukui Bunjo','1873: Midwives are licensed; she qualifies in Tokyo','1888: First president of the Gunma Midwives’ Association','Opens a training school at her own cost; dies in 1910'],
+t:'The kusarigama (chain-sickle) she learned from her uncle is said to have protected her on house calls. Her pupils included Takahashi Mizuko, later Japan’s third woman doctor.',p:'Ryuko-ji Temple (grave and monument)',le:'Keep learning, and use your skill for people in weak positions.',q:['Iso was the first president of…',['The Gunma Midwives’ Association','The Gunma Medical Association','The Maebashi Women’s Club']]},
+hisa:{n:'Katori Hisa',era:'Meiji',c:'Yoshida Shoin’s sister, who supported Governor Katori',
+b:'Born in Choshu (Yamaguchi), she was a younger sister of Yoshida Shoin and married Odamura Inosuke, later Katori Motohiko. A devout follower of Jodo Shinshu Buddhism, she is said to have helped spread its teaching among women while her husband was governor of Gunma, and was later honoured as a “myokonin,” a person of deep faith. After her death in 1881, her sister Fumi (Miwako) married Motohiko.',
+l:['1839: Born in Hagi, Choshu (Shoin’s sister)','Marries Odamura Inosuke (later Katori Motohiko)','1876: Her husband becomes governor of Gunma','Helps share Shinshu teaching with women','1881: Dies; later honoured as a “myokonin”'],
+t:'Her name is also written Hisako or Kiko.',p:'Rinkokaku / Maebashi Park (sites of her husband)',le:'Supporting others through the path you believe in, even out of the spotlight.',q:['Who was Hisa’s older brother?',['Yoshida Shoin','Takasugi Shinsaku','Sakamoto Ryoma']]},
+motokichi:{n:'Takahashi Motokichi',era:'Taisho–Showa',c:'A poet and bookseller who nurtured Gunma’s culture',
+b:'Born in Kuruwa-cho (now Honmachi), Maebashi, he graduated from Maebashi Middle School and joined the publisher Sanseido, then wrote poetry while working at his father’s bookshop, Kankodo. After his first collection “Enbo” (1922) came “Tanshi” and “Yaritsu.” He often visited his neighbour Hagiwara Sakutaro to discuss poetry, religion and philosophy. After the war he ran Kankodo and led Gunma’s cultural life as head of the Gunma PEN Club and the Gunma Poets’ Association.',
+l:['1893: Born in Kuruwa-cho, Maebashi','Graduates Maebashi Middle School; joins Sanseido','Writes poetry while working at the family bookshop Kankodo','1922: First collection “Enbo”','Postwar: Heads the Gunma PEN Club; dies in 1965'],
+t:'He wrote the school song of Maebashi Girls’ High School, which is still sung today.',p:'Maebashi Literature Museum',le:'Even while working, not giving up on expression and local culture.',q:['What was the name of Motokichi’s bookshop?',['Kankodo','Kinokuniya','Maruzen']]}
+};
+const UI={
+ja:{sub:'水と緑と詩のまち',lead:'剣聖から詩人まで。前橋に生まれ、前橋で学び、前橋を形づくった先人たちの物語。',people:'人の先人',years:'年の歴史',fields:'つの分野',open:'図鑑をひらく',map:'さんぽマップ',links:'つながり',tl:'年表',quiz:'診断',all:'すべて',v1:'Vol.1',v2:'Vol.2',
+ h_people:'先人の図鑑',l_people:'カードを押すと、くわしい解説とクイズが開きます。',life:'あゆみ',words:'ことば',trivia:'豆知識',place:'ゆかりの地',learn:'この人から学べること',quizh:'クイズ',rel:'つながる人',ok:'正解です！',ng:'おしい！ 緑の答えが正解です。',soon:'肖像は準備中です'},
+en:{sub:'A city of water, green and poetry',lead:'From a sword saint to poets — the people who were born, studied and built the city of Maebashi.',people:'people',years:'years of history',fields:'fields',open:'Open the guide',map:'Walking map',links:'Connections',tl:'Timeline',quiz:'Quiz',all:'All',v1:'Vol.1',v2:'Vol.2',
+ h_people:'The people of Maebashi',l_people:'Tap a card to read the story and try a quiz.',life:'Life',words:'Words',trivia:'Did you know?',place:'Where to visit',learn:'What we can learn',quizh:'Quiz',rel:'Connected people',ok:'Correct!',ng:'Close! The green answer is right.',soon:'Portrait coming soon'}
+};
+const GEN={bu:['Samurai & domain'],ma:['Town & nation'],it:['Silk & soil'],sh:['Poetry & words']};
+
+// ---- 言語
+const qsl=new URLSearchParams(location.search).get('lang');
+let LANG='ja';try{LANG=qsl||localStorage.getItem('mz-lang')||'ja'}catch(e){LANG=qsl||'ja'}
+if(LANG!=='en')LANG='ja';
+const en=()=>LANG==='en',U=k=>UI[LANG][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=g=>`var(${G[g][1]})`;
-const NM=p=>p.name.replace('伊勢守','<wbr>伊勢守<wbr>');
+const gname=g=>en()?GEN[g][0]:G[g][0];
+const E=p=>EN[p.id];
+const NM=p=>en()?E(p).n:p.name.replace('伊勢守','<wbr>伊勢守<wbr>');
+const nm=p=>en()?E(p).n:p.name;
+const shortN=p=>en()?E(p).n.split(' ').pop():p.name.replace('上泉伊勢守信綱','上泉信綱');
+const yr=p=>en()?p.yr.replace(/(\d+)ごろ/g,'c.$1').replace('〜','–'):p.yr;
+const era=p=>en()?E(p).era:p.era;
+const ctc=p=>en()?E(p).c:W(p.catch);
+// 肖像がまだない人は、名前の一字の紋章で表示
+const HAS=new Set(['nobutsuna','tadakiyo','naokatsu','zentaro','katori','suzuki','funatsu','hayami','bocho','sakutaro','kyojiro','banson']);
 const face=p=>`img/${p.id}.webp?v=1`,bust=p=>`img/bust/${p.id}.webp?v=1`,gic=g=>`img/ic-${g}.webp?v=1`;
-const tag=g=>`<span class="tag" style="--c:${col(g)}">${G[g][0]}</span>`;
+const fimg=(p,px,extra='')=>HAS.has(p.id)?`<img src="${face(p)}" alt="${esc(nm(p))}" title="${esc(nm(p))}" width="${px}" height="${px}" loading="lazy" style="--c:${col(p.g)}" ${extra}>`:`<span class="kj" role="img" aria-label="${esc(nm(p))}" title="${esc(nm(p))}" style="--c:${col(p.g)};width:${px}px;height:${px}px;font-size:${Math.round(px*.55)}px">${p.k}</span>`;
+const tag=g=>`<span class="tag" style="--c:${col(g)}">${gname(g)}</span>`;
 const no=p=>'No.'+String(P.indexOf(p)+1).padStart(2,'0');
+// 相互のつながりを足す
+[['tadakiyo','shigetada'],['naokatsu','tomonori'],['naokatsu','fukasawa'],['hayami','fukasawa'],['katori','hisa'],['sakutaro','motokichi']].forEach(([a,b])=>{if(!by[a].rel.includes(b))by[a].rel.push(b)});
 
-let cur='all';
+// ---- 静的な文の切り替え
+function applyStatic(){
+ document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.ja==null)el.dataset.ja=el.innerHTML;el.innerHTML=en()?el.dataset.en:el.dataset.ja});
+ document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.jaPh==null)el.dataset.jaPh=el.placeholder;el.placeholder=en()?el.dataset.enPh:el.dataset.jaPh});
+ document.title=en()?'Maebashi Zukan — Pioneers of Maebashi':'前橋図鑑';
+ langBtn.textContent=en()?'日本語':'English';
+ langBtn.setAttribute('aria-label',en()?'日本語で表示':'Show in English');
+}
+const langBtn=document.getElementById('lang');
+langBtn.addEventListener('click',()=>{LANG=en()?'ja':'en';try{localStorage.setItem('mz-lang',LANG)}catch(e){}try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}renderAll()});
+
+// ---- カード一覧
+let cur='all',curV='all';
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
-function drawChips(){chips.innerHTML=`<button class="all" data-g="all" aria-pressed="${cur==='all'}">すべて</button>`+Object.entries(G).map(([k,v])=>`<button data-g="${k}" aria-pressed="${k===cur}"><img src="${gic(k)}" alt="" width="68" height="68">${v[0]}</button>`).join('')}
-function drawGrid(){grid.innerHTML=P.filter(p=>cur==='all'||p.g===cur).map(p=>`<button class="card" data-id="${p.id}" style="--c:${col(p.g)}"><span class="no">${no(p)}</span><img class="gi" src="${gic(p.g)}" alt="" width="68" height="68"><div class="pic"><img src="${bust(p)}" alt="${p.name}の肖像（イメージ）" width="384" height="384" loading="lazy"></div><div class="tx"><div class="kn">${p.kana}</div><div class="nm">${NM(p)}</div><div class="yr"><span class="nw">${p.era}</span>　<span class="nw">${p.yr}</span></div><div class="ct">${W(p.catch)}</div></div></button>`).join('')}
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;drawChips();drawGrid()});
+function drawChips(){chips.innerHTML=`<button class="all" data-g="all" aria-pressed="${cur==='all'}">${U('all')}</button>`+Object.keys(G).map(k=>`<button data-g="${k}" aria-pressed="${k===cur}"><img src="${gic(k)}" alt="" width="68" height="68">${gname(k)}</button>`).join('')+`<span class="sep" aria-hidden="true"></span>`+['1','2'].map(v=>`<button class="all vol" data-v="${v}" aria-pressed="${curV===v}">${U('v'+v)}</button>`).join('')}
+function drawGrid(){grid.innerHTML=P.filter(p=>(cur==='all'||p.g===cur)&&(curV==='all'||String(p.vol||1)===curV)).map(p=>`<button class="card" data-id="${p.id}" style="--c:${col(p.g)}"><span class="no">${no(p)}${p.vol===2?' <i class="new">Vol.2</i>':''}</span><img class="gi" src="${gic(p.g)}" alt="" width="68" height="68"><div class="pic">${HAS.has(p.id)?`<img src="${bust(p)}" alt="${esc(nm(p))}${en()?' (imagined portrait)':'の肖像（イメージ）'}" width="384" height="384" loading="lazy">`:`<span class="kjb" role="img" aria-label="${esc(nm(p))}">${p.k}</span>`}</div><div class="tx"><div class="kn">${en()?p.name:p.kana}</div><div class="nm">${NM(p)}</div><div class="yr"><span class="nw">${era(p)}</span>　<span class="nw">${yr(p)}</span></div><div class="ct">${ctc(p)}</div></div></button>`).join('')}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){curV=curV===b.dataset.v?'all':b.dataset.v}else{cur=b.dataset.g}drawChips();drawGrid()});
 grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id)});
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(fine){grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});grid.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''})}
-drawChips();drawGrid();
 
+// ---- 人物ダイアログ
 const dlg=document.getElementById('dlg'),dc=document.getElementById('dc');
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function open(id){
- const p=by[id];if(!p)return;const i=P.indexOf(p);
+ const p=by[id];if(!p)return;const i=P.indexOf(p),e=E(p);
  const prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];
- const q=p.quote?`<h4>ことば</h4><blockquote>${esc(p.quote.t).replace(/\n/g,'<br>')}${p.quote.r?`<small>${p.quote.r}</small>`:''}<small>${p.quote.s}</small></blockquote>`:'';
- const rel=p.rel.length?`<h4>つながる人</h4><div class="rel">${p.rel.map(r=>`<button data-go="${r}"><img src="${face(by[r])}" alt="" width="68" height="68">${by[r].name}</button>`).join('')}</div>`:'';
- dc.innerHTML=`<div style="--c:${col(p.g)}"><div class="dh"><div class="tt"><img class="gi" src="${gic(p.g)}" alt="" width="68" height="68"><div class="kana">${p.kana}</div><h3 id="dn">${NM(p)}</h3><div class="meta"><span class="nw">${p.en}</span>　<span class="nw">${p.yr}</span>　<span class="nw">${p.era}</span></div></div><img class="bust" src="${bust(p)}" alt="${p.name}の肖像（イメージ）" width="384" height="384"><button class="x" data-close aria-label="閉じる">×</button></div>
- <div class="db"><p class="catch">${W(p.catch)}</p><p>${p.body}</p>
- <h4>あゆみ</h4><ul class="life">${p.life.map(l=>`<li>${l}</li>`).join('')}</ul>${q}
- <h4>豆知識</h4><p>${p.tri}</p>
- <h4>ゆかりの地</h4><p>${p.place}</p>
- <h4>この人から学べること</h4><p>${p.learn}</p>
- <h4>クイズ</h4><div class="qz"><p style="margin:0">${p.quiz[0]}</p>${shuffle(p.quiz[1].map((c,j)=>[c,j])).map(([c,j])=>`<button data-a="${j}">${c}</button>`).join('')}<div class="msg" aria-live="polite"></div></div>
+ const q=p.quote?`<h4>${U('words')}</h4><blockquote>${esc(p.quote.t).replace(/\n/g,'<br>')}${p.quote.r?`<small>${p.quote.r}</small>`:''}<small>${p.quote.s}${en()?' (original Japanese)':''}</small></blockquote>`:'';
+ const rel=p.rel.length?`<h4>${U('rel')}</h4><div class="rel">${p.rel.map(r=>`<button data-go="${r}">${fimg(by[r],34)}${nm(by[r])}</button>`).join('')}</div>`:'';
+ const qz=en()?e.q:p.quiz;
+ const life=en()?e.l:p.life;
+ dc.innerHTML=`<div style="--c:${col(p.g)}"><div class="dh"><div class="tt"><img class="gi" src="${gic(p.g)}" alt="" width="68" height="68"><div class="kana">${en()?p.name+'　'+p.kana:p.kana}</div><h3 id="dn">${NM(p)}</h3><div class="meta">${en()?'':`<span class="nw">${p.en}</span>　`}<span class="nw">${yr(p)}</span>　<span class="nw">${era(p)}</span></div></div>${HAS.has(p.id)?`<img class="bust" src="${bust(p)}" alt="" width="384" height="384">`:`<span class="bust kjd" aria-hidden="true">${p.k}</span>`}<button class="x" data-close aria-label="${en()?'Close':'閉じる'}">×</button></div>
+ <div class="db"><p class="catch">${ctc(p)}</p><p>${en()?e.b:p.body}</p>
+ <h4>${U('life')}</h4><ul class="life">${life.map(l=>`<li>${l}</li>`).join('')}</ul>${q}
+ <h4>${U('trivia')}</h4><p>${en()?e.t:p.tri}</p>
+ <h4>${U('place')}</h4><p>${en()?e.p:p.place}</p>
+ <h4>${U('learn')}</h4><p>${en()?e.le:p.learn}</p>
+ <h4>${U('quizh')}</h4><div class="qz"><p style="margin:0">${qz[0]}</p>${shuffle(qz[1].map((c,j)=>[c,j])).map(([c,j])=>`<button data-a="${j}">${c}</button>`).join('')}<div class="msg" aria-live="polite"></div></div>
  ${rel}
- <div class="nav2"><button data-go="${prev.id}">← ${prev.name}</button><button data-go="${next.id}">${next.name} →</button></div></div></div>`;
+ ${HAS.has(p.id)?'':`<p class="soon">${U('soon')}</p>`}
+ <div class="nav2"><button data-go="${prev.id}">← ${nm(prev)}</button><button data-go="${next.id}">${nm(next)} →</button></div></div></div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
- try{history.replaceState(null,'','#'+id)}catch(e){}
+ try{history.replaceState(null,'','#'+id)}catch(err){}
 }
 dlg.addEventListener('click',e=>{
  if(e.target===dlg||e.target.closest('[data-close]')){dlg.close();return}
  const g=e.target.closest('[data-go]');if(g){open(g.dataset.go);return}
+ const pp=e.target.closest('[data-poem]');if(pp){openPoem(pp.dataset.poem);return}
  const a=e.target.closest('[data-a]');
- if(a){const box=a.parentElement;if(box.dataset.done)return;box.dataset.done=1;const ok=a.dataset.a==='0';a.classList.add(ok?'ok':'ng');if(!ok)box.querySelector('[data-a="0"]').classList.add('ok');box.querySelector('.msg').textContent=ok?'正解です！':'おしい！ 緑の答えが正解です。'}
+ if(a){const box=a.parentElement;if(box.dataset.done)return;box.dataset.done=1;const ok=a.dataset.a==='0';a.classList.add(ok?'ok':'ng');if(!ok)box.querySelector('[data-a="0"]').classList.add('ok');box.querySelector('.msg').textContent=ok?U('ok'):U('ng')}
 });
-dlg.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+dlg.addEventListener('close',()=>{const au=dlg.querySelector('audio');au&&au.pause();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 
-const tl=document.getElementById('tl'),y0=1500,y1=1950,sp=y1-y0;
-tl.innerHTML=`<div class="axis">${[1500,1600,1700,1800,1900].map(t=>`<span style="left:${(t-y0)/sp*100}%">${t}</span>`).join('')}</div>`+
- [...P].sort((a,b)=>a.b-b.b).map(p=>`<div class="row"><button data-id="${p.id}"><img src="${face(p)}" alt="" width="68" height="68" loading="lazy"><span>${p.name.replace('上泉伊勢守信綱','上泉信綱')}</span></button><div class="track"><div class="bar2" title="${p.yr}" style="--c:${col(p.g)};left:${(p.b-y0)/sp*100}%;width:${(p.d-p.b)/sp*100}%"></div></div></div>`).join('');
-tl.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
-
-const exs=['地元のために、自分のお金や時間を使って何か始めたい','学校になじめないけれど、言葉や音楽で表現したい','新しい技術を海外から学んで、ものづくりに生かしたい','部活の技をきわめて、後輩に教えられるようになりたい'];
-const ex=document.getElementById('ex'),qi=document.getElementById('q'),res=document.getElementById('res');
-ex.innerHTML=exs.map(s=>`<button>${s.replace(/、/g,'、<wbr>')}</button>`).join('');
-ex.addEventListener('click',e=>{const b=e.target.closest('button');if(b){qi.value=b.textContent;run()}});
-document.getElementById('go').addEventListener('click',run);
-function run(){
- const t=qi.value.trim();
- if(!t){res.innerHTML='<div class="empty">まず、ひとこと書いてみてください。</div>';return}
- let best=null,bs=-1,hits=[];
- for(const p of P){const h=p.kw.filter(k=>t.includes(k));const s=h.reduce((a,k)=>a+k.length,0);if(s>bs){bs=s;best=p;hits=h}}
- if(bs<=0){best=P[[...t].reduce((a,c)=>a+c.charCodeAt(0),0)%P.length];hits=[]}
- res.innerHTML=`<div class="top" style="--c:${col(best.g)}"><div class="pp"><img src="${face(best)}" alt="" width="256" height="256"></div><div>${tag(best.g)}<h3>${NM(best)}</h3><div style="color:var(--sub);font-size:14px">${best.yr}</div></div></div>
- <dl><dt>共通点</dt><dd>${hits.length?`あなたの言葉「${hits.map(esc).join('」「')}」は、${best.name}の生き方に重なります。${T(best.catch)}。`:`はっきり重なる言葉は見つかりませんでしたが、${best.name}の歩みにヒントがあるかもしれません。${T(best.catch)}。`}</dd>
- <dt>学べること</dt><dd>${best.learn}</dd></dl>
- <button class="open" data-id="${best.id}">${best.name}のページを開く</button>`;
+// ---- 年表（人物＋前橋の出来事）
+const tl=document.getElementById('tl'),y0=1500,y1=1950,sp=y1-y0,X=y=>(y-y0)/sp*100;
+function drawTL(){
+ tl.innerHTML=`<div class="axis">${[1500,1600,1700,1800,1900].map(t=>`<span style="left:${X(t)}%">${t}</span>`).join('')}</div>`+
+ [...P].sort((a,b)=>a.b-b.b).map(p=>`<div class="row"><button data-id="${p.id}">${fimg(p,30)}<span>${shortN(p)}</span></button><div class="track"><div class="bar2" title="${yr(p)}" style="--c:${col(p.g)};left:${X(p.b)}%;width:${(p.d-p.b)/sp*100}%"></div></div></div>`).join('')+
+ `<div class="row evrow"><span class="evl">${en()?'Events':'できごと'}</span><div class="track">${EV.map((v,i)=>`<button class="evd" data-ev="${i}" style="left:${X(v[0])}%" aria-label="${v[0]} ${esc(en()?v[2]:v[1])}"></button>`).join('')}</div></div>`+
+ `<ol class="evs">${EV.map((v,i)=>`<li data-ev="${i}"><b>${v[0]}</b><span>${en()?v[2]:v[1]}</span></li>`).join('')}</ol>`;
 }
-res.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
+tl.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){open(b.dataset.id);return}const v=e.target.closest('[data-ev]');if(v){const i=v.dataset.ev;tl.querySelectorAll('[data-ev]').forEach(x=>x.classList.toggle('on',x.dataset.ev===i));const li=tl.querySelector(`li[data-ev="${i}"]`);v.tagName==='BUTTON'&&li&&li.scrollIntoView({block:'nearest',behavior:'smooth'})}});
 
+// ---- 詩のページ
+const AUD=new Set([]);// 朗読音声ができたら id を入れる（audio/<id>.mp3）
+const poems=document.getElementById('poems');
+function drawPoems(){poems.innerHTML=POEMS.map(m=>{const p=by[m.who];const first=m.body.split('\n')[0];return `<button class="poem" data-poem="${m.id}" style="--c:${col(p.g)}">${fimg(p,44,'class="who"').replace('class="kj"','class="kj who"')}<span class="au">${nm(p)}</span><span class="pt">${m.t}</span><span class="ps">${m.sub?m.sub+'　':''}${m.src}</span>${en()?`<span class="ps">${m.en}</span>`:''}<span class="pl">${first}…</span></button>`}).join('')}
+poems.addEventListener('click',e=>{const b=e.target.closest('[data-poem]');if(b)openPoem(b.dataset.poem)});
+function openPoem(id){
+ const m=POEMS.find(x=>x.id===id);if(!m)return;const p=by[m.who],i=POEMS.indexOf(m);
+ const prev=POEMS[(i+POEMS.length-1)%POEMS.length],next=POEMS[(i+1)%POEMS.length];
+ dc.innerHTML=`<div style="--c:${col(p.g)}"><div class="dh"><div class="tt"><div class="kana">${nm(p)}</div><h3 id="dn">${m.t}</h3><div class="meta">${m.sub?m.sub+'　':''}${m.src}</div></div>${HAS.has(p.id)?`<img class="bust" src="${bust(p)}" alt="" width="384" height="384">`:`<span class="bust kjd" aria-hidden="true">${p.k}</span>`}<button class="x" data-close aria-label="${en()?'Close':'閉じる'}">×</button></div>
+ <div class="db">${en()?`<p>${m.en}</p>`:''}
+ ${AUD.has(id)?`<audio controls preload="none" src="audio/${id}.mp3" style="width:100%"></audio><p class="soon">${en()?'Narration: VOICEVOX:Aoyama Ryusei':'朗読：VOICEVOX:青山龍星'}</p>`:`<p class="soon">${en()?'Narration (VOICEVOX: Aoyama Ryusei) is coming soon.':'朗読（VOICEVOX:青山龍星）は準備中です。'}</p>`}
+ <div class="pv-wrap"><div class="pv" lang="ja">${esc(m.body)}</div></div>
+ <p class="soon">${en()?'Text: Aozora Bunko (public domain). Scroll sideways to read.':'本文：青空文庫。縦書きです。横にスクロールして読めます。'}</p>
+ <div class="rel"><button data-go="${p.id}">${fimg(p,34)}${en()?'About ':''}${nm(p)}${en()?'':'のページへ'}</button></div>
+ <div class="nav2"><button data-poem="${prev.id}">← ${prev.t}</button><button data-poem="${next.id}">${next.t} →</button></div></div></div>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ const pw=dc.querySelector('.pv-wrap');pw&&(pw.scrollLeft=pw.scrollWidth);
+}
 
-// ---- つながり図 ----
-// 2026-12-12 裏取り：人魚詩社（朔太郎・犀星・暮鳥）、前橋城再建は生糸商人らの帰還運動と寄付（財務省『ファイナンス』2023年1月）、
-// 楫取転任時に県庁誘致の有志が留任運動（前橋市資料）、龍海院に酒井家墓所と下村善太郎の墓、鈴木・朔太郎・恭次郎は群馬県中学校〜前橋中学（現・前橋高校）
+// ---- 5問診断
+const SD=[
+ {q:['休みの日、いちばんしたいことは？','What do you most want to do on a day off?'],o:[
+  [['体を動かして、技をみがく','Train my body and polish a skill'],{nobutsuna:3,shigetada:1,suzuki:1}],
+  [['本を読んだり、何か書いたりする','Read, or write something'],{sakutaro:2,bocho:2,banson:2,motokichi:2,kyojiro:1}],
+  [['まちを歩いて、人と話す','Walk around town and talk with people'],{zentaro:2,katori:2,hisa:1,tsukui:1}],
+  [['ものを作ったり、育てたりする','Make or grow things'],{hayami:2,funatsu:3,fukasawa:2}]]},
+ {q:['いちばん大事にしたいものは？','What matters most to you?'],o:[
+  [['地元の人たちの暮らし','The lives of local people'],{zentaro:2,tsukui:3,katori:1,naokatsu:1}],
+  [['新しいことへの挑戦','Trying something new'],{kyojiro:3,hayami:2,fukasawa:1,bocho:1}],
+  [['信じる道と、まごころ','My beliefs and sincerity'],{hisa:3,bocho:2,nobutsuna:1,fukasawa:1}],
+  [['組織や国を守る責任','Responsibility for my team or country'],{tadakiyo:3,suzuki:3,tomonori:1}]]},
+ {q:['大きな壁にぶつかったら？','When you hit a big wall…'],o:[
+  [['一度はなれて、別の場所からやり直す','Step away and start over somewhere else'],{zentaro:3,tomonori:2,shigetada:1}],
+  [['ことばにして、気持ちを整理する','Put my feelings into words'],{sakutaro:3,banson:1,motokichi:1}],
+  [['工夫と計算で、ねばり強く','Keep at it with ideas and numbers'],{funatsu:2,hayami:2,naokatsu:1}],
+  [['自分が引き受けて、決める','Take it on myself and decide'],{suzuki:3,tadakiyo:1,naokatsu:2}]]},
+ {q:['チームでの役割は？','Your role in a team?'],o:[
+  [['先頭に立って引っぱる','Lead from the front'],{shigetada:2,katori:2,naokatsu:1,nobutsuna:1}],
+  [['うらで全体を回す','Keep things running behind the scenes'],{tadakiyo:3,hisa:2,motokichi:1}],
+  [['教えて、人を育てる','Teach and grow others'],{nobutsuna:2,tsukui:2,funatsu:1,motokichi:1,banson:1}],
+  [['型をやぶって、アイデアを出す','Break the mould with new ideas'],{kyojiro:3,bocho:1,sakutaro:1,fukasawa:1}]]},
+ {q:['好きな前橋の景色は？','Your favourite Maebashi view?'],o:[
+  [['赤城山と、すそ野の畑','Mount Akagi and its farmland'],{funatsu:2,nobutsuna:1,kyojiro:1}],
+  [['柳がゆれる広瀬川','The willow-lined Hirose River'],{sakutaro:2,motokichi:2,banson:2}],
+  [['前橋公園の桜と臨江閣','Cherry blossoms at Maebashi Park and Rinkokaku'],{zentaro:1,katori:2,hisa:2}],
+  [['利根川と、お城のあと','The Tone River and the castle site'],{naokatsu:2,tomonori:2,shigetada:1,tadakiyo:1}]]}
+];
+let sdA=[];
+const sdq=document.getElementById('sdq'),sdres=document.getElementById('sdres');
+function drawSD(){
+ const n=sdA.length;
+ if(n>=SD.length){sdq.innerHTML=`<div class="sd-prog">${SD.map(()=>'<i class="on"></i>').join('')}</div><h3>${en()?'Done!':'診断しました'}</h3><div class="sd-btns"><button class="s" data-sd="again">${en()?'Try again':'もう一度'}</button></div>`;showSD();return}
+ const s=SD[n],L=en()?1:0;
+ sdq.innerHTML=`<div class="sd-prog">${SD.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><div class="n">${en()?'Question':'質問'} ${n+1} / ${SD.length}</div><h3>${s.q[L]}</h3><div class="sd-opts">${s.o.map((o,i)=>`<button data-o="${i}">${o[0][L]}</button>`).join('')}</div>${n?`<button class="sd-back" data-sd="back">← ${en()?'Back':'ひとつ戻る'}</button>`:''}`;
+ if(!n)sdres.innerHTML=`<div class="empty"><div><img src="img/ic-akagi.webp?v=1" alt="" width="128" height="128">${en()?'Your result will appear here.':'ここに結果が出ます。'}</div></div>`;
+}
+function showSD(){
+ const sc={};P.forEach(p=>sc[p.id]=0);const why={};
+ sdA.forEach((a,i)=>{const o=SD[i].o[a];for(const[k,v]of Object.entries(o[1])){sc[k]+=v;(why[k]=why[k]||[]).push(o[0][en()?1:0])}});
+ const rank=P.map(p=>p.id).sort((a,b)=>sc[b]-sc[a]||P.indexOf(by[a])-P.indexOf(by[b]));
+ const b=by[rank[0]],e=E(b);
+ sdres.innerHTML=`<div class="sd-top" style="--c:${col(b.g)}"><div class="pp">${HAS.has(b.id)?`<img src="${face(b)}" alt="" width="256" height="256">`:b.k}</div><div><div style="font-size:14px;color:var(--sub)">${en()?'You are most like…':'あなたに似ているのは'}</div>${tag(b.g)}<h3>${NM(b)}</h3><div style="color:var(--sub);font-size:14px">${yr(b)}</div></div></div>
+ <dl><dt>${en()?'In common':'共通点'}</dt><dd>${en()?`You chose “${(why[b.id]||[]).join('”, “')}.” ${e.c}.`:`あなたが選んだ「${(why[b.id]||[]).join('」「')}」は、${b.name}の生き方に重なります。${T(b.catch)}。`}</dd>
+ <dt>${U('learn')}</dt><dd>${en()?e.le:b.learn}</dd></dl>
+ <div style="margin-top:14px;font-size:14px;color:var(--sub)">${en()?'Also close to you':'こちらの先人にも近いです'}</div>
+ <div class="sd-also">${rank.slice(1,3).map(id=>`<button data-id="${id}">${fimg(by[id],34)}${nm(by[id])}</button>`).join('')}</div>
+ <div class="sd-btns"><button class="p" data-id="${b.id}">${en()?'Read about '+e.n:b.name+'のページを開く'}</button><button class="s" data-share="${b.id}">${en()?'Share':'結果をシェア'}</button></div>`;
+}
+sdq.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o){sdA.push(+o.dataset.o);drawSD();if(sdA.length>=SD.length&&innerWidth<860)sdres.scrollIntoView({behavior:'smooth',block:'start'});return}const s=e.target.closest('[data-sd]');if(s){if(s.dataset.sd==='back')sdA.pop();else sdA=[];drawSD()}});
+sdres.addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(b){open(b.dataset.id);return}const sh=e.target.closest('[data-share]');if(sh){const p=by[sh.dataset.share];const url=location.origin+location.pathname+'#'+p.id;const text=en()?`My Maebashi pioneer is ${E(p).n}! #MaebashiZukan`:`前橋の先人で、わたしに似ているのは「${p.name}」でした。 #前橋図鑑`;try{if(navigator.share){await navigator.share({title:en()?'Maebashi Zukan':'前橋図鑑',text,url});return}await navigator.clipboard.writeText(text+' '+url);sh.textContent=en()?'Copied!':'コピーしました'}catch(err){}}});
+
+// ---- つながり図
 const REL=[
  ['sakutaro','bocho','人魚詩社の仲間','朔太郎・室生犀星と3人で「人魚詩社」をつくり、雑誌『卓上噴水』を出しました。'],
  ['sakutaro','kyojiro','同じ前橋、同じ「萩原」','血のつながりはありませんが、恭次郎は朔太郎を兄のように慕いました。'],
@@ -505,60 +889,95 @@ const REL=[
  ['naokatsu','tadakiyo','ともに前橋の藩主','時代はちがいますが、酒井家の忠清も松平家の直克も、前橋を治めた藩主です。'],
  ['tadakiyo','zentaro','同じお寺に眠る','龍海院には酒井家歴代の墓所があり、下村善太郎の墓もあります。'],
  ['hayami','zentaro','生糸のまち前橋','速水は製糸の技術で、下村は生糸の商いで、「糸のまち」前橋を支えました。'],
- ['hayami','funatsu','明治の近代化を、糸と土から','同じ明治の群馬で、速水は製糸、船津は農業を新しいやり方に変えました。']
+ ['hayami','funatsu','明治の近代化を、糸と土から','同じ明治の群馬で、速水は製糸、船津は農業を新しいやり方に変えました。'],
+ ...REL2.map(r=>[r[0],r[1],r[2],r[3]])
 ];
-const ORD=['nobutsuna','tadakiyo','naokatsu','zentaro','katori','suzuki','hayami','funatsu','sakutaro','bocho','kyojiro','banson'];
-const tgsvg=document.getElementById('tgsvg'),tgfig=document.getElementById('tgfig'),rels=document.getElementById('rels');
-const C=400,R=300,pos={};
-ORD.forEach((id,i)=>{const a=-Math.PI/2+i*2*Math.PI/ORD.length;pos[id]=[C+R*Math.cos(a),C+R*Math.sin(a)]});
+const RELEN=[
+ ['The Ningyo Poetry Society','With Muro Saisei, the three founded the Ningyo Poetry Society and published the magazine “Takujo Funsui.”'],
+ ['Same town, same surname','Not related by blood, Kyojiro looked up to Sakutaro like an older brother.'],
+ ['Poets of “the hometown of modern poetry”','The Maebashi Literature Museum introduces Banson and Kyojiro alongside Sakutaro.'],
+ ['Seniors and juniors of one school','Suzuki attended Gunma Middle School; Sakutaro and Kyojiro, Maebashi Middle School — both today’s Maebashi High School.'],
+ ['Bringing the prefectural office to Maebashi','Governor Katori, and Shimomura who funded the move. When rumours of Katori’s transfer spread, those citizens campaigned for him to stay.'],
+ ['Winning back the castle and the domain','The castle’s rebuilding and the domain’s return were driven by the campaign and donations of Maebashi silk merchants like Shimomura.'],
+ ['Both lords of Maebashi','Different eras, but Tadakiyo of the Sakai and Naokatsu of the Matsudaira both ruled Maebashi.'],
+ ['Resting at the same temple','Ryukai-in holds the Sakai lords’ graves — and the grave of Shimomura Zentaro.'],
+ ['Maebashi, city of silk','Hayami with reeling technology, Shimomura with the silk trade — both supported the “silk city.”'],
+ ['Modernising Meiji through silk and soil','In Meiji Gunma, Hayami renewed silk reeling and Funatsu renewed farming.'],
+ ...REL2.map(r=>['',r[4]])
+];
+const relT=i=>en()?(RELEN[i][0]||RELEN[i][1].split(/[—.]/)[0]):REL[i][2],relX=i=>en()?RELEN[i][1]:REL[i][3];
+const ORD=['nobutsuna','shigetada','tadakiyo','tomonori','naokatsu','fukasawa','zentaro','katori','hisa','tsukui','suzuki','hayami','funatsu','bocho','sakutaro','motokichi','kyojiro','banson'];
+const tgsvg=document.getElementById('tgsvg'),tgfig=document.getElementById('tgfig'),rels=document.getElementById('rels'),tgcap=document.getElementById('tgcap');
+const C=500,R=318,NR=40,pos={},ang={};
+ORD.forEach((id,i)=>{const a=-Math.PI/2+i*2*Math.PI/ORD.length;ang[id]=a;pos[id]=[C+R*Math.cos(a),C+R*Math.sin(a)]});
 const curve=(a,b)=>{const[x1,y1]=pos[a],[x2,y2]=pos[b];const mx=(x1+x2)/2,my=(y1+y2)/2;const cx=mx+(C-mx)*.45,cy=my+(C-my)*.45;return{d:`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`,m:[(x1+2*cx+x2)/4,(y1+2*cy+y2)/4]}};
-let s=`<defs>${ORD.map(id=>`<clipPath id="cp-${id}"><circle cx="${pos[id][0]}" cy="${pos[id][1]}" r="44"/></clipPath>`).join('')}</defs>`;
-s+=ORD.map(id=>`<line class="spoke" x1="${C}" y1="${C}" x2="${pos[id][0]}" y2="${pos[id][1]}"/>`).join('');
-s+=REL.map((r,i)=>`<path class="edge" data-i="${i}" d="${curve(r[0],r[1]).d}"/>`).join('');
-s+=`<g class="center"><circle class="cbg" cx="${C}" cy="${C}" r="62"/><image href="img/ic-akagi.webp?v=1" x="${C-46}" y="${C-70}" width="92" height="92"/><text x="${C}" y="${C+28}">前橋</text></g>`;
-s+=ORD.map(id=>{const p=by[id],[x,y]=pos[id];const below=y>C+20;return `<g class="nd" data-id="${id}" tabindex="0" role="button" aria-label="${p.name}のつながりを見る" style="--c:${col(p.g)}"><circle class="ring" cx="${x}" cy="${y}" r="50"/><image href="${face(p)}" x="${x-44}" y="${y-44}" width="88" height="88" clip-path="url(#cp-${id})"/><text x="${x}" y="${below?y+78:y-62}">${p.name.replace('上泉伊勢守信綱','上泉信綱')}</text></g>`}).join('');
-s+=REL.map((r,i)=>{const[mx,my]=curve(r[0],r[1]).m;return `<g class="badge"><circle cx="${mx}" cy="${my}" r="15"/><text x="${mx}" y="${my}">${i+1}</text></g>`}).join('');
-tgsvg.innerHTML=s;
-rels.innerHTML=REL.map((r,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${r[2]}</b><p>${r[3]}</p><div class="who">${[r[0],r[1]].map(id=>`<img src="${face(by[id])}" alt="${by[id].name}" title="${by[id].name}" width="68" height="68" loading="lazy" style="--c:${col(by[id].g)}">`).join('')}</div></div></li>`).join('');
+function drawTG(){
+ let s=`<defs>${ORD.map(id=>`<clipPath id="cp-${id}"><circle cx="${pos[id][0]}" cy="${pos[id][1]}" r="${NR-5}"/></clipPath>`).join('')}</defs>`;
+ s+=ORD.map(id=>`<line class="spoke" x1="${C}" y1="${C}" x2="${pos[id][0]}" y2="${pos[id][1]}"/>`).join('');
+ s+=REL.map((r,i)=>`<path class="edge" data-i="${i}" d="${curve(r[0],r[1]).d}"/>`).join('');
+ s+=`<g class="center"><circle class="cbg" cx="${C}" cy="${C}" r="66"/><image href="img/ic-akagi.webp?v=1" x="${C-48}" y="${C-74}" width="96" height="96"/><text x="${C}" y="${C+30}">${en()?'Maebashi':'前橋'}</text></g>`;
+ s+=ORD.map(id=>{const p=by[id],[x,y]=pos[id],a=ang[id],c=Math.cos(a),sn=Math.sin(a);const lx=x+c*(NR+12),ly=y+sn*(NR+12)+(sn>.3?20:sn<-.3?-6:7);const anc=Math.abs(c)<.35?'middle':c>0?'start':'end';
+  const inner=HAS.has(id)?`<image href="${face(p)}" x="${x-NR+5}" y="${y-NR+5}" width="${(NR-5)*2}" height="${(NR-5)*2}" clip-path="url(#cp-${id})"/>`:`<text class="kjt" x="${x}" y="${y+1}">${p.k}</text>`;
+  return `<g class="nd" data-id="${id}" tabindex="0" role="button" aria-label="${esc(nm(p))}" style="--c:${col(p.g)}"><circle class="ring" cx="${x}" cy="${y}" r="${NR}"/>${inner}<text class="lb" x="${lx}" y="${ly}" text-anchor="${anc}">${shortN(p)}</text></g>`}).join('');
+ s+=REL.map((r,i)=>{const[mx,my]=curve(r[0],r[1]).m;return `<g class="badge"><circle cx="${mx}" cy="${my}" r="15"/><text x="${mx}" y="${my}">${i+1}</text></g>`}).join('');
+ tgsvg.innerHTML=s;
+ tgsvg.setAttribute('aria-label',en()?'Diagram of connections between 18 pioneers':'18人の先人のつながりを表した図');
+ rels.innerHTML=REL.map((r,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${relT(i)}</b><p>${relX(i)}</p><div class="who">${[r[0],r[1]].map(id=>fimg(by[id],30)).join('')}</div></div></li>`).join('');
+ tgSel=null;tgcap.innerHTML=en()?'Tap a portrait to see its connections.':'肖像を押すと、その人のつながりが光ります。';
+}
 function lightRel(set,ids){tgfig.classList.toggle('focus',!!set);tgsvg.querySelectorAll('.edge').forEach(e=>e.classList.toggle('on',!!set&&set.has(+e.dataset.i)));rels.querySelectorAll('li').forEach(l=>l.classList.toggle('on',!!set&&set.has(+l.dataset.i)));tgsvg.querySelectorAll('.nd').forEach(n=>n.classList.toggle('dim',!!ids&&!ids.has(n.dataset.id)))}
 let tgSel=null;
-function pickNode(id){if(tgSel===id){tgSel=null;lightRel(null);return}tgSel=id;const set=new Set(),ids=new Set([id]);REL.forEach((r,i)=>{if(r[0]===id||r[1]===id){set.add(i);ids.add(r[0]);ids.add(r[1])}});lightRel(set,ids)}
+function pickNode(id){if(tgSel===id){tgSel=null;lightRel(null);tgcap.innerHTML=en()?'Tap a portrait to see its connections.':'肖像を押すと、その人のつながりが光ります。';return}tgSel=id;const set=new Set(),ids=new Set([id]);REL.forEach((r,i)=>{if(r[0]===id||r[1]===id){set.add(i);ids.add(r[0]);ids.add(r[1])}});lightRel(set,ids);const p=by[id];tgcap.innerHTML=`<b>${nm(p)}</b>　${en()?set.size+' connection'+(set.size>1?'s':''):'つながり '+set.size+'つ'}　<button data-id="${id}">${en()?'Open page':'ページを開く'}</button>`}
 tgsvg.addEventListener('click',e=>{const n=e.target.closest('.nd');if(n)pickNode(n.dataset.id)});
 tgsvg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.nd');if(n){e.preventDefault();pickNode(n.dataset.id)}}});
 tgsvg.addEventListener('dblclick',e=>{const n=e.target.closest('.nd');if(n)open(n.dataset.id)});
+tgcap.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
 rels.addEventListener('click',e=>{const l=e.target.closest('li');if(!l)return;const i=+l.dataset.i,r=REL[i];tgSel=null;lightRel(new Set([i]),new Set([r[0],r[1]]))});
 
-// ---- さんぽマップ ----
+// ---- さんぽマップ
 // 2026-12-12 裏取り：前橋文学館（千代田町3-12-10、一般100円・高校生以下無料、水曜休館）、萩原朔太郎記念館（広瀬川河畔・無料）、
 // 臨江閣（大手町3-15、1884年に楫取の提言で建てた迎賓館、国重要文化財）、前橋公園（楫取像・下村の桜・前橋城の土塁と砲台跡）、
-// 群馬県庁（前橋城本丸跡、32階展望ホール）、高浜公園（大手町一丁目、楫取君功徳之碑）、龍海院（紅雲町2-8-15、酒井家墓所・下村の墓、前橋駅から徒歩約15分）、
-// 蚕糸記念館（敷島町262、ばら園内）、政淳寺（田口町、萩原家の墓所）
+// 群馬県庁（前橋城本丸跡、32階展望ホール）、高浜公園（大手町一丁目、楫取君功徳之碑）、龍海院（紅雲町2-8-15）、
+// 蚕糸記念館（敷島町262、ばら園内）、政淳寺（田口町）、前橋東照宮（大手町3丁目、社殿は川越から移築）、前橋ハリストス正教会（千代田町1-4-22）
 const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const COURSES=[
- {id:'machi',tab:'街なか 徒歩コース',meta:'<span><b>前橋駅</b> から <b>中央前橋駅</b> まで</span><span>歩き＋見学で約3〜4時間（目安）</span>',
-  route:[[640,650],[470,600],[330,430],[268,350],[240,220],[420,300],[548,282],[605,352],[742,400]],
+ {id:'machi',tab:['街なか 徒歩コース','Downtown walk'],meta:['<span><b>前橋駅</b> から <b>中央前橋駅</b> まで</span><span>歩き＋見学で約3〜4時間（目安）</span>','<span>From <b>Maebashi Stn</b> to <b>Chuo-Maebashi Stn</b></span><span>About 3–4 hours with visits</span>'],
+  route:[[640,650],[470,600],[330,430],[268,350],[175,310],[240,220],[420,300],[548,282],[605,352],[690,230],[742,400]],
   stops:[
-  {n:'龍海院',xy:[470,600],who:['tadakiyo','zentaro'],t:'前橋藩主・酒井家の菩提寺。広い墓地に歴代藩主の墓が並び、下村善太郎の墓もあります。',i:'紅雲町2-8-15／前橋駅から徒歩約15分',q:'龍海院 前橋市紅雲町'},
-  {n:'高浜公園',xy:[330,430],who:['katori'],t:'「前群馬県令楫取君功徳之碑」が建つ小さな公園。楫取の転任を惜しんだ前橋の人々が建てました。',i:'大手町一丁目',q:'高浜公園 前橋市大手町'},
-  {n:'群馬県庁',xy:[268,350],who:['naokatsu','katori'],t:'前橋城の本丸があった場所。32階の展望ホールから赤城山や関東平野を見わたせます。',i:'大手町1-1-1／展望ホールは無料',q:'群馬県庁'},
-  {n:'臨江閣・前橋公園',xy:[240,220],who:['katori','zentaro','naokatsu'],t:'臨江閣は楫取の提言で1884年に建てられた迎賓館（国の重要文化財）。公園には「楫取素彦と松陰の短刀」像、下村が植えた桜の名所、前橋城の土塁と砲台跡があります。',i:'大手町3丁目',q:'臨江閣'},
-  {n:'前橋聖マッテア教会',xy:[420,300],who:['bocho'],t:'暮鳥が英語の夜学に通い、洗礼を受けた教会。今も礼拝に使われているので、外からそっと見学しましょう。',i:'大手町付近',q:'前橋聖マッテア教会'},
-  {n:'広瀬川詩の道・萩原朔太郎記念館',xy:[548,282],who:['sakutaro'],t:'柳の並ぶ川沿いに詩碑が点在します。記念館は朔太郎の生家の土蔵・書斎・離れ座敷を移したもので、入館無料。',i:'千代田町・広瀬川河畔',q:'萩原朔太郎記念館'},
-  {n:'前橋文学館',xy:[605,352],who:['sakutaro','kyojiro','banson','bocho'],t:'朔太郎の原稿や愛用品をはじめ、前橋の詩人たちの資料を展示。館の前には朔太郎の像があります。',i:'千代田町3-12-10／一般100円・高校生以下無料／水曜休館（祝日なら翌日）',q:'前橋文学館'}
+  {n:'龍海院',xy:[470,600],who:['shigetada','tadakiyo','zentaro'],t:'前橋藩主・酒井家の菩提寺。広い墓地に歴代藩主の墓が並び、下村善太郎の墓もあります。',i:'紅雲町2-8-15／前橋駅から徒歩約15分',q:'龍海院 前橋市紅雲町',
+   e:['Ryukai-in Temple','Family temple of the Sakai lords of Maebashi. Their graves line the grounds, along with Shimomura Zentaro’s.','2-8-15 Koun-cho / about 15 min walk from Maebashi Stn']},
+  {n:'高浜公園',xy:[330,430],who:['katori'],t:'「前群馬県令楫取君功徳之碑」が建つ小さな公園。楫取の転任を惜しんだ前橋の人々が建てました。',i:'大手町一丁目',q:'高浜公園 前橋市大手町',
+   e:['Takahama Park','A small park with the monument praising Governor Katori, raised by citizens who regretted his transfer.','Otemachi 1-chome']},
+  {n:'群馬県庁',xy:[268,350],who:['naokatsu','katori'],t:'前橋城の本丸があった場所。32階の展望ホールから赤城山や関東平野を見わたせます。',i:'大手町1-1-1／展望ホールは無料',q:'群馬県庁',
+   e:['Gunma Prefectural Office','On the site of Maebashi Castle’s main keep. The free 32nd-floor observation hall looks out to Mount Akagi.','1-1-1 Otemachi / observation hall free']},
+  {n:'前橋東照宮',xy:[175,310],who:['tomonori','naokatsu'],t:'江戸時代の終わりに松平家が前橋へもどったとき、川越から社殿を移した神社です。',i:'大手町3丁目',q:'前橋東照宮',
+   e:['Maebashi Toshogu Shrine','Its buildings were moved from Kawagoe when the Matsudaira lords returned to Maebashi at the end of the Edo period.','Otemachi 3-chome']},
+  {n:'臨江閣・前橋公園',xy:[240,220],who:['katori','hisa','zentaro','naokatsu'],t:'臨江閣は楫取の提言で1884年に建てられた迎賓館（国の重要文化財）。公園には「楫取素彦と松陰の短刀」像、下村が植えた桜の名所、前橋城の土塁と砲台跡があります。',i:'大手町3丁目',q:'臨江閣',
+   e:['Rinkokaku & Maebashi Park','Rinkokaku, a guest house built in 1884 at Katori’s suggestion, is an Important Cultural Property. The park has the statue of Katori, Shimomura’s cherry trees and castle earthworks.','Otemachi 3-chome']},
+  {n:'前橋聖マッテア教会',xy:[420,300],who:['bocho'],t:'暮鳥が英語の夜学に通い、洗礼を受けた教会。今も礼拝に使われているので、外からそっと見学しましょう。',i:'大手町付近',q:'前橋聖マッテア教会',
+   e:['St. Matthew’s Church','Where Bocho attended English night school and was baptised. A working church — please view from outside.','Near Otemachi']},
+  {n:'広瀬川詩の道・萩原朔太郎記念館',xy:[548,282],up:1,who:['sakutaro'],t:'柳の並ぶ川沿いに詩碑が点在します。記念館は朔太郎の生家の土蔵・書斎・離れ座敷を移したもので、入館無料。',i:'千代田町・広瀬川河畔',q:'萩原朔太郎記念館',
+   e:['Hirose River Poetry Path & Sakutaro Memorial Hall','Poem stones dot the willow-lined river. The hall is Sakutaro’s family storehouse, study and annex, moved here. Free.','Chiyoda-machi, Hirose riverside']},
+  {n:'前橋文学館',xy:[605,352],who:['sakutaro','kyojiro','banson','bocho','motokichi'],t:'朔太郎の原稿や愛用品をはじめ、前橋の詩人たちの資料を展示。館の前には朔太郎の像があります。',i:'千代田町3-12-10／一般100円・高校生以下無料／水曜休館（祝日なら翌日）',q:'前橋文学館',
+   e:['Maebashi Literature Museum','Manuscripts and belongings of Sakutaro and Maebashi’s poets. A statue of Sakutaro stands in front.','3-12-10 Chiyoda-machi / ¥100, free for high-school age and under / closed Wed']},
+  {n:'前橋ハリストス正教会',xy:[690,230],who:['fukasawa'],t:'前橋藩の元藩士たちが中心になって開いた正教会。深沢雄象も信仰を広めるために力を尽くしました。外から見学しましょう。',i:'千代田町1-4-22',q:'前橋ハリストス正教会',
+   e:['Maebashi Orthodox Church','Started mainly by former Maebashi samurai; Fukasawa Yuzo worked to spread the faith. Please view from outside.','1-4-22 Chiyoda-machi']}
  ]},
- {id:'kogai',tab:'郊外 車・バスコース',meta:'<span>車やバスで1日（目安）</span><span>赤城のふもとまで足をのばす</span>',
+ {id:'kogai',tab:['郊外 車・バスコース','Suburbs by car or bus'],meta:['<span>車やバスで1日（目安）</span><span>赤城のふもとまで足をのばす</span>','<span>A day by car or bus</span><span>Out to the foot of Mount Akagi</span>'],
   route:null,
   stops:[
-  {n:'敷島公園・前橋市蚕糸記念館',xy:[350,250],who:['hayami'],t:'ばら園の中にある擬洋風の建物で、「糸のまち」前橋の歴史を伝えます。ばら園は入園無料。',i:'敷島町262／前橋駅からバス約20分',q:'前橋市蚕糸記念館'},
-  {n:'政淳寺（萩原家の墓所）',xy:[380,120],who:['sakutaro'],t:'朔太郎の墓がある寺です。',i:'田口町',q:'政淳寺 前橋市田口町'},
-  {n:'富士見地区・原之郷',xy:[560,70],who:['funatsu'],t:'船津伝次平が生まれた土地。赤城山の南のすそ野に広がります。',i:'富士見町原之郷',q:'前橋市富士見町原之郷'},
-  {n:'県立前橋高校',xy:[690,300],who:['suzuki','sakutaro','kyojiro'],t:'鈴木貫太郎、萩原朔太郎、萩原恭次郎の母校の流れをくむ学校。現役の学校なので外から。',i:'下沖町',q:'群馬県立前橋高等学校'},
-  {n:'上泉町（上泉城跡）',xy:[840,560],who:['nobutsuna'],t:'剣聖・上泉伊勢守のふるさと。秋には「新陰流流祖祭」がひらかれます。',i:'上泉町',q:'上泉城跡 前橋市上泉町'},
-  {n:'龍海院（街なかコースにも）',xy:[520,610],who:['tadakiyo','zentaro'],t:'前橋駅の近く。酒井家の墓所と下村善太郎の墓があります。',i:'紅雲町2-8-15',q:'龍海院 前橋市紅雲町'}
+  {n:'敷島公園・前橋市蚕糸記念館',xy:[350,250],who:['hayami','fukasawa'],t:'ばら園の中にある擬洋風の建物で、「糸のまち」前橋の歴史を伝えます。ばら園は入園無料。',i:'敷島町262／前橋駅からバス約20分',q:'前橋市蚕糸記念館',
+   e:['Shikishima Park & Silk Memorial Hall','A Western-style building in the rose garden that tells the story of Maebashi as a silk city. The rose garden is free.','262 Shikishima-cho / ~20 min by bus from Maebashi Stn']},
+  {n:'政淳寺（萩原家の墓所）',xy:[380,120],who:['sakutaro'],t:'朔太郎の墓がある寺です。',i:'田口町',q:'政淳寺 前橋市田口町',e:['Seijun-ji Temple','The temple where Sakutaro is buried.','Taguchi-machi']},
+  {n:'富士見地区・原之郷',xy:[560,70],who:['funatsu'],t:'船津伝次平が生まれた土地。赤城山の南のすそ野に広がります。',i:'富士見町原之郷',q:'前橋市富士見町原之郷',e:['Harano-go, Fujimi','Birthplace of Funatsu Denjibei, on the southern slopes of Mount Akagi.','Harano-go, Fujimi-machi']},
+  {n:'県立前橋高校',xy:[690,300],who:['suzuki','sakutaro','kyojiro','motokichi'],t:'鈴木貫太郎、萩原朔太郎、萩原恭次郎、高橋元吉の母校の流れをくむ学校。現役の学校なので外から。',i:'下沖町',q:'群馬県立前橋高等学校',e:['Maebashi High School','Successor of the schools of Suzuki, Sakutaro, Kyojiro and Motokichi. A working school — view from outside.','Shimooki-machi']},
+  {n:'上泉町（上泉城跡）',xy:[840,560],who:['nobutsuna'],t:'剣聖・上泉伊勢守のふるさと。秋には「新陰流流祖祭」がひらかれます。',i:'上泉町',q:'上泉城跡 前橋市上泉町',e:['Kamiizumi Castle ruins','Home of the sword saint. The Shinkage-ryu Founder Festival is held each autumn.','Kamiizumi-machi']},
+  {n:'龍海院（街なかコースにも）',xy:[520,610],who:['shigetada','tadakiyo','zentaro'],t:'前橋駅の近く。酒井家の墓所と下村善太郎の墓があります。',i:'紅雲町2-8-15',q:'龍海院 前橋市紅雲町',e:['Ryukai-in (also on the downtown walk)','Near Maebashi Station: Sakai family graves and Shimomura Zentaro’s grave.','2-8-15 Koun-cho']}
  ]}
 ];
 const mapsvg=document.getElementById('mapsvg'),stops=document.getElementById('stops'),tabs=document.getElementById('tabs'),cmeta=document.getElementById('cmeta');
 let curC=0;
+const tx=(j,e)=>en()?e:j;
 function base(c){
  if(c.id==='machi') return `<rect class="land" width="1000" height="720"/>
  <path class="park" d="M170 150C230 120 320 140 330 200C340 260 280 290 220 282C170 275 150 200 170 150Z"/>
@@ -566,41 +985,71 @@ function base(c){
  <path class="road" d="M0 470C300 450 600 470 1000 430"/><path class="road" d="M640 720C640 520 660 300 700 0"/>
  <path class="river" stroke-width="18" d="M420 0C450 120 500 230 560 300C640 390 780 420 1000 520"/>
  <path class="rail" d="M0 662C300 650 700 652 1000 640"/><path class="rail" d="M742 400C800 380 900 360 1000 340"/>
- <text class="lbl" x="40" y="330" transform="rotate(-80 40 330)">利根川</text><text class="lbl" x="820" y="470" transform="rotate(24 820 470)">広瀬川</text>
- <g><rect x="595" y="630" width="90" height="38" rx="8" style="fill:var(--paper);stroke:var(--line)"/><text class="stn" x="640" y="656" text-anchor="middle">前橋駅</text></g>
- <g><rect x="764" y="384" width="124" height="38" rx="8" style="fill:var(--paper);stroke:var(--line)"/><text class="stn" x="826" y="410" text-anchor="middle">中央前橋駅</text></g>
- <image href="img/ic-akagi.webp?v=1" x="830" y="20" width="140" height="140" opacity=".9"/><text class="stn" x="900" y="172" text-anchor="middle">↑ 赤城山</text>`;
+ <text class="lbl" x="40" y="330" transform="rotate(-80 40 330)">${tx('利根川','Tone R.')}</text><text class="lbl" x="820" y="470" transform="rotate(24 820 470)">${tx('広瀬川','Hirose R.')}</text>
+ <g><rect x="${en()?565:595}" y="630" width="${en()?150:90}" height="38" rx="8" style="fill:var(--paper);stroke:var(--line)"/><text class="stn" x="640" y="656" text-anchor="middle">${tx('前橋駅','Maebashi Stn')}</text></g>
+ <g><rect x="764" y="384" width="${en()?160:124}" height="38" rx="8" style="fill:var(--paper);stroke:var(--line)"/><text class="stn" x="${en()?844:826}" y="410" text-anchor="middle">${tx('中央前橋駅','Chuo-Maebashi')}</text></g>
+ <image href="img/ic-akagi.webp?v=1" x="830" y="20" width="140" height="140" opacity=".9"/><text class="stn" x="900" y="172" text-anchor="middle">${tx('↑ 赤城山','↑ Mt. Akagi')}</text>`;
  return `<rect class="land" width="1000" height="720"/>
  <image href="img/ic-akagi.webp?v=1" x="380" y="-30" width="360" height="360" opacity=".75"/>
  <path class="tone" d="M140 0C200 160 170 330 230 470C270 570 240 650 270 720L190 720C160 650 190 570 150 470C90 330 120 160 60 0Z"/>
  <path class="park" d="M300 220C340 200 400 210 410 250C420 290 370 310 330 300C300 292 285 245 300 220Z"/>
  <path class="river" stroke-width="12" d="M330 160C380 300 460 420 560 520C650 610 800 650 1000 690"/>
  <path class="rail" d="M0 600C300 600 700 610 1000 590"/>
- <text class="lbl" x="150" y="560" transform="rotate(-72 150 560)">利根川</text>
- <g><rect x="470" y="558" width="108" height="38" rx="8" style="fill:var(--paper);stroke:var(--line)"/><text class="stn" x="524" y="584" text-anchor="middle">前橋駅</text></g>
- <text class="stn" x="600" y="200" text-anchor="middle" opacity=".8">赤城山</text>`;
+ <text class="lbl" x="150" y="560" transform="rotate(-72 150 560)">${tx('利根川','Tone R.')}</text>
+ <g><rect x="${en()?444:470}" y="558" width="${en()?160:108}" height="38" rx="8" style="fill:var(--paper);stroke:var(--line)"/><text class="stn" x="524" y="584" text-anchor="middle">${tx('前橋駅','Maebashi Stn')}</text></g>
+ <text class="stn" x="600" y="200" text-anchor="middle" opacity=".8">${tx('赤城山','Mt. Akagi')}</text>`;
 }
+const pinL=p=>en()?p.e[0].split(/ & | \(/)[0].replace(/ (Temple|Shrine|Church)$/,''):p.n.replace(/（.*?）/,'').replace('広瀬川詩の道・萩原朔太郎記念館','朔太郎記念館').replace('前橋ハリストス正教会','ハリストス正教会');
 function drawMap(){
- const c=COURSES[curC];
- tabs.innerHTML=COURSES.map((k,i)=>`<button role="tab" aria-selected="${i===curC}" data-c="${i}">${k.tab}</button>`).join('');
- cmeta.innerHTML=c.meta;
+ const c=COURSES[curC],L=en()?1:0;
+ tabs.innerHTML=COURSES.map((k,i)=>`<button role="tab" aria-selected="${i===curC}" data-c="${i}">${k.tab[L]}</button>`).join('');
+ cmeta.innerHTML=c.meta[L];
  let s=base(c);
  if(c.route)s+=`<path class="route" d="M${c.route.map(p=>p.join(' ')).join('L')}"/>`;
- s+=c.stops.map((p,i)=>{const[x,y]=p.xy,co='#e06c4b';return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${i+1} ${p.n}" style="--c:${co}"><circle class="b" cx="${x}" cy="${y}" r="27"/><text x="${x}" y="${y+1}">${i+1}</text><text class="nm" x="${x}" y="${y+54}">${p.n.replace(/（.*?）/,'').replace('広瀬川詩の道・萩原朔太郎記念館','朔太郎記念館')}</text></g>`}).join('');
+ s+=c.stops.map((p,i)=>{const[x,y]=p.xy;return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${i+1} ${esc(en()?p.e[0]:p.n)}" style="--c:#e06c4b"><circle class="b" cx="${x}" cy="${y}" r="27"/><text x="${x}" y="${y+1}">${i+1}</text><text class="nm" x="${x}" y="${p.up?y-40:y+54}">${pinL(p)}</text></g>`}).join('');
  mapsvg.innerHTML=s;
- stops.innerHTML=c.stops.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${p.n}</b><p>${p.t}</p><div class="info">${p.i}</div><div class="row2">${p.who.map(id=>`<img src="${face(by[id])}" alt="${by[id].name}" title="${by[id].name}" width="68" height="68" loading="lazy" style="--c:${col(by[id].g)}">`).join('')}<a href="${gm(p.q)}" target="_blank" rel="noopener">地図アプリで見る</a></div></div></li>`).join('');
+ mapsvg.setAttribute('aria-label',en()?'Illustrated map of places linked to the pioneers':'ゆかりの地の位置を示したイラスト地図');
+ stops.innerHTML=c.stops.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${en()?p.e[0]:p.n}</b><p>${en()?p.e[1]:p.t}</p><div class="info">${en()?p.e[2]:p.i}</div><div class="row2">${p.who.map(id=>fimg(by[id],30)).join('')}<a href="${gm(p.q)}" target="_blank" rel="noopener">${en()?'Open in Maps':'地図アプリで見る'}</a></div></div></li>`).join('');
 }
 function pickStop(i,scroll){mapsvg.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));stops.querySelectorAll('li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));if(scroll){const l=stops.querySelector(`li[data-i="${i}"]`);l&&l.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curC=+b.dataset.c;drawMap()});
 mapsvg.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)pickStop(+p.dataset.i,true)});
 mapsvg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.closest('.pin');if(p){e.preventDefault();pickStop(+p.dataset.i,true)}}});
 stops.addEventListener('click',e=>{if(e.target.closest('a'))return;const l=e.target.closest('li');if(l)pickStop(+l.dataset.i,false)});
-drawMap();
 
+// ---- 投票（Supabase）。url と key（anon/publishable）を入れると動きます
+const SB={url:'',key:''};
+const CAND=[
+ ['tadayo','酒井忠世','Sakai Tadayo','2代藩主。将軍秀忠・家光に仕えた幕府の重臣（1572〜1636）','2nd lord; senior councillor to shoguns Hidetada and Iemitsu (1572–1636)'],
+ ['miwako','楫取美和子（文）','Katori Miwako (Fumi)','松陰の妹。寿の死後、楫取素彦の妻に（1843〜1921）','Shoin’s sister; married Katori after Hisa died (1843–1921)'],
+ ['saisei','室生犀星','Muro Saisei','朔太郎の親友。前橋の朔太郎をたずねた詩人（1889〜1962）','Poet and Sakutaro’s close friend who visited him in Maebashi (1889–1962)']
+];
+const vtlist=document.getElementById('vtlist'),vtgo=document.getElementById('vtgo'),vtmsg=document.getElementById('vtmsg'),vtrank=document.getElementById('vtrank'),vtfree=document.getElementById('vtfree');
+let voted=null;try{voted=localStorage.getItem('mz-voted')}catch(e){}
+const sbf=(fn,body)=>fetch(`${SB.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+function drawVote(){
+ vtlist.innerHTML=CAND.map(c=>`<label><input type="radio" name="vt" value="${c[0]}" ${voted?'disabled':''}><span><b>${en()?c[2]:c[1]}</b><small>${en()?c[4]:c[3]}</small></span></label>`).join('');
+ vtfree.disabled=!!voted;
+ if(!SB.url){vtgo.disabled=true;vtmsg.textContent=en()?'Voting will open soon.':'投票の受付は準備中です。';return}
+ vtgo.disabled=!!voted;if(voted)vtmsg.textContent=en()?'Thank you for voting!':'投票ありがとうございました！';
+ loadRank();
+}
+async function loadRank(){try{const rows=await sbf('maebashi_results');const mx=Math.max(1,...rows.map(r=>r.votes));const lab=id=>{const c=CAND.find(c=>c[0]===id);return c?(en()?c[2]:c[1]):esc(id)};vtrank.innerHTML=rows.slice(0,8).map(r=>`<li><span>${lab(r.choice)}</span><span class="b" style="width:${r.votes/mx*100}%"></span><span>${r.votes}</span></li>`).join('')}catch(e){}}
+vtgo.addEventListener('click',async()=>{
+ const sel=vtlist.querySelector('input:checked'),free=vtfree.value.trim().slice(0,20);
+ const choice=free||(sel&&sel.value);if(!choice){vtmsg.textContent=en()?'Choose someone first.':'先に、一人えらんでください。';return}
+ vtgo.disabled=true;
+ try{await sbf('maebashi_vote',{p_choice:choice});voted=choice;try{localStorage.setItem('mz-voted',choice)}catch(e){}drawVote()}catch(e){vtgo.disabled=false;vtmsg.textContent=en()?'Could not send. Please try again.':'送れませんでした。もう一度お試しください。'}
+});
+
+// ---- まとめて描く
+function renderAll(){applyStatic();drawChips();drawGrid();drawTL();drawPoems();drawSD();drawTG();drawMap();drawVote();
+ if(dlg.open){const h=location.hash.slice(1);if(by[h])open(h);else dlg.close()}}
+renderAll();
 
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero');for(let i=0;i<14;i++){const s=document.createElement('span');s.className='petal';s.style.left=(20+Math.random()*90)+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.transform=`scale(${.6+Math.random()*.7})`;h.appendChild(s)}}
-
 if(location.hash&&by[location.hash.slice(1)])open(location.hash.slice(1));
+
 }
 </script>
 </body>
