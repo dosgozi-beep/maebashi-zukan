@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="img/hero.webp?v=1">
+<link rel="icon" href="img/mark.svg?v=1" type="image/svg+xml"><link rel="icon" href="favicon.png?v=1" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f8f3,#0a1817);--paper:light-dark(#ffffff,#10221f);--ink:light-dark(#16241f,#e8f0ec);--sub:light-dark(#56665f,#a4b8b1);--line:light-dark(#dce6df,#21403a);--teal:light-dark(#0c5a55,#58c2b3);--deep:#0a3d3a;--leaf:#b9dc7a;--sakura:#f2c4c9;--bu:#a2412c;--ma:#0f6e67;--it:#b0841c;--sh:#3c58a3;--mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -61,6 +62,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta a{text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;min-height:46px;display:inline-flex;align-items:center}
 .cta a:first-child{background:#0c5a55;color:#fff;box-shadow:0 10px 24px -12px #0c5a55}
 .cta a:not(:first-child){background:rgba(255,255,255,.75);color:#0c5a55;border:1px solid rgba(12,90,85,.25);backdrop-filter:blur(6px)}
+.hero .panel{background:rgba(250,251,246,.86);-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);border:1px solid rgba(255,255,255,.8);border-radius:30px;padding:30px 34px 30px;box-shadow:0 24px 60px -30px rgba(10,61,58,.45);max-width:640px}
+.hero h1.logo-h{line-height:0;white-space:normal}.hero h1.logo-h img{display:block;width:clamp(280px,36vw,500px);height:auto}
+.hero .panel p.d{font-size:18px;font-weight:500;color:#142d27;max-width:none;margin-top:20px;line-height:1.9}
+.hero .panel .stats div{color:#3a5650}
+@media(max-width:700px){.hero .panel{padding:22px 20px 24px;border-radius:24px}.hero h1.logo-h img{width:100%}.hero .panel p.d{font-size:16.5px}}
 .petal{position:absolute;z-index:1;top:-20px;width:12px;height:9px;border-radius:70% 10% 70% 10%;background:var(--sakura);opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(-160px,110vh) rotate(540deg)}}
 @media(max-width:700px){.hero{min-height:auto;align-items:start}.hero>img{height:56vh;min-height:340px;object-position:74% 50%}.hero::before{background:linear-gradient(180deg,rgba(246,248,243,0) 0%,rgba(246,248,243,0) calc(max(56vh,340px) - 150px),var(--bg) max(56vh,340px))}.hero .in{padding-top:calc(max(56vh,340px) - 90px);padding-bottom:36px}.tate{display:none}.hero h1{text-shadow:0 0 30px rgba(246,248,243,.9)}.hero .sub{display:inline-block;background:rgba(246,248,243,.85);padding:2px 10px;border-radius:999px}}
@@ -69,9 +75,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <img src="img/hero.webp?v=1" alt="柳の並木が続く広瀬川と、遠くの赤城山を描いた水彩画" width="1536" height="1024" fetchpriority="high">
 <div class="wrap in">
 <div class="tate" lang="ja">廣瀬川白く流れたり<small>萩原朔太郎「廣瀬川」</small></div>
-<div>
-<p class="sub" data-en="A city of water, green and poetry">水と緑と詩のまち</p>
-<h1 data-en="Maebashi&#8203;<small style=&quot;display:block;font-size:.42em;letter-spacing:.02em&quot;>Zukan — Pioneers</small>">前橋図鑑</h1>
+<div class="panel">
+<h1 class="logo-h"><img src="img/logo.svg?v=1" alt="前橋図鑑 Maebashi Zukan" width="660" height="200"></h1>
 <p class="d" data-en="From a sword saint to poets — the people who were born, studied and built the city of Maebashi.">剣聖から詩人まで。<wbr>前橋に生まれ、<wbr>前橋で学び、<wbr>前橋を形づくった<wbr>先人たちの物語。</p>
 <div class="stats"><div><b>18</b><span data-en="pioneers">人の先人</span></div><div><b>450</b><span data-en="years of history">年の歴史</span></div><div><b>8</b><span data-en="poems in full">編の詩</span></div></div>
 <div class="cta"><a href="#people" data-en="Open the guide">図鑑をひらく</a><a href="#shindan" data-en="Quiz: who are you?">似た先人診断</a><a href="#shi" data-en="Poems">詩</a><a href="#sanpo" data-en="Walking map">さんぽマップ</a><a href="#tsunagari" data-en="Connections">つながり</a><a href="#nenpyo" data-en="Timeline">年表</a></div>
@@ -384,7 +389,7 @@ footer .willow{position:absolute;right:-30px;top:-20px;width:220px;opacity:.25;p
 <li><a href="https://www.aozora.gr.jp/">青空文庫</a></li>
 </ul>
 </div>
-<div><div class="logo">前橋図鑑</div><p><span data-en="Pioneers of Maebashi, a city of water, green and poetry — 18 people.">水と緑と詩のまち・前橋ゆかりの先人18人。</span><br><a href="cards.pdf" data-en="Printable cards (PDF)">印刷用カード（PDF）</a>　<a href="#top" data-en="Back to top">ページの先頭へ</a></p></div>
+<div><div class="logo"><img src="img/logo-white.svg?v=1" alt="前橋図鑑" width="660" height="200" loading="lazy" style="width:min(100%,340px);height:auto"></div><p><span data-en="Pioneers of Maebashi, a city of water, green and poetry — 18 people.">水と緑と詩のまち・前橋ゆかりの先人18人。</span><br><a href="cards.pdf" data-en="Printable cards (PDF)">印刷用カード（PDF）</a>　<a href="#top" data-en="Back to top">ページの先頭へ</a></p></div>
 </div>
 </footer>
 
