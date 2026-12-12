@@ -62,11 +62,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta a{text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;min-height:46px;display:inline-flex;align-items:center}
 .cta a:first-child{background:#0c5a55;color:#fff;box-shadow:0 10px 24px -12px #0c5a55}
 .cta a:not(:first-child){background:rgba(255,255,255,.75);color:#0c5a55;border:1px solid rgba(12,90,85,.25);backdrop-filter:blur(6px)}
-.hero .panel{background:rgba(250,251,246,.86);-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);border:1px solid rgba(255,255,255,.8);border-radius:30px;padding:30px 34px 30px;box-shadow:0 24px 60px -30px rgba(10,61,58,.45);max-width:640px}
-.hero h1.logo-h{line-height:0;white-space:normal}.hero h1.logo-h img{display:block;width:clamp(280px,36vw,500px);height:auto}
-.hero .panel p.d{font-size:18px;font-weight:500;color:#142d27;max-width:none;margin-top:20px;line-height:1.9}
+.hero .panel{max-width:780px}
+.hero h1.logo-h{line-height:0;white-space:normal;filter:drop-shadow(0 0 10px rgba(250,251,246,.95)) drop-shadow(0 0 22px rgba(250,251,246,.8))}.hero h1.logo-h img{display:block;width:clamp(280px,36vw,500px);height:auto}
+.hero .panel p.d{font-size:18px;font-weight:700;color:#10291f;max-width:28em;margin-top:20px;line-height:1.9;text-shadow:0 0 6px #fafbf6,0 0 12px #fafbf6,0 0 22px rgba(250,251,246,.9)}
+.hero .panel .stats div{text-shadow:0 0 8px #fafbf6,0 0 16px #fafbf6}
 .hero .panel .stats div{color:#3a5650}
-@media(max-width:700px){.hero .panel{padding:22px 20px 24px;border-radius:24px}.hero h1.logo-h img{width:100%}.hero .panel p.d{font-size:16.5px}}
+@media(max-width:700px){.hero h1.logo-h img{width:100%}.hero .panel p.d{font-size:16.5px}}
 .petal{position:absolute;z-index:1;top:-20px;width:12px;height:9px;border-radius:70% 10% 70% 10%;background:var(--sakura);opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(-160px,110vh) rotate(540deg)}}
 @media(max-width:700px){.hero{min-height:auto;align-items:start}.hero>img{height:56vh;min-height:340px;object-position:74% 50%}.hero::before{background:linear-gradient(180deg,rgba(246,248,243,0) 0%,rgba(246,248,243,0) calc(max(56vh,340px) - 150px),var(--bg) max(56vh,340px))}.hero .in{padding-top:calc(max(56vh,340px) - 90px);padding-bottom:36px}.tate{display:none}.hero h1{text-shadow:0 0 30px rgba(246,248,243,.9)}.hero .sub{display:inline-block;background:rgba(246,248,243,.85);padding:2px 10px;border-radius:999px}}
@@ -292,6 +293,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .map .pin .nm{fill:var(--ink);font-size:21px;font-weight:700;font-family:var(--mincho);paint-order:stroke;stroke:light-dark(#eef4ea,#10261f);stroke-width:5px;text-anchor:middle}
 .map .pin.on circle.b{stroke:var(--leaf);stroke-width:6}
 .map .pin:focus-visible circle.b{stroke:var(--leaf);stroke-width:6}
+.say{display:inline-flex;align-items:center;gap:6px;min-height:42px;border-radius:999px;border:1px solid var(--teal);background:none;color:var(--teal);font-weight:700;font-size:14px;padding:4px 14px}
+.say.on{background:var(--teal);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(12,90,85,.18)}}
+.course-meta .say{width:100%;justify-content:center;min-height:48px;background:var(--teal);color:#fff;font-size:15px;margin-top:4px}.course-meta .say.on{background:#e06c4b;border-color:#e06c4b}
+.stops .row2 .say{margin-inline-start:auto;min-height:36px;font-size:13px;padding:4px 12px}.stops .row2 .say+a{margin-inline-start:0}
+.map .pin.say-on circle.b{stroke:var(--leaf);stroke-width:8}
 .cap{font-size:12.5px;color:var(--sub);margin:8px 4px 0}
 @media(max-width:600px){.map .pin .nm{display:none}.map .pin circle.b{r:36px}.map .pin text{font-size:34px}.map .stn{font-size:30px}}
 .course-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--sub);margin-bottom:12px}
@@ -770,6 +777,20 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(fine){grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});grid.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''})}
 
+
+// ---- 音声ガイド（ブラウザの読み上げ機能）
+const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+let sayBtn=null,sayQ=[],sayDone=null;
+const voiceFor=l=>{const vs=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(l));return vs.find(v=>/Kyoko|Otoya|Google|Nanami|Keita|Samantha|Daniel/i.test(v.name))||vs[0]||null};
+const READ=t=>t.replace(/〜/g,'から').replace(/（.*?）/g,'').replace(/[『』「」]/g,'').replace(/／/g,'、');
+function sayStop(){if(!TTS)return;sayQ=[];sayDone=null;speechSynthesis.cancel();if(sayBtn){sayBtn.classList.remove('on');sayBtn.innerHTML=sayBtn.dataset.lbl;sayBtn=null}document.querySelectorAll('.pin.say-on,.stops li.say-on').forEach(x=>x.classList.remove('say-on'))}
+function sayNext(){if(!sayQ.length){const d=sayDone;sayDone=null;if(d)d();else sayStop();return}const t=sayQ.shift();const u=new SpeechSynthesisUtterance(t);const l=en()?'en':'ja';u.lang=en()?'en-US':'ja-JP';const v=voiceFor(l);if(v)u.voice=v;u.rate=en()?.95:1.0;u.onend=sayNext;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')sayNext()};speechSynthesis.speak(u)}
+function say(btn,text,done){if(!TTS)return;const same=sayBtn===btn;sayStop();if(same)return;sayBtn=btn;btn.dataset.lbl=btn.dataset.lbl||btn.innerHTML;btn.classList.add('on');btn.innerHTML=en()?'■ Stop':'■ 止める';
+ sayQ=(Array.isArray(text)?text:[text]).flatMap(x=>READ(x).split(/(?<=[。！？!?])\s*|(?<=\.)\s+/)).map(x=>x.trim()).filter(Boolean);sayDone=done||null;sayNext()}
+const sayB=(k,lbl)=>TTS?`<button class="say" type="button" data-say="${k}">${lbl||(en()?'🔊 Listen':'🔊 音声で聞く')}</button>`:'';
+if(TTS){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
+addEventListener('pagehide',()=>TTS&&speechSynthesis.cancel());
+
 // ---- 人物ダイアログ
 const dlg=document.getElementById('dlg'),dc=document.getElementById('dc');
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -781,7 +802,7 @@ function open(id){
  const qz=en()?e.q:p.quiz;
  const life=en()?e.l:p.life;
  dc.innerHTML=`<div style="--c:${col(p.g)}"><div class="dh"><div class="tt"><img class="gi" src="${gic(p.g)}" alt="" width="68" height="68"><div class="kana">${en()?p.name+'　'+p.kana:p.kana}</div><h3 id="dn">${NM(p)}</h3><div class="meta">${en()?'':`<span class="nw">${p.en}</span>　`}<span class="nw">${yr(p)}</span>　<span class="nw">${era(p)}</span></div></div>${HAS.has(p.id)?`<img class="bust" src="${bust(p)}" alt="" width="384" height="384">`:`<span class="bust kjd" aria-hidden="true">${p.k}</span>`}<button class="x" data-close aria-label="${en()?'Close':'閉じる'}">×</button></div>
- <div class="db"><p class="catch">${ctc(p)}</p><p>${en()?e.b:p.body}</p>
+ <div class="db"><p class="catch">${ctc(p)}</p>${sayB('person')}<p>${en()?e.b:p.body}</p>
  <h4>${U('life')}</h4><ul class="life">${life.map(l=>`<li>${l}</li>`).join('')}</ul>${q}
  <h4>${U('trivia')}</h4><p>${en()?e.t:p.tri}</p>
  <h4>${U('place')}</h4><p>${en()?e.p:p.place}</p>
@@ -790,17 +811,18 @@ function open(id){
  ${rel}
  ${HAS.has(p.id)?'':`<p class="soon">${U('soon')}</p>`}
  <div class="nav2"><button data-go="${prev.id}">← ${nm(prev)}</button><button data-go="${next.id}">${nm(next)} →</button></div></div></div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ sayStop();dlg.dataset.pid=id;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
  try{history.replaceState(null,'','#'+id)}catch(err){}
 }
 dlg.addEventListener('click',e=>{
  if(e.target===dlg||e.target.closest('[data-close]')){dlg.close();return}
+ const sb=e.target.closest('[data-say]');if(sb){const id=dlg.dataset.pid,p=by[id];if(p){const x=E(p);say(sb,en()?[x.n+'.',x.c+'.',x.b,'What we can learn: '+x.le]:[p.name+'。',T(p.catch)+'。',p.body,'この人から学べること。'+p.learn])}return}
  const g=e.target.closest('[data-go]');if(g){open(g.dataset.go);return}
  const pp=e.target.closest('[data-poem]');if(pp){openPoem(pp.dataset.poem);return}
  const a=e.target.closest('[data-a]');
  if(a){const box=a.parentElement;if(box.dataset.done)return;box.dataset.done=1;const ok=a.dataset.a==='0';a.classList.add(ok?'ok':'ng');if(!ok)box.querySelector('[data-a="0"]').classList.add('ok');box.querySelector('.msg').textContent=ok?U('ok'):U('ng')}
 });
-dlg.addEventListener('close',()=>{const au=dlg.querySelector('audio');au&&au.pause();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+dlg.addEventListener('close',()=>{sayStop();const au=dlg.querySelector('audio');au&&au.pause();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 
 // ---- 年表（人物＋前橋の出来事）
 const tl=document.getElementById('tl'),y0=1500,y1=1950,sp=y1-y0,X=y=>(y-y0)/sp*100;
@@ -827,7 +849,7 @@ function openPoem(id){
  <p class="soon">${en()?'Text: Aozora Bunko (public domain). Scroll sideways to read.':'本文：青空文庫。縦書きです。横にスクロールして読めます。'}</p>
  <div class="rel"><button data-go="${p.id}">${fimg(p,34)}${en()?'About ':''}${nm(p)}${en()?'':'のページへ'}</button></div>
  <div class="nav2"><button data-poem="${prev.id}">← ${prev.t}</button><button data-poem="${next.id}">${next.t} →</button></div></div></div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ sayStop();dlg.dataset.pid='';if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
  const pw=dc.querySelector('.pv-wrap');pw&&(pw.scrollLeft=pw.scrollWidth);
 }
 
@@ -878,10 +900,10 @@ function showSD(){
  <dt>${U('learn')}</dt><dd>${en()?e.le:b.learn}</dd></dl>
  <div style="margin-top:14px;font-size:14px;color:var(--sub)">${en()?'Also close to you':'こちらの先人にも近いです'}</div>
  <div class="sd-also">${rank.slice(1,3).map(id=>`<button data-id="${id}">${fimg(by[id],34)}${nm(by[id])}</button>`).join('')}</div>
- <div class="sd-btns"><button class="p" data-id="${b.id}">${en()?'Read about '+e.n:b.name+'のページを開く'}</button><button class="s" data-share="${b.id}">${en()?'Share':'結果をシェア'}</button></div>`;
+ <div class="sd-btns">${sayB('sd')}<button class="p" data-id="${b.id}">${en()?'Read about '+e.n:b.name+'のページを開く'}</button><button class="s" data-share="${b.id}">${en()?'Share':'結果をシェア'}</button></div>`;
 }
 sdq.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o){sdA.push(+o.dataset.o);drawSD();if(sdA.length>=SD.length&&innerWidth<860)sdres.scrollIntoView({behavior:'smooth',block:'start'});return}const s=e.target.closest('[data-sd]');if(s){if(s.dataset.sd==='back')sdA.pop();else sdA=[];drawSD()}});
-sdres.addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(b){open(b.dataset.id);return}const sh=e.target.closest('[data-share]');if(sh){const p=by[sh.dataset.share];const url=location.origin+location.pathname+'#'+p.id;const text=en()?`My Maebashi pioneer is ${E(p).n}! #MaebashiZukan`:`前橋の先人で、わたしに似ているのは「${p.name}」でした。 #前橋図鑑`;try{if(navigator.share){await navigator.share({title:en()?'Maebashi Zukan':'前橋図鑑',text,url});return}await navigator.clipboard.writeText(text+' '+url);sh.textContent=en()?'Copied!':'コピーしました'}catch(err){}}});
+sdres.addEventListener('click',async e=>{const sv=e.target.closest('[data-say]');if(sv){say(sv,sdres.querySelector('.sd-top').innerText.replace(/\n/g,'。')+'。'+[...sdres.querySelectorAll('dd')].map(d=>d.innerText).join(''));return}const b=e.target.closest('[data-id]');if(b){open(b.dataset.id);return}const sh=e.target.closest('[data-share]');if(sh){const p=by[sh.dataset.share];const url=location.origin+location.pathname+'#'+p.id;const text=en()?`My Maebashi pioneer is ${E(p).n}! #MaebashiZukan`:`前橋の先人で、わたしに似ているのは「${p.name}」でした。 #前橋図鑑`;try{if(navigator.share){await navigator.share({title:en()?'Maebashi Zukan':'前橋図鑑',text,url});return}await navigator.clipboard.writeText(text+' '+url);sh.textContent=en()?'Copied!':'コピーしました'}catch(err){}}});
 
 // ---- つながり図
 const REL=[
@@ -1008,19 +1030,25 @@ const pinL=p=>en()?p.e[0].split(/ & | \(/)[0].replace(/ (Temple|Shrine|Church)$/
 function drawMap(){
  const c=COURSES[curC],L=en()?1:0;
  tabs.innerHTML=COURSES.map((k,i)=>`<button role="tab" aria-selected="${i===curC}" data-c="${i}">${k.tab[L]}</button>`).join('');
- cmeta.innerHTML=c.meta[L];
+ cmeta.innerHTML=c.meta[L]+(TTS?`<button class="say" type="button" data-say="course">${en()?'🔊 Audio tour of this route':'🔊 このコースを音声で案内'}</button>`:'');
  let s=base(c);
  if(c.route)s+=`<path class="route" d="M${c.route.map(p=>p.join(' ')).join('L')}"/>`;
  s+=c.stops.map((p,i)=>{const[x,y]=p.xy;return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${i+1} ${esc(en()?p.e[0]:p.n)}" style="--c:#e06c4b"><circle class="b" cx="${x}" cy="${y}" r="27"/><text x="${x}" y="${y+1}">${i+1}</text><text class="nm" x="${x}" y="${p.up?y-40:y+54}">${pinL(p)}</text></g>`}).join('');
  mapsvg.innerHTML=s;
  mapsvg.setAttribute('aria-label',en()?'Illustrated map of places linked to the pioneers':'ゆかりの地の位置を示したイラスト地図');
- stops.innerHTML=c.stops.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${en()?p.e[0]:p.n}</b><p>${en()?p.e[1]:p.t}</p><div class="info">${en()?p.e[2]:p.i}</div><div class="row2">${p.who.map(id=>fimg(by[id],30)).join('')}<a href="${gm(p.q)}" target="_blank" rel="noopener">${en()?'Open in Maps':'地図アプリで見る'}</a></div></div></li>`).join('');
+ stops.innerHTML=c.stops.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${en()?p.e[0]:p.n}</b><p>${en()?p.e[1]:p.t}</p><div class="info">${en()?p.e[2]:p.i}</div><div class="row2">${p.who.map(id=>fimg(by[id],30)).join('')}${sayB('stop',en()?'🔊 Listen':'🔊 聞く')}<a href="${gm(p.q)}" target="_blank" rel="noopener">${en()?'Open in Maps':'地図アプリで見る'}</a></div></div></li>`).join('');
 }
 function pickStop(i,scroll){mapsvg.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));stops.querySelectorAll('li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));if(scroll){const l=stops.querySelector(`li[data-i="${i}"]`);l&&l.scrollIntoView({block:'nearest',behavior:'smooth'})}}
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curC=+b.dataset.c;drawMap()});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sayStop();curC=+b.dataset.c;drawMap()});
 mapsvg.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)pickStop(+p.dataset.i,true)});
 mapsvg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.closest('.pin');if(p){e.preventDefault();pickStop(+p.dataset.i,true)}}});
-stops.addEventListener('click',e=>{if(e.target.closest('a'))return;const l=e.target.closest('li');if(l)pickStop(+l.dataset.i,false)});
+const stopText=(c,i)=>{const p=c.stops[i];return en()?[`Stop ${i+1}. ${p.e[0]}.`,p.e[1],p.e[2].split(' / ')[0]+'.']:[`${i+1}番、${p.n}。`,p.t]};
+function tourFrom(btn,i){const c=COURSES[curC];if(i>=c.stops.length){sayStop();return}pickStop(i,true);mapsvg.querySelectorAll('.pin').forEach(x=>x.classList.toggle('say-on',+x.dataset.i===i));
+ const intro=i===0?[en()?`${c.tab[1]}. ${c.stops.length} stops.`:`${c.tab[0]}。${c.stops.length}か所をめぐります。`]:[];
+ const keep=sayBtn===btn;if(!keep)say(btn,[...intro,...stopText(c,i)],()=>tourFrom2(btn,i+1));else{sayQ=[...intro,...stopText(c,i)].map(READ);sayDone=()=>tourFrom2(btn,i+1);sayNext()}}
+function tourFrom2(btn,i){if(sayBtn!==btn)return;const c=COURSES[curC];if(i>=c.stops.length){sayQ=[en()?'That is the end of the tour. Enjoy your walk!':'案内は以上です。どうぞ、よいおさんぽを。'];sayDone=()=>sayStop();sayNext();return}tourFrom(btn,i)}
+cmeta.addEventListener('click',e=>{const b=e.target.closest('[data-say=course]');if(b){if(sayBtn===b){sayStop();return}tourFrom(b,0)}});
+stops.addEventListener('click',e=>{const sb=e.target.closest('[data-say=stop]');if(sb){const i=+sb.closest('li').dataset.i;pickStop(i,false);say(sb,stopText(COURSES[curC],i));return}if(e.target.closest('a'))return;const l=e.target.closest('li');if(l)pickStop(+l.dataset.i,false)});
 
 // ---- 投票（Supabase）。url と key（anon/publishable）を入れると動きます
 const SB={url:'',key:''};
@@ -1048,7 +1076,7 @@ vtgo.addEventListener('click',async()=>{
 });
 
 // ---- まとめて描く
-function renderAll(){applyStatic();drawChips();drawGrid();drawTL();drawPoems();drawSD();drawTG();drawMap();drawVote();
+function renderAll(){sayStop();applyStatic();drawChips();drawGrid();drawTL();drawPoems();drawSD();drawTG();drawMap();drawVote();
  if(dlg.open){const h=location.hash.slice(1);if(by[h])open(h);else dlg.close()}}
 renderAll();
 
