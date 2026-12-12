@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>前橋図鑑</title>
-<meta name="claude:search" content="前橋ゆかりの先人12人を集めた人物図鑑。剣聖・藩主・初代市長・県令・製糸と農業の先駆者・終戦の首相・詩人たちを、水彩の肖像カードと年表とクイズで紹介します。広瀬川と赤城山の水彩画を背景にした、詩集のように上品な郷土の偉人事典です。">
+<meta name="claude:search" content="前橋ゆかりの先人12人を集めた人物図鑑。剣聖・藩主・初代市長・県令・製糸と農業の先駆者・終戦の首相・詩人たちを、水彩の肖像カード、先人どうしのつながり図、ゆかりの地をめぐるさんぽマップ、年表とクイズで紹介します。広瀬川と赤城山の水彩画を背景にした、詩集のように上品な郷土の偉人事典です。">
 <meta name="description" content="水と緑と詩のまち・前橋ゆかりの先人12人を、水彩の肖像と年表とクイズで紹介する図鑑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <h1>前橋図鑑</h1>
 <p class="d">剣聖から詩人まで。<wbr>前橋に生まれ、<wbr>前橋で学び、<wbr>前橋を形づくった<wbr>先人たちの物語。</p>
 <div class="stats"><div><b>12</b>人の先人</div><div><b>450</b>年の歴史</div><div><b>4</b>つの分野</div></div>
-<div class="cta"><a href="#people">図鑑をひらく</a><a href="#nenpyo">年表</a><a href="#sagasu">似た先人さがし</a></div>
+<div class="cta"><a href="#people">図鑑をひらく</a><a href="#sanpo">さんぽマップ</a><a href="#tsunagari">つながり</a><a href="#nenpyo">年表</a></div>
 </div>
 </div>
 </header>
@@ -99,6 +99,44 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 <div class="grid" id="grid"></div>
 <p class="note">収録は1967年以前に亡くなった人に限っています（作品の著作権の保護期間が切れている人）。肖像はChatGPTで描いたイメージ画で、実際の顔を写したものではありません。</p>
+</section>
+
+<style>
+#tsunagari{padding-block:24px 72px}
+.tg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:900px){.tg{grid-template-columns:minmax(0,1fr)}}
+.tg-fig{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:10px;overflow:hidden}
+.tg-fig svg{display:block;width:100%;height:auto}
+.tg-fig .edge{fill:none;stroke:var(--line);stroke-width:3;transition:stroke .3s,stroke-width .3s,opacity .3s}
+.tg-fig .edge.on{stroke:var(--teal);stroke-width:5}
+.tg-fig.focus .edge:not(.on){opacity:.18}
+.tg-fig .spoke{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 6}
+.tg-fig .nd{cursor:pointer}
+.tg-fig .nd circle.ring{fill:var(--c);transition:r .25s}
+.tg-fig .nd text{font-family:var(--mincho);font-weight:700;font-size:17px;fill:var(--ink);text-anchor:middle}
+.tg-fig.focus .nd.dim{opacity:.35}
+.tg-fig .nd:focus-visible circle.ring{stroke:var(--leaf);stroke-width:5}
+.tg-fig .badge circle{fill:var(--paper);stroke:var(--teal);stroke-width:2}
+.tg-fig .badge text{font-size:15px;font-weight:700;fill:var(--teal);text-anchor:middle;dominant-baseline:central}
+.tg-fig .cbg{fill:light-dark(#e3efe0,#16342c)}
+.tg-fig .center text{font-family:var(--mincho);font-weight:800;font-size:26px;fill:#0b3f3b;text-anchor:middle;dominant-baseline:central}
+.tg-hint{font-size:13px;color:var(--sub);margin:8px 4px 0}
+@media(max-width:600px){.tg-fig .nd text{font-size:30px}.tg-fig .badge circle{r:20px}.tg-fig .badge text{font-size:20px}}
+.rels{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rels li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.rels li.on{border-color:var(--teal);box-shadow:0 10px 24px -16px var(--teal)}
+.rels .n{width:30px;height:30px;border-radius:50%;border:2px solid var(--teal);color:var(--teal);font-weight:700;display:grid;place-items:center;font-size:14px}
+.rels b{font-family:var(--mincho);font-size:16.5px;display:block;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.rels p{margin:2px 0 0;font-size:14.5px;line-height:1.7;color:var(--sub)}
+.rels .who{display:flex;gap:4px;margin-top:6px}.rels .who img{width:30px;height:30px;border-radius:50%;background:var(--c)}
+</style>
+<section id="tsunagari" class="wrap">
+<div class="sec-h"><img src="img/ic-sh.webp?v=1" alt="" width="128" height="128"><h2>先人のつながり</h2></div>
+<p class="lead">同じ時代を生きた仲間、<wbr>同じ城や学校、<wbr>同じ生糸。<wbr>肖像を押すと、<wbr>その人のつながりが光ります。</p>
+<div class="tg">
+<div><div class="tg-fig" id="tgfig"><svg id="tgsvg" viewBox="0 0 800 800" role="img" aria-label="12人の先人のつながりを表した図"></svg></div><p class="tg-hint">図の番号は、説明の番号と対応しています。肖像をもう一度押すと元に戻ります。</p></div>
+<ol class="rels" id="rels"></ol>
+</div>
 </section>
 
 <style>
@@ -163,19 +201,59 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 #sanpo{padding:72px 0;background:var(--paper);border-top:1px solid var(--line)}
-.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;padding:0;margin:0;list-style:none}
-.spots li{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
-.spots li img{width:52px;height:52px;border-radius:50%;background:var(--c)}
-.spots b{font-family:var(--mincho);font-size:17px;line-height:1.4;display:block;word-break:keep-all;overflow-wrap:anywhere}
-.spots small{display:block;color:var(--sub);font-size:13.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 18px;font-weight:700;word-break:keep-all}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.sp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.sp{grid-template-columns:minmax(0,1fr)}}
+.map{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:light-dark(#eef4ea,#10261f)}
+.map svg{display:block;width:100%;height:auto}
+.map .land{fill:light-dark(#eef4ea,#10261f)}
+.map .park{fill:light-dark(#cfe5bf,#1f4a33);opacity:.9}
+.map .tone{fill:light-dark(#9fcbd6,#2d6c7d)}
+.map .river{fill:none;stroke:light-dark(#8fc3d1,#3a7f90);stroke-linecap:round}
+.map .rail{fill:none;stroke:light-dark(#9aa79f,#55706a);stroke-width:4;stroke-dasharray:14 8}
+.map .road{fill:none;stroke:light-dark(#ffffff,#1c3a33);stroke-width:7;stroke-linecap:round;opacity:.9}
+.map .route{fill:none;stroke:#e06c4b;stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round;animation:walk 1.4s linear infinite}
+@keyframes walk{to{stroke-dashoffset:-24}}
+.map .lbl{font-family:var(--mincho);font-weight:700;fill:light-dark(#4f7a86,#9ccbd6);font-size:22px;letter-spacing:.3em}
+.map .stn{font-size:20px;font-weight:700;fill:var(--ink)}
+.map .pin{cursor:pointer;outline:none}.tg-fig .nd{outline:none}
+@media(min-width:901px){.sp>div:first-child,.tg>div:first-child{position:sticky;top:20px}}
+.map .pin circle.b{fill:var(--c);stroke:#fff;stroke-width:4;transition:r .2s}
+.map .pin text{fill:#fff;font-weight:700;font-size:24px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.map .pin .nm{fill:var(--ink);font-size:21px;font-weight:700;font-family:var(--mincho);paint-order:stroke;stroke:light-dark(#eef4ea,#10261f);stroke-width:5px;text-anchor:middle}
+.map .pin.on circle.b{stroke:var(--leaf);stroke-width:6}
+.map .pin:focus-visible circle.b{stroke:var(--leaf);stroke-width:6}
+.cap{font-size:12.5px;color:var(--sub);margin:8px 4px 0}
+@media(max-width:600px){.map .pin .nm{display:none}.map .pin circle.b{r:36px}.map .pin text{font-size:34px}.map .stn{font-size:30px}}
+.course-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--sub);margin-bottom:12px}
+.course-meta b{color:var(--ink)}
+.stops{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.stops li{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.stops li.on{border-color:var(--teal);box-shadow:0 10px 24px -16px var(--teal)}
+.stops .n{width:34px;height:34px;border-radius:50%;background:#e06c4b;color:#fff;font-weight:700;display:grid;place-items:center}
+.stops b{font-family:var(--mincho);font-size:17.5px;display:block;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.stops p{margin:4px 0 0;font-size:14.5px;line-height:1.7}
+.stops .info{font-size:13px;color:var(--sub);margin-top:4px}
+.stops .row2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.stops .row2 img{width:30px;height:30px;border-radius:50%;background:var(--c)}
+.stops .row2 a{margin-inline-start:auto;font-size:13.5px;color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--teal);border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.sp-note{font-size:13px;color:var(--sub);margin-top:14px}
 </style>
 <section id="sanpo">
 <div class="wrap">
-<div class="sec-h"><img src="img/ic-ma.webp?v=1" alt="" width="128" height="128"><h2>ゆかりの地めぐり</h2></div>
-<p class="lead">前橋の街なかと<wbr>赤城のふもとで、<wbr>先人の足あとに<wbr>出会えます。<wbr>開館日や料金は<wbr>各施設でご確認ください。</p>
-<ul class="spots" id="spots"></ul>
+<div class="sec-h"><img src="img/ic-ma.webp?v=1" alt="" width="128" height="128"><h2>ゆかりの地さんぽ</h2></div>
+<p class="lead">先人の足あとを<wbr>たどる2つのコース。<wbr>番号を押すと、<wbr>見どころと地図アプリへの<wbr>リンクが出ます。</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="sp">
+<div><div class="map"><svg id="mapsvg" viewBox="0 0 1000 720" role="img" aria-label="ゆかりの地の位置を示したイラスト地図"></svg></div><p class="cap">位置関係を簡略化したイラスト地図です（縮尺は正確ではありません）</p></div>
+<div><div class="course-meta" id="cmeta"></div><ol class="stops" id="stops"></ol></div>
+</div>
+<p class="sp-note">開館時間・料金は2026年12月に各施設の案内や観光サイトで確かめた内容です。変わることがあるので、お出かけ前に公式サイトでご確認ください。教会や学校は、外からの見学にしましょう。</p>
 </div>
 </section>
+
 
 <style>
 footer{background:var(--deep);color:#cfe3dc;padding:56px 0 70px;font-size:14px;position:relative;overflow:hidden}
@@ -331,7 +409,7 @@ catch:'『死刑宣告』で|詩の形をこわした|前衛詩人',
 body:'勢多郡（今の前橋市）の農家に生まれました。前橋中学を卒業後、ダダイズムなどの前衛芸術に飛びこみ、1925年に詩集『死刑宣告』を出します。大胆な文字組みや版画を使ったこの本は、日本のアヴァンギャルド芸術の記念碑とされています。のちに前橋へもどり、農民の暮らしを題材にした詩を書きました。39歳の若さで亡くなっています。',
 life:['1899年　勢多郡（今の前橋市）に生まれる','旧制前橋中学を卒業','1923年　ダダの雑誌『赤と黒』の創刊に参加','1925年　詩集『死刑宣告』','1928年ごろ前橋へもどる。1938年に亡くなる'],
 tri:'血のつながりはありませんが、同じ前橋出身・同じ姓の朔太郎を兄のように慕っていました。',
-place:'前橋文学館・林倉寺（石倉町）',learn:'決まった形をこわして、新しい表現をつくること。',
+place:'前橋文学館（千代田町）',learn:'決まった形をこわして、新しい表現をつくること。',
 kw:['アート','デザイン','前衛','新しい表現','こわす','反抗','自由','若い','グラフィック','印刷','実験','個性','とがる'],
 quiz:['恭次郎の代表的な詩集は？',['死刑宣告','月に吠える','雲'],0],rel:['sakutaro','bocho']},
 {id:'banson',k:'晩',name:'平井晩村',kana:'ひらい ばんそん',en:'Hirai Banson',b:1884,d:1919,yr:'1884〜1919',era:'明治・大正',g:'sh',
@@ -413,7 +491,112 @@ function run(){
 }
 res.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
 
-document.getElementById('spots').innerHTML=P.map(p=>`<li style="--c:${col(p.g)}"><img src="${face(p)}" alt="" width="68" height="68" loading="lazy"><div><b>${p.place}</b><small>${p.name}</small></div></li>`).join('');
+
+// ---- つながり図 ----
+// 2026-12-12 裏取り：人魚詩社（朔太郎・犀星・暮鳥）、前橋城再建は生糸商人らの帰還運動と寄付（財務省『ファイナンス』2023年1月）、
+// 楫取転任時に県庁誘致の有志が留任運動（前橋市資料）、龍海院に酒井家墓所と下村善太郎の墓、鈴木・朔太郎・恭次郎は群馬県中学校〜前橋中学（現・前橋高校）
+const REL=[
+ ['sakutaro','bocho','人魚詩社の仲間','朔太郎・室生犀星と3人で「人魚詩社」をつくり、雑誌『卓上噴水』を出しました。'],
+ ['sakutaro','kyojiro','同じ前橋、同じ「萩原」','血のつながりはありませんが、恭次郎は朔太郎を兄のように慕いました。'],
+ ['sakutaro','banson','「近代詩のふるさと」の詩人たち','前橋文学館では、朔太郎とともに晩村や恭次郎の資料も紹介されています。'],
+ ['suzuki','sakutaro','同じ学校の先輩と後輩','鈴木は群馬県中学校、朔太郎と恭次郎は前橋中学に学びました。どちらも今の県立前橋高校です。'],
+ ['katori','zentaro','県庁を前橋へ','県令の楫取と、私財で誘致を支えた下村。楫取の転任のうわさが流れると、誘致に活躍した有志たちが留任運動を起こしました。'],
+ ['zentaro','naokatsu','城と藩を前橋にとりもどす','前橋城の再建と藩の帰還を支えたのは、下村と同じ前橋の生糸商人たちの運動と寄付でした。'],
+ ['naokatsu','tadakiyo','ともに前橋の藩主','時代はちがいますが、酒井家の忠清も松平家の直克も、前橋を治めた藩主です。'],
+ ['tadakiyo','zentaro','同じお寺に眠る','龍海院には酒井家歴代の墓所があり、下村善太郎の墓もあります。'],
+ ['hayami','zentaro','生糸のまち前橋','速水は製糸の技術で、下村は生糸の商いで、「糸のまち」前橋を支えました。'],
+ ['hayami','funatsu','明治の近代化を、糸と土から','同じ明治の群馬で、速水は製糸、船津は農業を新しいやり方に変えました。']
+];
+const ORD=['nobutsuna','tadakiyo','naokatsu','zentaro','katori','suzuki','hayami','funatsu','sakutaro','bocho','kyojiro','banson'];
+const tgsvg=document.getElementById('tgsvg'),tgfig=document.getElementById('tgfig'),rels=document.getElementById('rels');
+const C=400,R=300,pos={};
+ORD.forEach((id,i)=>{const a=-Math.PI/2+i*2*Math.PI/ORD.length;pos[id]=[C+R*Math.cos(a),C+R*Math.sin(a)]});
+const curve=(a,b)=>{const[x1,y1]=pos[a],[x2,y2]=pos[b];const mx=(x1+x2)/2,my=(y1+y2)/2;const cx=mx+(C-mx)*.45,cy=my+(C-my)*.45;return{d:`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`,m:[(x1+2*cx+x2)/4,(y1+2*cy+y2)/4]}};
+let s=`<defs>${ORD.map(id=>`<clipPath id="cp-${id}"><circle cx="${pos[id][0]}" cy="${pos[id][1]}" r="44"/></clipPath>`).join('')}</defs>`;
+s+=ORD.map(id=>`<line class="spoke" x1="${C}" y1="${C}" x2="${pos[id][0]}" y2="${pos[id][1]}"/>`).join('');
+s+=REL.map((r,i)=>`<path class="edge" data-i="${i}" d="${curve(r[0],r[1]).d}"/>`).join('');
+s+=`<g class="center"><circle class="cbg" cx="${C}" cy="${C}" r="62"/><image href="img/ic-akagi.webp?v=1" x="${C-46}" y="${C-70}" width="92" height="92"/><text x="${C}" y="${C+28}">前橋</text></g>`;
+s+=ORD.map(id=>{const p=by[id],[x,y]=pos[id];const below=y>C+20;return `<g class="nd" data-id="${id}" tabindex="0" role="button" aria-label="${p.name}のつながりを見る" style="--c:${col(p.g)}"><circle class="ring" cx="${x}" cy="${y}" r="50"/><image href="${face(p)}" x="${x-44}" y="${y-44}" width="88" height="88" clip-path="url(#cp-${id})"/><text x="${x}" y="${below?y+78:y-62}">${p.name.replace('上泉伊勢守信綱','上泉信綱')}</text></g>`}).join('');
+s+=REL.map((r,i)=>{const[mx,my]=curve(r[0],r[1]).m;return `<g class="badge"><circle cx="${mx}" cy="${my}" r="15"/><text x="${mx}" y="${my}">${i+1}</text></g>`}).join('');
+tgsvg.innerHTML=s;
+rels.innerHTML=REL.map((r,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${r[2]}</b><p>${r[3]}</p><div class="who">${[r[0],r[1]].map(id=>`<img src="${face(by[id])}" alt="${by[id].name}" title="${by[id].name}" width="68" height="68" loading="lazy" style="--c:${col(by[id].g)}">`).join('')}</div></div></li>`).join('');
+function lightRel(set,ids){tgfig.classList.toggle('focus',!!set);tgsvg.querySelectorAll('.edge').forEach(e=>e.classList.toggle('on',!!set&&set.has(+e.dataset.i)));rels.querySelectorAll('li').forEach(l=>l.classList.toggle('on',!!set&&set.has(+l.dataset.i)));tgsvg.querySelectorAll('.nd').forEach(n=>n.classList.toggle('dim',!!ids&&!ids.has(n.dataset.id)))}
+let tgSel=null;
+function pickNode(id){if(tgSel===id){tgSel=null;lightRel(null);return}tgSel=id;const set=new Set(),ids=new Set([id]);REL.forEach((r,i)=>{if(r[0]===id||r[1]===id){set.add(i);ids.add(r[0]);ids.add(r[1])}});lightRel(set,ids)}
+tgsvg.addEventListener('click',e=>{const n=e.target.closest('.nd');if(n)pickNode(n.dataset.id)});
+tgsvg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.nd');if(n){e.preventDefault();pickNode(n.dataset.id)}}});
+tgsvg.addEventListener('dblclick',e=>{const n=e.target.closest('.nd');if(n)open(n.dataset.id)});
+rels.addEventListener('click',e=>{const l=e.target.closest('li');if(!l)return;const i=+l.dataset.i,r=REL[i];tgSel=null;lightRel(new Set([i]),new Set([r[0],r[1]]))});
+
+// ---- さんぽマップ ----
+// 2026-12-12 裏取り：前橋文学館（千代田町3-12-10、一般100円・高校生以下無料、水曜休館）、萩原朔太郎記念館（広瀬川河畔・無料）、
+// 臨江閣（大手町3-15、1884年に楫取の提言で建てた迎賓館、国重要文化財）、前橋公園（楫取像・下村の桜・前橋城の土塁と砲台跡）、
+// 群馬県庁（前橋城本丸跡、32階展望ホール）、高浜公園（大手町一丁目、楫取君功徳之碑）、龍海院（紅雲町2-8-15、酒井家墓所・下村の墓、前橋駅から徒歩約15分）、
+// 蚕糸記念館（敷島町262、ばら園内）、政淳寺（田口町、萩原家の墓所）
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const COURSES=[
+ {id:'machi',tab:'街なか 徒歩コース',meta:'<span><b>前橋駅</b> から <b>中央前橋駅</b> まで</span><span>歩き＋見学で約3〜4時間（目安）</span>',
+  route:[[640,650],[470,600],[330,430],[268,350],[240,220],[420,300],[548,282],[605,352],[742,400]],
+  stops:[
+  {n:'龍海院',xy:[470,600],who:['tadakiyo','zentaro'],t:'前橋藩主・酒井家の菩提寺。広い墓地に歴代藩主の墓が並び、下村善太郎の墓もあります。',i:'紅雲町2-8-15／前橋駅から徒歩約15分',q:'龍海院 前橋市紅雲町'},
+  {n:'高浜公園',xy:[330,430],who:['katori'],t:'「前群馬県令楫取君功徳之碑」が建つ小さな公園。楫取の転任を惜しんだ前橋の人々が建てました。',i:'大手町一丁目',q:'高浜公園 前橋市大手町'},
+  {n:'群馬県庁',xy:[268,350],who:['naokatsu','katori'],t:'前橋城の本丸があった場所。32階の展望ホールから赤城山や関東平野を見わたせます。',i:'大手町1-1-1／展望ホールは無料',q:'群馬県庁'},
+  {n:'臨江閣・前橋公園',xy:[240,220],who:['katori','zentaro','naokatsu'],t:'臨江閣は楫取の提言で1884年に建てられた迎賓館（国の重要文化財）。公園には「楫取素彦と松陰の短刀」像、下村が植えた桜の名所、前橋城の土塁と砲台跡があります。',i:'大手町3丁目',q:'臨江閣'},
+  {n:'前橋聖マッテア教会',xy:[420,300],who:['bocho'],t:'暮鳥が英語の夜学に通い、洗礼を受けた教会。今も礼拝に使われているので、外からそっと見学しましょう。',i:'大手町付近',q:'前橋聖マッテア教会'},
+  {n:'広瀬川詩の道・萩原朔太郎記念館',xy:[548,282],who:['sakutaro'],t:'柳の並ぶ川沿いに詩碑が点在します。記念館は朔太郎の生家の土蔵・書斎・離れ座敷を移したもので、入館無料。',i:'千代田町・広瀬川河畔',q:'萩原朔太郎記念館'},
+  {n:'前橋文学館',xy:[605,352],who:['sakutaro','kyojiro','banson','bocho'],t:'朔太郎の原稿や愛用品をはじめ、前橋の詩人たちの資料を展示。館の前には朔太郎の像があります。',i:'千代田町3-12-10／一般100円・高校生以下無料／水曜休館（祝日なら翌日）',q:'前橋文学館'}
+ ]},
+ {id:'kogai',tab:'郊外 車・バスコース',meta:'<span>車やバスで1日（目安）</span><span>赤城のふもとまで足をのばす</span>',
+  route:null,
+  stops:[
+  {n:'敷島公園・前橋市蚕糸記念館',xy:[350,250],who:['hayami'],t:'ばら園の中にある擬洋風の建物で、「糸のまち」前橋の歴史を伝えます。ばら園は入園無料。',i:'敷島町262／前橋駅からバス約20分',q:'前橋市蚕糸記念館'},
+  {n:'政淳寺（萩原家の墓所）',xy:[380,120],who:['sakutaro'],t:'朔太郎の墓がある寺です。',i:'田口町',q:'政淳寺 前橋市田口町'},
+  {n:'富士見地区・原之郷',xy:[560,70],who:['funatsu'],t:'船津伝次平が生まれた土地。赤城山の南のすそ野に広がります。',i:'富士見町原之郷',q:'前橋市富士見町原之郷'},
+  {n:'県立前橋高校',xy:[690,300],who:['suzuki','sakutaro','kyojiro'],t:'鈴木貫太郎、萩原朔太郎、萩原恭次郎の母校の流れをくむ学校。現役の学校なので外から。',i:'下沖町',q:'群馬県立前橋高等学校'},
+  {n:'上泉町（上泉城跡）',xy:[840,560],who:['nobutsuna'],t:'剣聖・上泉伊勢守のふるさと。秋には「新陰流流祖祭」がひらかれます。',i:'上泉町',q:'上泉城跡 前橋市上泉町'},
+  {n:'龍海院（街なかコースにも）',xy:[520,610],who:['tadakiyo','zentaro'],t:'前橋駅の近く。酒井家の墓所と下村善太郎の墓があります。',i:'紅雲町2-8-15',q:'龍海院 前橋市紅雲町'}
+ ]}
+];
+const mapsvg=document.getElementById('mapsvg'),stops=document.getElementById('stops'),tabs=document.getElementById('tabs'),cmeta=document.getElementById('cmeta');
+let curC=0;
+function base(c){
+ if(c.id==='machi') return `<rect class="land" width="1000" height="720"/>
+ <path class="park" d="M170 150C230 120 320 140 330 200C340 260 280 290 220 282C170 275 150 200 170 150Z"/>
+ <path class="tone" d="M60 0C120 120 90 260 140 380C180 480 150 600 190 720L110 720C70 600 100 480 60 380C20 260 40 120 0 0Z"/>
+ <path class="road" d="M0 470C300 450 600 470 1000 430"/><path class="road" d="M640 720C640 520 660 300 700 0"/>
+ <path class="river" stroke-width="18" d="M420 0C450 120 500 230 560 300C640 390 780 420 1000 520"/>
+ <path class="rail" d="M0 662C300 650 700 652 1000 640"/><path class="rail" d="M742 400C800 380 900 360 1000 340"/>
+ <text class="lbl" x="40" y="330" transform="rotate(-80 40 330)">利根川</text><text class="lbl" x="820" y="470" transform="rotate(24 820 470)">広瀬川</text>
+ <g><rect x="595" y="630" width="90" height="38" rx="8" style="fill:var(--paper);stroke:var(--line)"/><text class="stn" x="640" y="656" text-anchor="middle">前橋駅</text></g>
+ <g><rect x="764" y="384" width="124" height="38" rx="8" style="fill:var(--paper);stroke:var(--line)"/><text class="stn" x="826" y="410" text-anchor="middle">中央前橋駅</text></g>
+ <image href="img/ic-akagi.webp?v=1" x="830" y="20" width="140" height="140" opacity=".9"/><text class="stn" x="900" y="172" text-anchor="middle">↑ 赤城山</text>`;
+ return `<rect class="land" width="1000" height="720"/>
+ <image href="img/ic-akagi.webp?v=1" x="380" y="-30" width="360" height="360" opacity=".75"/>
+ <path class="tone" d="M140 0C200 160 170 330 230 470C270 570 240 650 270 720L190 720C160 650 190 570 150 470C90 330 120 160 60 0Z"/>
+ <path class="park" d="M300 220C340 200 400 210 410 250C420 290 370 310 330 300C300 292 285 245 300 220Z"/>
+ <path class="river" stroke-width="12" d="M330 160C380 300 460 420 560 520C650 610 800 650 1000 690"/>
+ <path class="rail" d="M0 600C300 600 700 610 1000 590"/>
+ <text class="lbl" x="150" y="560" transform="rotate(-72 150 560)">利根川</text>
+ <g><rect x="470" y="558" width="108" height="38" rx="8" style="fill:var(--paper);stroke:var(--line)"/><text class="stn" x="524" y="584" text-anchor="middle">前橋駅</text></g>
+ <text class="stn" x="600" y="200" text-anchor="middle" opacity=".8">赤城山</text>`;
+}
+function drawMap(){
+ const c=COURSES[curC];
+ tabs.innerHTML=COURSES.map((k,i)=>`<button role="tab" aria-selected="${i===curC}" data-c="${i}">${k.tab}</button>`).join('');
+ cmeta.innerHTML=c.meta;
+ let s=base(c);
+ if(c.route)s+=`<path class="route" d="M${c.route.map(p=>p.join(' ')).join('L')}"/>`;
+ s+=c.stops.map((p,i)=>{const[x,y]=p.xy,co='#e06c4b';return `<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${i+1} ${p.n}" style="--c:${co}"><circle class="b" cx="${x}" cy="${y}" r="27"/><text x="${x}" y="${y+1}">${i+1}</text><text class="nm" x="${x}" y="${y+54}">${p.n.replace(/（.*?）/,'').replace('広瀬川詩の道・萩原朔太郎記念館','朔太郎記念館')}</text></g>`}).join('');
+ mapsvg.innerHTML=s;
+ stops.innerHTML=c.stops.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><b>${p.n}</b><p>${p.t}</p><div class="info">${p.i}</div><div class="row2">${p.who.map(id=>`<img src="${face(by[id])}" alt="${by[id].name}" title="${by[id].name}" width="68" height="68" loading="lazy" style="--c:${col(by[id].g)}">`).join('')}<a href="${gm(p.q)}" target="_blank" rel="noopener">地図アプリで見る</a></div></div></li>`).join('');
+}
+function pickStop(i,scroll){mapsvg.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));stops.querySelectorAll('li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i));if(scroll){const l=stops.querySelector(`li[data-i="${i}"]`);l&&l.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curC=+b.dataset.c;drawMap()});
+mapsvg.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)pickStop(+p.dataset.i,true)});
+mapsvg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.closest('.pin');if(p){e.preventDefault();pickStop(+p.dataset.i,true)}}});
+stops.addEventListener('click',e=>{if(e.target.closest('a'))return;const l=e.target.closest('li');if(l)pickStop(+l.dataset.i,false)});
+drawMap();
+
 
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero');for(let i=0;i<14;i++){const s=document.createElement('span');s.className='petal';s.style.left=(20+Math.random()*90)+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.transform=`scale(${.6+Math.random()*.7})`;h.appendChild(s)}}
 
