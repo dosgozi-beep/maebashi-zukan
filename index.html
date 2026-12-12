@@ -333,7 +333,7 @@ let cur='all';
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
 const opts=[['all','すべて'],...Object.entries(G).map(([k,v])=>[k,v[0]])];
 function drawChips(){chips.innerHTML=opts.map(([k,l])=>`<button data-g="${k}" aria-pressed="${k===cur}">${l}</button>`).join('')}
-function drawGrid(){grid.innerHTML=P.filter(p=>cur==='all'||p.g===cur).map(p=>`<button class="card" data-id="${p.id}">${med(p)}<div>${tag(p.g)}<div class="nm" style="margin-top:6px">${p.name}</div><div class="yr"><span class="nw">${p.era}</span>　<span class="nw">${p.yr}</span></div><div class="ct">${W(p.catch)}</div></div></button>`).join('')}
+function drawGrid(){grid.innerHTML=P.filter(p=>cur==='all'||p.g===cur).map(p=>`<button class="card" data-id="${p.id}">${med(p)}<div>${tag(p.g)}<div class="nm" style="margin-top:6px">${p.name.replace('伊勢守','<wbr>伊勢守<wbr>')}</div><div class="yr"><span class="nw">${p.era}</span>　<span class="nw">${p.yr}</span></div><div class="ct">${W(p.catch)}</div></div></button>`).join('')}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;drawChips();drawGrid()});
 grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id)});
 drawChips();drawGrid();
@@ -345,7 +345,7 @@ function open(id){
  const prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];
  const q=p.quote?`<h4>ことば</h4><blockquote>${esc(p.quote.t).replace(/\n/g,'<br>')}${p.quote.r?`<small>${p.quote.r}</small>`:''}<small>${p.quote.s}</small></blockquote>`:'';
  const rel=p.rel.length?`<h4>つながる人</h4><div class="rel">${p.rel.map(r=>`<button data-go="${r}">${by[r].name}</button>`).join('')}</div>`:'';
- dc.innerHTML=`<div class="dh" style="background:${col(p.g)}">${med(p)}<div><div class="kana">${p.kana}</div><h3 id="dn">${p.name}</h3><div class="meta"><span class="nw">${p.en}</span>　<span class="nw">${p.yr}</span>　<span class="nw">${p.era}</span></div></div><button class="x" data-close aria-label="閉じる">×</button></div>
+ dc.innerHTML=`<div class="dh" style="background:${col(p.g)}">${med(p)}<div><div class="kana">${p.kana}</div><h3 id="dn">${p.name.replace('伊勢守','<wbr>伊勢守<wbr>')}</h3><div class="meta"><span class="nw">${p.en}</span>　<span class="nw">${p.yr}</span>　<span class="nw">${p.era}</span></div></div><button class="x" data-close aria-label="閉じる">×</button></div>
  <div class="db"><p class="catch">${W(p.catch)}</p><p>${p.body}</p>
  <h4>あゆみ</h4><ul class="life">${p.life.map(l=>`<li>${l}</li>`).join('')}</ul>${q}
  <h4>豆知識</h4><p>${p.tri}</p>
