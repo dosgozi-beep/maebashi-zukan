@@ -4,97 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>前橋図鑑</title>
-<meta name="claude:search" content="前橋ゆかりの先人12人を集めた人物図鑑。剣聖・藩主・初代市長・県令・製糸と農業の先駆者・終戦の首相・詩人たちを、カードと年表とクイズで紹介します。広瀬川と赤城山を描いた水と緑の色合いの、郷土の偉人事典・人物名鑑のようなページです。">
+<meta name="claude:search" content="前橋ゆかりの先人12人を集めた人物図鑑。剣聖・藩主・初代市長・県令・製糸と農業の先駆者・終戦の首相・詩人たちを、水彩の肖像カードと年表とクイズで紹介します。広瀬川と赤城山の水彩画を背景にした、詩集のように上品な郷土の偉人事典です。">
+<meta name="description" content="水と緑と詩のまち・前橋ゆかりの先人12人を、水彩の肖像と年表とクイズで紹介する図鑑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="preload" as="image" href="img/hero.webp?v=1">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a19);--ink:light-dark(#14211f,#e6efec);--sub:light-dark(#4d5f5b,#a8bbb6);--line:light-dark(#d5e3df,#23403c);--card:light-dark(#f2f8f6,#11262a);--teal:light-dark(#0d5c58,#3fb3a5);--deep:#0b4744;--leaf:#a9d46b;--bu:#9c3d2a;--ma:#0d6c66;--it:#a47a12;--sh:#3a55a0;--mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f3,#0a1817);--paper:light-dark(#ffffff,#10221f);--ink:light-dark(#16241f,#e8f0ec);--sub:light-dark(#56665f,#a4b8b1);--line:light-dark(#dce6df,#21403a);--teal:light-dark(#0c5a55,#58c2b3);--deep:#0a3d3a;--leaf:#b9dc7a;--sakura:#f2c4c9;--bu:#a2412c;--ma:#0f6e67;--it:#b0841c;--sh:#3c58a3;--mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;line-break:strict}
-h1,h2,h3,.kp{word-break:keep-all;overflow-wrap:anywhere;font-family:var(--mincho);line-height:1.2;margin:0}
-.ph{display:inline-block}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;line-break:strict}
+h1,h2,h3,.kp{word-break:keep-all;overflow-wrap:anywhere;font-family:var(--mincho);line-height:1.2;margin:0;font-weight:800}
+img{max-width:100%;height:auto}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:8px}.sec-h img{width:64px;height:64px;flex:none}.sec-h h2{font-size:clamp(30px,4.6vw,46px)}
+.lead{color:var(--sub);margin:4px 0 26px;word-break:keep-all;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden;min-height:min(78vh,640px);display:grid;align-items:end}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;padding-top:48px;padding-bottom:40px;width:100%}
-.hero h1{font-size:clamp(44px,9vw,92px);font-weight:800;letter-spacing:.04em;white-space:nowrap;text-shadow:0 2px 24px rgba(0,30,28,.45)}
-.hero p{max-width:34em;margin:14px 0 0;font-size:17px;color:#e3f2ee;word-break:keep-all;overflow-wrap:anywhere}
-.hero .sub{font-family:var(--mincho);font-size:clamp(18px,2.6vw,24px);color:var(--leaf);margin:0 0 10px;word-break:keep-all}
-.hero nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.hero nav a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 18px;font-size:15px;background:rgba(11,71,68,.35);backdrop-filter:blur(4px)}
-.hero nav a:hover{background:rgba(255,255,255,.15)}
-.ripple{animation:flow 9s linear infinite}
-.ripple2{animation:flow 13s linear infinite reverse}
-@keyframes flow{to{transform:translateX(-120px)}}
-.sway{transform-origin:860px 120px;animation:sway 7s ease-in-out infinite alternate}
-@keyframes sway{to{transform:rotate(1.6deg)}}
+.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:center;overflow:hidden;background:#cfe3d6}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;animation:zoom 30s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(248,250,244,.92) 0%,rgba(248,250,244,.72) 34%,rgba(248,250,244,0) 62%),linear-gradient(0deg,var(--bg) 0%,rgba(246,248,243,0) 22%);z-index:1}
+.hero .in{position:relative;z-index:2;width:100%;display:flex;gap:28px;align-items:flex-start;padding-top:40px;padding-bottom:80px}
+.tate{writing-mode:vertical-rl;font-family:var(--mincho);font-size:17px;letter-spacing:.32em;color:#2b4a43;line-height:1.9;padding-top:10px;white-space:nowrap}
+.tate small{display:block;font-size:12.5px;letter-spacing:.12em;color:#5d7a72;margin-top:1em}
+.hero h1{font-size:clamp(56px,10vw,120px);color:#0b3f3b;white-space:nowrap;letter-spacing:.06em;line-height:1}
+.hero .sub{font-family:var(--mincho);font-size:clamp(17px,2.2vw,22px);color:#3d6a3b;margin:0 0 14px;word-break:keep-all}
+.hero p.d{max-width:25em;margin:22px 0 0;font-size:17px;color:#24403a;word-break:keep-all;overflow-wrap:anywhere}
+.stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.stats div{font-size:13px;color:#4d6a62;line-height:1.3}.stats b{display:block;font-family:var(--mincho);font-size:34px;color:#0b3f3b;font-weight:800}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta a{text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;min-height:46px;display:inline-flex;align-items:center}
+.cta a:first-child{background:#0c5a55;color:#fff;box-shadow:0 10px 24px -12px #0c5a55}
+.cta a:not(:first-child){background:rgba(255,255,255,.75);color:#0c5a55;border:1px solid rgba(12,90,85,.25);backdrop-filter:blur(6px)}
+.petal{position:absolute;z-index:1;top:-20px;width:12px;height:9px;border-radius:70% 10% 70% 10%;background:var(--sakura);opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-160px,110vh) rotate(540deg)}}
+@media(max-width:700px){.hero{min-height:auto;align-items:start}.hero>img{height:56vh;min-height:340px;object-position:74% 50%}.hero::before{background:linear-gradient(180deg,rgba(246,248,243,0) 0%,rgba(246,248,243,0) calc(max(56vh,340px) - 150px),var(--bg) max(56vh,340px))}.hero .in{padding-top:calc(max(56vh,340px) - 90px);padding-bottom:36px}.tate{display:none}.hero h1{text-shadow:0 0 30px rgba(246,248,243,.9)}.hero .sub{display:inline-block;background:rgba(246,248,243,.85);padding:2px 10px;border-radius:999px}}
 </style>
-<header class="hero">
-<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4744"/><stop offset=".55" stop-color="#2f8a7b"/><stop offset="1" stop-color="#9fd1b9"/></linearGradient>
-<linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3a6"/><stop offset="1" stop-color="#0b4744"/></linearGradient>
-</defs>
-<rect width="1200" height="640" fill="url(#sky)"/>
-<circle cx="980" cy="120" r="46" fill="#f4f9e9" opacity=".85"/>
-<path d="M0 330 C120 300 200 250 300 200 C360 170 400 150 450 160 C500 130 540 90 590 110 C640 80 680 95 720 130 C780 120 820 150 860 175 C930 200 1020 240 1200 300 L1200 420 L0 420Z" fill="#1f6b62" opacity=".75"/>
-<path d="M0 370 C160 340 260 320 380 300 C520 280 640 270 780 290 C920 305 1060 330 1200 350 L1200 460 L0 460Z" fill="#2d7d5a"/>
-<path d="M0 410 C200 395 420 380 640 388 C840 395 1020 405 1200 415 L1200 480 L0 480Z" fill="#5c9f4e"/>
-<path d="M-20 640 C180 560 360 520 560 505 C760 490 980 470 1220 440 L1220 640Z" fill="url(#riv)"/>
-<g stroke="#e9f6f1" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55">
-<g class="ripple"><path d="M140 600 h70 M300 570 h90 M520 545 h60 M700 530 h110 M900 500 h70 M1080 470 h80 M1240 520 h80"/></g>
-<g class="ripple2" opacity=".7"><path d="M60 625 h50 M420 590 h70 M640 575 h50 M820 552 h80 M1000 528 h60 M1180 500 h70"/></g>
-</g>
-<path d="M600 640 Q720 470 860 470 Q1000 470 1120 640" fill="none" stroke="#123f3b" stroke-width="10" opacity=".55"/>
-<g class="sway" fill="none" stroke="#c7e88f" stroke-width="2.2" stroke-linecap="round" opacity=".9">
-<path d="M880 60 C870 120 860 180 860 300"/>
-<path d="M880 70 C840 140 820 200 812 330 M884 80 C900 150 910 220 905 340 M876 90 C850 170 842 240 840 360 M886 100 C930 170 940 240 936 330 M870 110 C820 190 800 260 796 330 M890 120 C960 190 972 250 968 320"/>
-</g>
-<path d="M860 300 L866 470" stroke="#264f2c" stroke-width="10"/>
-</svg>
-<div class="wrap">
+<header class="hero" id="top">
+<img src="img/hero.webp?v=1" alt="柳の並木が続く広瀬川と、遠くの赤城山を描いた水彩画" width="1536" height="1024" fetchpriority="high">
+<div class="wrap in">
+<div class="tate">広瀬川白く流れたり<small>萩原朔太郎「広瀬川」</small></div>
+<div>
 <p class="sub">水と緑と詩のまち</p>
 <h1>前橋図鑑</h1>
-<p>剣聖から詩人まで。<wbr>前橋に生まれ、<wbr>前橋で学び、<wbr>前橋を形づくった先人12人を、<wbr>一人ずつ紹介します。</p>
-<nav><a href="#people">人物をみる</a><a href="#nenpyo">年表</a><a href="#sagasu">似た先人さがし</a><a href="#sanpo">ゆかりの地</a></nav>
+<p class="d">剣聖から詩人まで。<wbr>前橋に生まれ、<wbr>前橋で学び、<wbr>前橋を形づくった<wbr>先人たちの物語。</p>
+<div class="stats"><div><b>12</b>人の先人</div><div><b>450</b>年の歴史</div><div><b>4</b>つの分野</div></div>
+<div class="cta"><a href="#people">図鑑をひらく</a><a href="#nenpyo">年表</a><a href="#sagasu">似た先人さがし</a></div>
+</div>
 </div>
 </header>
 
 <style>
-#people{padding:56px 20px 24px}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
-.head h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
-.head p{margin:6px 0 0;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+#people{padding-block:40px 64px}
+.bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 16px;font-size:15px;word-break:keep-all}
+.chips button{min-height:46px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 16px 4px 6px;font-size:15px;display:inline-flex;align-items:center;gap:6px;word-break:keep-all;transition:background .2s}
+.chips button.all{padding-left:16px}
+.chips button img{width:34px;height:34px}
 .chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:16px}
-.card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(13,92,88,.45)}
-.med{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--mincho);font-size:40px;font-weight:800;position:relative;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
-.med::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 110%,rgba(255,255,255,.14) 0 2px,transparent 2px 9px)}
-.med span{position:relative;z-index:1}
-.med img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:inherit}
-.card .nm{font-family:var(--mincho);font-weight:800;font-size:21px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
-.card .yr{font-size:13px;color:var(--sub);margin-top:2px}.nw{white-space:nowrap}
-.card .ct{font-size:14.5px;line-height:1.55;margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:12.5px;line-height:1;padding:5px 9px;border-radius:999px;color:#fff;margin-inline-end:6px;vertical-align:2px}
-.g-bu{background:var(--bu)}.g-ma{background:var(--ma)}.g-it{background:var(--it)}.g-sh{background:var(--sh)}
-.note{font-size:13px;color:var(--sub);margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:20px;perspective:1200px}
+.card{position:relative;display:block;text-align:start;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:0 0 20px;overflow:hidden;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{box-shadow:0 26px 40px -24px rgba(10,61,58,.55)}
+.card .pic{position:relative;height:218px;display:grid;place-items:end center;overflow:hidden}
+.card .pic::before{content:"";position:absolute;width:196px;height:196px;left:50%;top:18px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 55%),var(--c);opacity:.92;filter:url(#wc)}
+.card .pic img{position:relative;width:208px;height:208px;transition:transform .5s;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.card:hover .pic img{transform:translateY(-4px) scale(1.03)}
+.card .no{position:absolute;top:14px;left:16px;font-family:var(--mincho);font-size:14px;color:var(--sub);z-index:2}
+.card .gi{position:absolute;top:8px;right:10px;width:42px;height:42px;z-index:2}
+.card .tx{padding:14px 20px 0}
+.card .nm{font-family:var(--mincho);font-weight:800;font-size:23px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.card .kn{font-size:12.5px;color:var(--sub);letter-spacing:.04em}
+.card .yr{font-size:13.5px;color:var(--sub);margin-top:6px}
+.card .ct{font-size:15px;line-height:1.6;margin-top:8px;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 48%,transparent 60%);transform:translateX(-120%);transition:transform .9s;pointer-events:none}
+.card:hover::after{transform:translateX(120%)}
+.nw{white-space:nowrap}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.card{border-radius:18px;padding-bottom:14px}.card .pic{height:150px}.card .pic::before{width:132px;height:132px;top:14px}.card .pic img{width:146px;height:146px}.card .tx{padding:8px 12px 0}.card .kn{display:none}.card .nm{font-size:17.5px}.card .yr{font-size:12px;margin-top:4px}.card .ct{font-size:13px;line-height:1.55}.card .gi{width:30px;height:30px;top:6px;right:6px}.card .no{font-size:12px;left:10px;top:8px}}
+.note{font-size:13px;color:var(--sub);margin-top:18px}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
 <section id="people" class="wrap">
-<div class="head">
-<div><h2>12人の先人</h2><p>カードを押すと、<wbr>くわしい解説と<wbr>クイズが開きます。</p></div>
+<div class="bar">
+<div><div class="sec-h"><img src="img/ic-willow.webp?v=1" alt="" width="128" height="128"><h2>12人の先人</h2></div><p class="lead" style="margin-bottom:0">カードを押すと、<wbr>くわしい解説と<wbr>クイズが開きます。</p></div>
 <div class="chips" id="chips"></div>
 </div>
 <div class="grid" id="grid"></div>
@@ -102,123 +102,145 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <style>
-#nenpyo{background:var(--deep);color:#eaf6f2;padding:56px 0;margin-top:40px}
-#nenpyo h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
-#nenpyo p.lead{color:#bfe0d7;margin:6px 0 24px;word-break:keep-all;overflow-wrap:anywhere}
-.tl{position:relative}
-.axis{position:relative;height:22px;margin-inline-start:var(--lab);font-size:12.5px;color:#9fd1c3}
+#nenpyo{position:relative;color:#eaf6f2;padding:72px 0;overflow:hidden;background:#0a2b33}
+#nenpyo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+#nenpyo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,34,.35),rgba(6,30,34,.75))}
+#nenpyo .wrap{position:relative}
+#nenpyo .lead{color:#c3dfd8}
+.tl{--lab:9em;background:rgba(6,30,34,.45);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 18px 10px;backdrop-filter:blur(6px)}
+.axis{position:relative;height:24px;margin-inline-start:var(--lab);font-size:12.5px;color:#a9d7cb}
 .axis span{position:absolute;transform:translateX(-50%)}
-.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:38px}
-.row button{all:unset;cursor:pointer;font-family:var(--mincho);font-weight:600;font-size:15px;padding-inline-end:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:44px}
+.row button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:var(--mincho);font-weight:700;font-size:15px;padding-inline-end:10px;white-space:nowrap;overflow:hidden}
+.row button img{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);flex:none}
+.row button span{overflow:hidden;text-overflow:ellipsis}
 .row button:focus-visible{outline:2px solid var(--leaf)}
-.track{position:relative;height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px calc(100%/9))}
-.bar{position:absolute;top:0;height:14px;border-radius:7px;min-width:6px}
-.tl{--lab:8.5em}
-@media(max-width:600px){.tl{--lab:6.2em}.row button{font-size:13.5px}}
+.track{position:relative;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 1px,transparent 1px calc(100%/4.5))}
+.bar2{position:absolute;top:0;height:12px;border-radius:6px;min-width:8px;box-shadow:0 0 14px var(--c);background:var(--c)}
+@media(max-width:600px){.tl{--lab:6.6em;padding:14px 10px 6px}.row button{font-size:13px}.row button img{display:none}}
 </style>
 <section id="nenpyo">
+<img src="img/night.webp?v=1" alt="" loading="lazy" width="1536" height="988">
 <div class="wrap">
-<h2>450年の年表</h2>
-<p class="lead">戦国の剣から、<wbr>明治の生糸、<wbr>昭和の終戦まで。<wbr>横の帯は、<wbr>その人が生きた年です。</p>
+<div class="sec-h"><img src="img/ic-akagi.webp?v=1" alt="" width="128" height="128"><h2>450年の年表</h2></div>
+<p class="lead">戦国の剣から、<wbr>明治の生糸、<wbr>昭和の終戦まで。<wbr>光の帯は、<wbr>その人が生きた年です。</p>
 <div class="tl" id="tl"></div>
 </div>
 </section>
 
 <style>
-#sagasu{padding:56px 20px}
-#sagasu .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+#sagasu{padding-block:72px}
+#sagasu .box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:stretch}
 @media(max-width:820px){#sagasu .box{grid-template-columns:minmax(0,1fr)}}
-#sagasu h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
-#sagasu label{display:block;margin:14px 0 8px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
-#sagasu textarea{width:100%;min-height:132px;font:inherit;font-size:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
-.go{margin-top:12px;min-height:48px;padding:10px 26px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:16px}
-.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ex button{word-break:keep-all;overflow-wrap:anywhere;border:1px dashed var(--line);background:none;border-radius:10px;padding:8px 12px;font-size:14.5px;text-align:start;min-height:44px}
-.res{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;min-height:220px}
-.res .empty{color:var(--sub)}
-.res h3{font-size:26px;font-weight:800;margin:8px 0 4px}
-.res dl{margin:14px 0 0}.res dt{font-weight:700;color:var(--teal);margin-top:10px}.res dd{margin:2px 0 0}
+#sagasu label{display:block;margin:6px 0 10px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+#sagasu textarea{width:100%;min-height:140px;font:inherit;font-size:16px;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+.go{margin-top:12px;min-height:50px;padding:10px 30px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 22px -12px var(--teal)}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ex button{border:1px dashed var(--line);background:none;border-radius:12px;padding:8px 12px;font-size:14.5px;text-align:start;min-height:44px;word-break:keep-all;overflow-wrap:anywhere}
+.res{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:260px;overflow:hidden}
+.res .empty{color:var(--sub);display:grid;place-items:center;text-align:center;height:100%;min-height:210px;word-break:keep-all}
+.res .empty img{width:120px;height:120px;opacity:.85;margin:0 auto 8px}
+.res .top{display:flex;gap:16px;align-items:center}
+.res .top .pp{width:120px;height:120px;flex:none;border-radius:50%;background:var(--c);overflow:hidden}
+.res .top .pp img{width:120px;height:120px}
+.res h3{font-size:28px;margin:6px 0 2px}
+.res dl{margin:16px 0 0}.res dt{font-weight:700;color:var(--teal);margin-top:12px}.res dd{margin:2px 0 0}
 .res .open{margin-top:16px;min-height:44px;border:1px solid var(--teal);color:var(--teal);background:none;border-radius:999px;padding:8px 18px}
+.tag{display:inline-block;font-size:12.5px;line-height:1;padding:5px 10px;border-radius:999px;color:#fff;background:var(--c)}
 </style>
 <section id="sagasu" class="wrap">
 <div class="box">
 <div>
-<h2>あなたに似た先人さがし</h2>
+<div class="sec-h"><img src="img/ic-sh.webp?v=1" alt="" width="128" height="128"><h2>似た先人さがし</h2></div>
 <label for="q">いまの状況や、<wbr>これからやりたいことを<wbr>書いてください。<wbr>いちばん近い先人を<wbr>えらびます。</label>
 <textarea id="q" placeholder="例：地元のために、自分のお金や時間を使って何か始めたい"></textarea>
 <button class="go" id="go">さがす</button>
 <div class="ex" id="ex"></div>
 </div>
-<div class="res" id="res" aria-live="polite"><p class="empty">ここに結果が出ます。<wbr>入力した言葉と、<wbr>先人の生き方の<wbr>共通点も示します。</p></div>
+<div class="res" id="res" aria-live="polite"><div class="empty"><div><img src="img/ic-akagi.webp?v=1" alt="" width="128" height="128">ここに結果が出ます。<br>あなたの言葉と、<wbr>先人の生き方の<wbr>共通点も示します。</div></div></div>
 </div>
 </section>
 
 <style>
-#sanpo{background:var(--card);padding:56px 0;border-top:1px solid var(--line)}
-#sanpo h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
-#sanpo .lead{color:var(--sub);margin:6px 0 22px;word-break:keep-all;overflow-wrap:anywhere}
-.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:0;margin:0;list-style:none}
-.spots li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
-.spots .pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin-top:4px}
-.spots b{font-family:var(--mincho);font-size:17px;word-break:keep-all;overflow-wrap:anywhere}
-.spots small{display:block;color:var(--sub);font-size:14px}
+#sanpo{padding:72px 0;background:var(--paper);border-top:1px solid var(--line)}
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;padding:0;margin:0;list-style:none}
+.spots li{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.spots li img{width:52px;height:52px;border-radius:50%;background:var(--c)}
+.spots b{font-family:var(--mincho);font-size:17px;line-height:1.4;display:block;word-break:keep-all;overflow-wrap:anywhere}
+.spots small{display:block;color:var(--sub);font-size:13.5px}
 </style>
 <section id="sanpo">
 <div class="wrap">
-<h2>ゆかりの地めぐり</h2>
+<div class="sec-h"><img src="img/ic-ma.webp?v=1" alt="" width="128" height="128"><h2>ゆかりの地めぐり</h2></div>
 <p class="lead">前橋の街なかと<wbr>赤城のふもとで、<wbr>先人の足あとに<wbr>出会えます。<wbr>開館日や料金は<wbr>各施設でご確認ください。</p>
 <ul class="spots" id="spots"></ul>
 </div>
 </section>
 
 <style>
-footer{padding:48px 20px 64px;font-size:14px;color:var(--sub)}
-footer h2{font-size:22px;color:var(--ink);margin-bottom:10px}
+footer{background:var(--deep);color:#cfe3dc;padding:56px 0 70px;font-size:14px;position:relative;overflow:hidden}
+footer h2{font-size:24px;color:#fff;margin-bottom:12px}
+footer .ft{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px}
+@media(max-width:760px){footer .ft{grid-template-columns:minmax(0,1fr)}}
 footer ul{padding-inline-start:1.2em;margin:8px 0}
-footer a{color:var(--teal)}
+footer a{color:var(--leaf)}
+footer .logo{font-family:var(--mincho);font-size:34px;color:#fff;font-weight:800;white-space:nowrap}
+footer .willow{position:absolute;right:-30px;top:-20px;width:220px;opacity:.25;pointer-events:none}
 </style>
-<footer class="wrap">
+<footer>
+<img class="willow" src="img/ic-willow.webp?v=1" alt="" loading="lazy" width="128" height="128">
+<div class="wrap ft">
+<div>
 <h2>この図鑑について</h2>
-<p>生没年と業績は、<wbr>前橋市・群馬県・群馬県立図書館・<wbr>群馬県立世界遺産センターなどの公開資料で<wbr>2026年12月に確かめました。<wbr>年はおおよそのものを「ごろ」と書いています。<wbr>詩の引用は、<wbr>1929年より前に発表され、<wbr>著作権の保護期間が切れた作品からです。</p>
+<p>生没年と業績は、<wbr>前橋市・群馬県・群馬県立図書館・<wbr>群馬県立世界遺産センターなどの公開資料で<wbr>2026年12月に確かめました。<wbr>年はおおよそのものを「ごろ」と書いています。<wbr>詩の引用は、<wbr>1929年より前に発表され、<wbr>著作権の保護期間が切れた作品からです。<wbr>肖像・風景・アイコンの絵はChatGPTで作成しました。</p>
 <ul>
 <li><a href="https://www.pref.gunma.jp/site/gunma-gaiyo/1056.html">群馬県「ぐんまの偉人」</a></li>
-<li><a href="https://www.library.pref.gunma.jp/">群馬県立図書館 人物関連資料リスト</a></li>
+<li><a href="https://www.library.pref.gunma.jp/">群馬県立図書館</a></li>
 <li><a href="https://www.maebashibungakukan.jp/">前橋文学館</a></li>
-<li><a href="https://worldheritage.pref.gunma.jp/">群馬県立世界遺産センター 紀要</a></li>
+<li><a href="https://worldheritage.pref.gunma.jp/">群馬県立世界遺産センター</a></li>
 </ul>
+</div>
+<div><div class="logo">前橋図鑑</div><p>水と緑と詩のまち・前橋ゆかりの先人12人。<br><a href="#top">ページの先頭へ</a></p></div>
+</div>
 </footer>
 
 <style>
-dialog{width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
-dialog::backdrop{background:rgba(6,30,28,.6);backdrop-filter:blur(3px)}
-.dh{position:relative;color:#fff;padding:28px 24px 22px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
-.dh .med{width:96px;height:96px;font-size:46px;background:rgba(255,255,255,.16)!important}
-.dh h3{font-size:clamp(28px,5vw,38px);font-weight:800}
-.dh .kana{font-size:14px;opacity:.9}
-.dh .meta{font-size:14px;margin-top:6px;opacity:.95}
-.x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px}
-.db{padding:22px 24px 28px}
-.db .catch{font-family:var(--mincho);font-size:21px;font-weight:800;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 10px}
-.db h4{font-size:15px;color:var(--teal);margin:22px 0 8px}
+dialog{width:min(780px,calc(100% - 20px));max-height:calc(100dvh - 20px);border:0;border-radius:26px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+dialog::backdrop{background:rgba(6,30,28,.62);backdrop-filter:blur(4px)}
+.dh{position:relative;color:#fff;padding:22px 24px 0;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;align-items:end;background:radial-gradient(circle at 80% 30%,rgba(255,255,255,.25),transparent 55%),var(--c);overflow:hidden}
+.dh .tt{padding-bottom:22px}
+.dh .bust{width:210px;height:210px;display:block}
+.dh h3{font-size:clamp(28px,5vw,40px);margin-top:4px}
+.dh .kana{font-size:13.5px;opacity:.9;letter-spacing:.04em}
+.dh .meta{font-size:14px;margin-top:8px;opacity:.95}
+.dh .gi{width:48px;height:48px;background:rgba(255,255,255,.85);border-radius:50%;padding:4px}
+@media(max-width:560px){.dh{grid-template-columns:minmax(0,1fr) 140px}.dh .bust{width:140px;height:140px}}
+.x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.22);color:#fff;font-size:22px;z-index:2}
+.db{padding:24px 26px 30px}
+.db .catch{font-family:var(--mincho);font-size:22px;font-weight:800;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;margin:0 0 12px}
+.db h4{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--teal);margin:24px 0 8px}
+.db h4::before{content:"";width:18px;height:2px;background:currentColor}
 .life{list-style:none;padding:0;margin:0;border-inline-start:2px solid var(--line)}
 .life li{position:relative;padding:0 0 10px 18px}
-.life li::before{content:"";position:absolute;left:-7px;top:.6em;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px var(--bg)}
-blockquote{margin:0;padding:16px 18px;border-radius:14px;background:var(--card);font-family:var(--mincho);font-size:19px;line-height:1.7}
+.life li::before{content:"";position:absolute;left:-7px;top:.65em;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--paper)}
+blockquote{margin:0;padding:18px 20px;border-radius:16px;background:var(--bg);font-family:var(--mincho);font-size:20px;line-height:1.75;border-inline-start:4px solid var(--c)}
 blockquote small{display:block;font-family:inherit;font-size:13px;color:var(--sub);margin-top:6px}
-.qz button{display:block;width:100%;text-align:start;margin-top:8px;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.qz button{display:block;width:100%;text-align:start;margin-top:8px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .qz button.ok{background:#d9f0d2;border-color:#5aa04a;color:#183d12}
 .qz button.ng{background:#f8dcd6;border-color:#c0553e;color:#4a160b}
 .qz .msg{margin-top:8px;font-weight:700}
 .rel{display:flex;flex-wrap:wrap;gap:8px}
-.rel button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 14px;min-height:44px}
-.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
-.nav2 button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px}
+.rel button{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 14px 4px 4px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.rel button img{width:34px;height:34px;border-radius:50%;background:var(--line)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.nav2 button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 16px;word-break:keep-all}
 </style>
 <dialog id="dlg" aria-labelledby="dn"><div id="dc"></div></dialog>
 
 <script>
 {
-// 2026-12-12 Web裏取り：前橋市報道資料・群馬県「ぐんまの偉人」・群馬県立図書館資料リスト・群馬県立文書館・世界遺産センター紀要・前橋文学館ほか
 const G={bu:['武士と藩','--bu'],ma:['まちと国','--ma'],it:['糸と土','--it'],sh:['詩と言葉','--sh']};
 const P=[
 {id:'nobutsuna',k:'綱',name:'上泉伊勢守信綱',kana:'かみいずみ いせのかみ のぶつな',en:'Kamiizumi Nobutsuna',b:1508,d:1577,yr:'1508ごろ〜1577ごろ',era:'戦国',g:'bu',
@@ -322,30 +344,33 @@ kw:['小説','物語','子ども','歌','民謡','歴史','幅広い','いろい
 quiz:['晩村が活躍した分野ではないものは？',['映画監督','民謡詩','少年少女小説'],0],rel:['sakutaro']}
 ];
 const W=t=>t.split('|').join('<wbr>'),T=t=>t.replace(/\|/g,'');
+
 const by=Object.fromEntries(P.map(p=>[p.id,p]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=g=>`var(${G[g][1]})`;
-const med=p=>`<div class="med" style="background:${col(p.g)}"><span>${p.k}</span><img src="img/${p.id}.webp?v=1" alt="" loading="lazy" onerror="this.remove()"></div>`;
-const tag=g=>`<span class="tag g-${g}">${G[g][0]}</span>`;
+const NM=p=>p.name.replace('伊勢守','<wbr>伊勢守<wbr>');
+const face=p=>`img/${p.id}.webp?v=1`,bust=p=>`img/bust/${p.id}.webp?v=1`,gic=g=>`img/ic-${g}.webp?v=1`;
+const tag=g=>`<span class="tag" style="--c:${col(g)}">${G[g][0]}</span>`;
+const no=p=>'No.'+String(P.indexOf(p)+1).padStart(2,'0');
 
-// filter + grid
 let cur='all';
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
-const opts=[['all','すべて'],...Object.entries(G).map(([k,v])=>[k,v[0]])];
-function drawChips(){chips.innerHTML=opts.map(([k,l])=>`<button data-g="${k}" aria-pressed="${k===cur}">${l}</button>`).join('')}
-function drawGrid(){grid.innerHTML=P.filter(p=>cur==='all'||p.g===cur).map(p=>`<button class="card" data-id="${p.id}">${med(p)}<div>${tag(p.g)}<div class="nm" style="margin-top:6px">${p.name.replace('伊勢守','<wbr>伊勢守<wbr>')}</div><div class="yr"><span class="nw">${p.era}</span>　<span class="nw">${p.yr}</span></div><div class="ct">${W(p.catch)}</div></div></button>`).join('')}
+function drawChips(){chips.innerHTML=`<button class="all" data-g="all" aria-pressed="${cur==='all'}">すべて</button>`+Object.entries(G).map(([k,v])=>`<button data-g="${k}" aria-pressed="${k===cur}"><img src="${gic(k)}" alt="" width="68" height="68">${v[0]}</button>`).join('')}
+function drawGrid(){grid.innerHTML=P.filter(p=>cur==='all'||p.g===cur).map(p=>`<button class="card" data-id="${p.id}" style="--c:${col(p.g)}"><span class="no">${no(p)}</span><img class="gi" src="${gic(p.g)}" alt="" width="68" height="68"><div class="pic"><img src="${bust(p)}" alt="${p.name}の肖像（イメージ）" width="384" height="384" loading="lazy"></div><div class="tx"><div class="kn">${p.kana}</div><div class="nm">${NM(p)}</div><div class="yr"><span class="nw">${p.era}</span>　<span class="nw">${p.yr}</span></div><div class="ct">${W(p.catch)}</div></div></button>`).join('')}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.g;drawChips();drawGrid()});
 grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id)});
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(fine){grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});grid.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''})}
 drawChips();drawGrid();
 
-// dialog
 const dlg=document.getElementById('dlg'),dc=document.getElementById('dc');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function open(id){
  const p=by[id];if(!p)return;const i=P.indexOf(p);
  const prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];
  const q=p.quote?`<h4>ことば</h4><blockquote>${esc(p.quote.t).replace(/\n/g,'<br>')}${p.quote.r?`<small>${p.quote.r}</small>`:''}<small>${p.quote.s}</small></blockquote>`:'';
- const rel=p.rel.length?`<h4>つながる人</h4><div class="rel">${p.rel.map(r=>`<button data-go="${r}">${by[r].name}</button>`).join('')}</div>`:'';
- dc.innerHTML=`<div class="dh" style="background:${col(p.g)}">${med(p)}<div><div class="kana">${p.kana}</div><h3 id="dn">${p.name.replace('伊勢守','<wbr>伊勢守<wbr>')}</h3><div class="meta"><span class="nw">${p.en}</span>　<span class="nw">${p.yr}</span>　<span class="nw">${p.era}</span></div></div><button class="x" data-close aria-label="閉じる">×</button></div>
+ const rel=p.rel.length?`<h4>つながる人</h4><div class="rel">${p.rel.map(r=>`<button data-go="${r}"><img src="${face(by[r])}" alt="" width="68" height="68">${by[r].name}</button>`).join('')}</div>`:'';
+ dc.innerHTML=`<div style="--c:${col(p.g)}"><div class="dh"><div class="tt"><img class="gi" src="${gic(p.g)}" alt="" width="68" height="68"><div class="kana">${p.kana}</div><h3 id="dn">${NM(p)}</h3><div class="meta"><span class="nw">${p.en}</span>　<span class="nw">${p.yr}</span>　<span class="nw">${p.era}</span></div></div><img class="bust" src="${bust(p)}" alt="${p.name}の肖像（イメージ）" width="384" height="384"><button class="x" data-close aria-label="閉じる">×</button></div>
  <div class="db"><p class="catch">${W(p.catch)}</p><p>${p.body}</p>
  <h4>あゆみ</h4><ul class="life">${p.life.map(l=>`<li>${l}</li>`).join('')}</ul>${q}
  <h4>豆知識</h4><p>${p.tri}</p>
@@ -353,11 +378,10 @@ function open(id){
  <h4>この人から学べること</h4><p>${p.learn}</p>
  <h4>クイズ</h4><div class="qz"><p style="margin:0">${p.quiz[0]}</p>${shuffle(p.quiz[1].map((c,j)=>[c,j])).map(([c,j])=>`<button data-a="${j}">${c}</button>`).join('')}<div class="msg" aria-live="polite"></div></div>
  ${rel}
- <div class="nav2"><button data-go="${prev.id}">← ${prev.name}</button><button data-go="${next.id}">${next.name} →</button></div></div>`;
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dc.parentElement.scrollTop=0;
+ <div class="nav2"><button data-go="${prev.id}">← ${prev.name}</button><button data-go="${next.id}">${next.name} →</button></div></div></div>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
  try{history.replaceState(null,'','#'+id)}catch(e){}
 }
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 dlg.addEventListener('click',e=>{
  if(e.target===dlg||e.target.closest('[data-close]')){dlg.close();return}
  const g=e.target.closest('[data-go]');if(g){open(g.dataset.go);return}
@@ -366,14 +390,11 @@ dlg.addEventListener('click',e=>{
 });
 dlg.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 
-// timeline
 const tl=document.getElementById('tl'),y0=1500,y1=1950,sp=y1-y0;
-const ticks=[1500,1600,1700,1800,1900];
-tl.innerHTML=`<div class="axis">${ticks.map(t=>`<span style="left:${(t-y0)/sp*100}%">${t}</span>`).join('')}</div>`+
- [...P].sort((a,b)=>a.b-b.b).map(p=>`<div class="row"><button data-id="${p.id}">${p.name.replace('上泉伊勢守信綱','上泉信綱')}</button><div class="track"><div class="bar" title="${p.yr}" style="left:${(p.b-y0)/sp*100}%;width:${(p.d-p.b)/sp*100}%;background:${col(p.g)};box-shadow:0 0 0 1px rgba(255,255,255,.35)"></div></div></div>`).join('');
+tl.innerHTML=`<div class="axis">${[1500,1600,1700,1800,1900].map(t=>`<span style="left:${(t-y0)/sp*100}%">${t}</span>`).join('')}</div>`+
+ [...P].sort((a,b)=>a.b-b.b).map(p=>`<div class="row"><button data-id="${p.id}"><img src="${face(p)}" alt="" width="68" height="68" loading="lazy"><span>${p.name.replace('上泉伊勢守信綱','上泉信綱')}</span></button><div class="track"><div class="bar2" title="${p.yr}" style="--c:${col(p.g)};left:${(p.b-y0)/sp*100}%;width:${(p.d-p.b)/sp*100}%"></div></div></div>`).join('');
 tl.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
 
-// matcher
 const exs=['地元のために、自分のお金や時間を使って何か始めたい','学校になじめないけれど、言葉や音楽で表現したい','新しい技術を海外から学んで、ものづくりに生かしたい','部活の技をきわめて、後輩に教えられるようになりたい'];
 const ex=document.getElementById('ex'),qi=document.getElementById('q'),res=document.getElementById('res');
 ex.innerHTML=exs.map(s=>`<button>${s.replace(/、/g,'、<wbr>')}</button>`).join('');
@@ -381,19 +402,20 @@ ex.addEventListener('click',e=>{const b=e.target.closest('button');if(b){qi.valu
 document.getElementById('go').addEventListener('click',run);
 function run(){
  const t=qi.value.trim();
- if(!t){res.innerHTML='<p class="empty">まず、ひとこと書いてみてください。</p>';return}
+ if(!t){res.innerHTML='<div class="empty">まず、ひとこと書いてみてください。</div>';return}
  let best=null,bs=-1,hits=[];
  for(const p of P){const h=p.kw.filter(k=>t.includes(k));const s=h.reduce((a,k)=>a+k.length,0);if(s>bs){bs=s;best=p;hits=h}}
  if(bs<=0){best=P[[...t].reduce((a,c)=>a+c.charCodeAt(0),0)%P.length];hits=[]}
- res.innerHTML=`<div style="display:flex;gap:14px;align-items:center">${med(best)}<div>${tag(best.g)}<h3>${best.name}</h3><div class="yr" style="color:var(--sub);font-size:14px">${best.yr}</div></div></div>
+ res.innerHTML=`<div class="top" style="--c:${col(best.g)}"><div class="pp"><img src="${face(best)}" alt="" width="256" height="256"></div><div>${tag(best.g)}<h3>${NM(best)}</h3><div style="color:var(--sub);font-size:14px">${best.yr}</div></div></div>
  <dl><dt>共通点</dt><dd>${hits.length?`あなたの言葉「${hits.map(esc).join('」「')}」は、${best.name}の生き方に重なります。${T(best.catch)}。`:`はっきり重なる言葉は見つかりませんでしたが、${best.name}の歩みにヒントがあるかもしれません。${T(best.catch)}。`}</dd>
  <dt>学べること</dt><dd>${best.learn}</dd></dl>
  <button class="open" data-id="${best.id}">${best.name}のページを開く</button>`;
 }
 res.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
 
-// spots
-document.getElementById('spots').innerHTML=P.map(p=>`<li><span class="pin" style="background:${col(p.g)}"></span><div><b>${p.place}</b><small>${p.name}</small></div></li>`).join('');
+document.getElementById('spots').innerHTML=P.map(p=>`<li style="--c:${col(p.g)}"><img src="${face(p)}" alt="" width="68" height="68" loading="lazy"><div><b>${p.place}</b><small>${p.name}</small></div></li>`).join('');
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const h=document.querySelector('.hero');for(let i=0;i<14;i++){const s=document.createElement('span');s.className='petal';s.style.left=(20+Math.random()*90)+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.transform=`scale(${.6+Math.random()*.7})`;h.appendChild(s)}}
 
 if(location.hash&&by[location.hash.slice(1)])open(location.hash.slice(1));
 }
