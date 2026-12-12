@@ -39,11 +39,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lang{position:fixed;top:12px;inset-inline-end:12px;z-index:50;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid rgba(12,90,85,.3);background:rgba(255,255,255,.86);color:#0c5a55;font-weight:700;font-size:14px;backdrop-filter:blur(6px);box-shadow:0 6px 18px -10px rgba(0,0,0,.4)}
 .kj{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:var(--c);color:#fff;font-family:var(--mincho);font-weight:800;line-height:1}
 .soon{font-size:13px;color:var(--sub)}
+.tourgo{display:inline-flex;align-items:center;gap:8px;min-height:52px;margin-top:18px;padding:10px 24px;border-radius:999px;border:0;background:linear-gradient(135deg,#0c5a55,#2f8a6b);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 24px -12px rgba(12,90,85,.8)}
+.tourgo.on{background:#e06c4b;animation:pulse 1.6s ease-in-out infinite}
+.tourbar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:999px;background:rgba(11,63,59,.94);color:#fff;box-shadow:0 16px 40px -14px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tourbar[hidden]{display:none}
+.tourbar #tourt{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tourbar button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:16px}
+.tourbar button:hover{background:rgba(255,255,255,.26)}
+.tour-on{scroll-margin-top:12px}
+section.tour-on .sec-h h2,footer.tour-on h2{text-decoration:underline 3px #e4c584;text-underline-offset:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <button class="lang" id="lang" type="button">English</button>
+<div class="tourbar" id="tourbar" hidden role="region" aria-label="音声ガイド"><span class="tb-ic" aria-hidden="true">🔊</span><span id="tourt" aria-live="polite"></span><button id="tourp" type="button" aria-label="前へ">⏮</button><button id="tourn" type="button" aria-label="次へ">⏭</button><button id="tourx" type="button" aria-label="止める">■</button></div>
 
 <style>
 .hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:center;overflow:hidden;background:#cfe3d6}
@@ -80,7 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <h1 class="logo-h"><img src="img/logo.svg?v=1" alt="前橋図鑑 Maebashi Zukan" width="660" height="200"></h1>
 <p class="d" data-en="From a sword saint to poets — the people who were born, studied and built the city of Maebashi.">剣聖から詩人まで。<wbr>前橋に生まれ、<wbr>前橋で学び、<wbr>前橋を形づくった<wbr>先人たちの物語。</p>
 <div class="stats"><div><b>18</b><span data-en="pioneers">人の先人</span></div><div><b>450</b><span data-en="years of history">年の歴史</span></div><div><b>8</b><span data-en="poems in full">編の詩</span></div></div>
-<div class="cta"><a href="#people" data-en="Open the guide">図鑑をひらく</a><a href="#shindan" data-en="Quiz: who are you?">似た先人診断</a><a href="#shi" data-en="Poems">詩</a><a href="#sanpo" data-en="Walking map">さんぽマップ</a><a href="#tsunagari" data-en="Connections">つながり</a><a href="#nenpyo" data-en="Timeline">年表</a></div>
+<button class="tourgo" id="tourgo" type="button" data-en="🔊 Audio guide to this site">🔊 サイトの案内を聞く</button><div class="cta"><a href="#people" data-en="Open the guide">図鑑をひらく</a><a href="#shindan" data-en="Quiz: who are you?">似た先人診断</a><a href="#shi" data-en="Poems">詩</a><a href="#sanpo" data-en="Walking map">さんぽマップ</a><a href="#tsunagari" data-en="Connections">つながり</a><a href="#nenpyo" data-en="Timeline">年表</a></div>
 </div>
 </div>
 </header>
@@ -785,7 +795,7 @@ let sayBtn=null,sayQ=[],sayDone=null;
 const voiceFor=l=>{const vs=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(l));return vs.find(v=>/Kyoko|Otoya|Google|Nanami|Keita|Samantha|Daniel/i.test(v.name))||vs[0]||null};
 const READ=t=>t.replace(/〜/g,'から').replace(/（.*?）/g,'').replace(/[『』「」]/g,'').replace(/／/g,'、');
 const AU=new Audio();AU.preload='none';
-function sayStop(){AU.onended=null;AU.pause();sayQ=[];sayDone=null;if(TTS)speechSynthesis.cancel();if(sayBtn){sayBtn.classList.remove('on');sayBtn.innerHTML=sayBtn.dataset.lbl;sayBtn=null}document.querySelectorAll('.pin.say-on,.stops li.say-on').forEach(x=>x.classList.remove('say-on'))}
+function sayStop(){typeof tourEnd==='function'&&tourEnd();AU.onended=null;AU.pause();sayQ=[];sayDone=null;if(TTS)speechSynthesis.cancel();if(sayBtn){sayBtn.classList.remove('on');sayBtn.innerHTML=sayBtn.dataset.lbl;sayBtn=null}document.querySelectorAll('.pin.say-on,.stops li.say-on').forEach(x=>x.classList.remove('say-on'))}
 function sayNext(){if(!sayQ.length){const d=sayDone;sayDone=null;if(d)d();else sayStop();return}const t=sayQ.shift();const u=new SpeechSynthesisUtterance(t);const l=en()?'en':'ja';u.lang=en()?'en-US':'ja-JP';const v=voiceFor(l);if(v)u.voice=v;u.rate=en()?.95:1.0;u.onend=sayNext;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')sayNext()};speechSynthesis.speak(u)}
 function say(btn,text,done){if(!TTS)return;const same=sayBtn===btn;sayStop();if(same)return;sayBtn=btn;btn.dataset.lbl=btn.dataset.lbl||btn.innerHTML;btn.classList.add('on');btn.innerHTML=en()?'■ Stop':'■ 止める';
  sayQ=(Array.isArray(text)?text:[text]).flatMap(x=>READ(x).split(/(?<=[。！？!?])\s*|(?<=\.)\s+/)).map(x=>x.trim()).filter(Boolean);sayDone=done||null;sayNext()}
@@ -1056,6 +1066,39 @@ cmeta.addEventListener('click',e=>{const b=e.target.closest('[data-say=course]')
  if(!en()){const c=COURSES[curC],n=c.stops.length,f=x=>`audio/c_${c.id}_${x}.mp3?v=2`;playList(b,[f('in'),...c.stops.map((_,i)=>f(String(i+1).padStart(2,'0'))),f('out')],k=>{const i=k-1;mapsvg.querySelectorAll('.pin').forEach(x=>x.classList.toggle('say-on',+x.dataset.i===i));if(i>=0&&i<n)pickStop(i,true)});return}
  tourFrom(b,0)});
 stops.addEventListener('click',e=>{const sb=e.target.closest('[data-say=stop]');if(sb){const i=+sb.closest('li').dataset.i;pickStop(i,false);if(!en()){const c=COURSES[curC];playList(sb,[`audio/c_${c.id}_${String(i+1).padStart(2,'0')}.mp3?v=2`]);return}say(sb,stopText(COURSES[curC],i));return}if(e.target.closest('a'))return;const l=e.target.closest('li');if(l)pickStop(+l.dataset.i,false)});
+
+
+// ---- サイト全体の音声ガイド（日本語は VOICEVOX:青山龍星、英語はブラウザの声）
+const TOUR=[
+ ['hero','ようこそ','Welcome','Welcome to Maebashi Zukan, a guide to eighteen pioneers who were born, studied and built Maebashi, a city of water, green and poetry. Let me show you around.'],
+ ['people','先人の図鑑','The pioneers','First, the guide itself. Tap a card to open the story and a quiz. Use the buttons above to filter by field or volume. Inside each story, the listen button reads it aloud.'],
+ ['tsunagari','つながり','Connections','Next, connections. Tap a portrait to light up its links to other pioneers: the same school, the same temple, the same silk trade.'],
+ ['nenpyo','年表','Timeline','This is a timeline of four hundred and fifty years. Each glowing bar is a lifetime, and the gold diamonds are events in Maebashi.'],
+ ['shi','詩','Poems','Maebashi is a city of poetry. You can read poems by Hagiwara Sakutaro and Yamamura Bocho in full, with recitations in Japanese.'],
+ ['shindan','診断','Quiz','Answer five questions to find the pioneer most like you, and share your result with friends.'],
+ ['sanpo','さんぽマップ','Walking map','The walking map has a downtown walk and a suburban route. Tap the audio tour button to be guided stop by stop.'],
+ ['vote','いっしょにつくる','Join in','Finally, help build the guide. Voting for the next pioneer will open soon, and printable cards are ready for schools and tourist desks.'],
+ ['out','おわり','The end','That is the end of the tour. Enjoy meeting the pioneers of Maebashi.']
+];
+const tbar=document.getElementById('tourbar'),tourt=document.getElementById('tourt');let tourI=-1;
+function tourEnd(){if(tourI<0)return;tourI=-1;tbar.hidden=true;document.querySelectorAll('.tour-on').forEach(x=>x.classList.remove('tour-on'));const b=document.getElementById('tourgo');b&&b.classList.remove('on')}
+function tourGo(i){
+ AU.onended=null;AU.pause();if(TTS)speechSynthesis.cancel();
+ if(i>=TOUR.length){tourEnd();return}
+ tourI=i;const t=TOUR[i];tbar.hidden=false;tourt.textContent=`${i+1}/${TOUR.length}　${en()?t[2]:t[1]}`;
+ document.querySelectorAll('.tour-on').forEach(x=>x.classList.remove('tour-on'));
+ const sec=t[0]==='hero'||t[0]==='out'?document.querySelector(t[0]==='hero'?'.hero':'footer'):document.getElementById(t[0]);
+ if(sec){sec.classList.add('tour-on');sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+ const next=()=>{if(tourI===i)tourGo(i+1)};
+ if(!en()){AU.src=`audio/g_${t[0]}.mp3?v=1`;AU.onended=next;AU.play().catch(tourEnd)}
+ else if(TTS){sayQ=t[3].split(/(?<=\.)\s+/);sayDone=next;sayBtn=null;sayNext()}
+ else setTimeout(next,4000);
+}
+function tourStart(){sayStop();document.getElementById('tourgo').classList.add('on');tourGo(0)}
+document.getElementById('tourgo').addEventListener('click',()=>{if(tourI>=0){sayStop()}else tourStart()});
+document.getElementById('tourn').addEventListener('click',()=>tourI>=0&&tourGo(tourI+1));
+document.getElementById('tourp').addEventListener('click',()=>tourI>=0&&tourGo(Math.max(0,tourI-1)));
+document.getElementById('tourx').addEventListener('click',()=>sayStop());
 
 // ---- 投票（Supabase）。url と key（anon/publishable）を入れると動きます
 const SB={url:'',key:''};
