@@ -90,7 +90,7 @@ section.tour-on .sec-h h2,footer.tour-on h2{text-decoration:underline 3px #e4c58
 <h1 class="logo-h"><img src="img/logo.svg?v=1" alt="前橋図鑑 Maebashi Zukan" width="660" height="200"></h1>
 <p class="d" data-en="From a sword saint to poets — the people who were born, studied and built the city of Maebashi.">剣聖から詩人まで。<wbr>前橋に生まれ、<wbr>前橋で学び、<wbr>前橋を形づくった<wbr>先人たちの物語。</p>
 <div class="stats"><div><b>18</b><span data-en="pioneers">人の先人</span></div><div><b>450</b><span data-en="years of history">年の歴史</span></div><div><b>8</b><span data-en="poems in full">編の詩</span></div></div>
-<button class="tourgo" id="tourgo" type="button" data-en="🔊 Audio guide to this site">🔊 サイトの案内を聞く</button><div class="cta"><a href="#people" data-en="Open the guide">図鑑をひらく</a><a href="#shindan" data-en="Quiz: who are you?">似た先人診断</a><a href="#douga" data-en="Video">動画</a><a href="#shi" data-en="Poems">詩</a><a href="#sanpo" data-en="Walking map">さんぽマップ</a><a href="#tsunagari" data-en="Connections">つながり</a><a href="#nenpyo" data-en="Timeline">年表</a></div>
+<button class="tourgo" id="tourgo" type="button" data-en="🔊 Audio guide to this site">🔊 サイトの案内を聞く</button><div class="cta"><a href="#people" data-en="Open the guide">図鑑をひらく</a><a href="#shindan" data-en="Quiz: who are you?">似た先人診断</a><a href="#qc" data-en="Quiz challenge">クイズ</a><a href="#douga" data-en="Video">動画</a><a href="#shi" data-en="Poems">詩</a><a href="#sanpo" data-en="Walking map">さんぽマップ</a><a href="#tsunagari" data-en="Connections">つながり</a><a href="#nenpyo" data-en="Timeline">年表</a></div>
 </div>
 </div>
 </header>
@@ -300,6 +300,57 @@ section.tour-on .sec-h h2,footer.tour-on h2{text-decoration:underline 3px #e4c58
 <div class="sd-q" id="sdq"></div>
 </div>
 <div class="sd-res" id="sdres" aria-live="polite"></div>
+</div>
+</section>
+
+<style>
+#qc{padding-block:72px}
+.qc-box{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;border-radius:30px;padding:30px;background:linear-gradient(135deg,#0b3f3b,#1f6b5a 60%,#c9a35a);color:#fff}
+@media(max-width:860px){.qc-box{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
+.qc-box h3{font-family:var(--mincho);font-size:clamp(26px,3.6vw,38px);margin:0 0 8px;line-height:1.3}
+.qc-box p{margin:0;line-height:1.85;color:#eaf4ef}
+.qc-faces{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.qc-faces img{width:40px;height:40px;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.7)}
+.qc-start{display:grid;gap:10px}
+.qc-start button{min-height:56px;border-radius:999px;border:0;font-weight:800;font-size:17px;background:#fff;color:#0b3f3b;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.qc-start button.s{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.6);font-size:15px;min-height:48px}
+.qc-best{font-size:14px;color:#f3e3bd;text-align:center;min-height:1.4em}
+.qp{padding:22px 24px 26px}
+.qp .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 16px}.qp .bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.qp .top{display:flex;align-items:center;gap:14px}
+.qp .top img{width:76px;height:76px;border-radius:50%;background:var(--c);flex:none}
+.qp .n{font-size:13px;color:var(--sub)}.qp .who{font-family:var(--mincho);font-weight:700;font-size:18px}
+.qp h3{font-family:var(--mincho);font-size:clamp(21px,3vw,26px);line-height:1.45;margin:16px 0 14px}
+.qp .ops{display:grid;gap:10px}
+.qp .ops button{min-height:54px;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 16px;font-size:16px;color:var(--ink)}
+.qp .ops button.ok{background:#e2f3e6;border-color:#3d8f55;color:#1c4f2b;font-weight:700}
+.qp .ops button.ng{background:#fbe5df;border-color:#c9583c;color:#7a2a17}
+.qp .fb{margin-top:14px;min-height:1.6em;line-height:1.7}.qp .fb b{font-size:17px}
+.qp .next{margin-top:14px;width:100%;min-height:52px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:16px}
+.qr{padding:26px 24px;text-align:center}
+.qr .score{font-family:var(--mincho);font-size:64px;font-weight:800;color:var(--teal);line-height:1}
+.qr .score small{font-size:24px;color:var(--sub)}
+.qr .title{display:inline-block;margin:12px 0 6px;padding:8px 22px;border-radius:999px;background:linear-gradient(135deg,#c9a35a,#e9d39a);color:#3b2a08;font-family:var(--mincho);font-weight:800;font-size:22px}
+.qr .best{font-size:14px;color:var(--sub)}
+.qr ul{list-style:none;padding:0;margin:18px 0 0;text-align:start;display:grid;gap:8px}
+.qr li button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 12px;font-size:14.5px;color:var(--ink)}
+.qr li img{width:36px;height:36px;border-radius:50%;background:var(--c);flex:none}
+.qr .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.qr .btns button{min-height:48px;border-radius:999px;padding:8px 20px;font-weight:700;border:1px solid var(--teal);background:none;color:var(--teal)}
+.qr .btns button.p{background:var(--teal);color:#fff}
+</style>
+<section id="qc" class="wrap">
+<div class="qc-box">
+<div>
+<h3 data-en="Quiz Challenge: all 18">全問クイズチャレンジ</h3>
+<p data-en="One question about each of the 18 pioneers. How many can you get right? Your score earns you a title.">18人の先人から1問ずつ。<wbr>何問正解できるかな？<wbr>点数に合わせて<wbr>称号がもらえます。</p>
+<div class="qc-faces" id="qcfaces"></div>
+</div>
+<div class="qc-start">
+<button type="button" data-qc="18" data-en="Start: all 18 questions">全18問に挑戦する</button>
+<button type="button" class="s" data-qc="5" data-en="Quick: 5 random questions">お試し　ランダム5問</button>
+<div class="qc-best" id="qcbest" aria-live="polite"></div>
+</div>
 </div>
 </section>
 
@@ -958,6 +1009,41 @@ function showSD(){
 sdq.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o){sdA.push(+o.dataset.o);drawSD();if(sdA.length>=SD.length&&innerWidth<860)sdres.scrollIntoView({behavior:'smooth',block:'start'});return}const s=e.target.closest('[data-sd]');if(s){if(s.dataset.sd==='back')sdA.pop();else sdA=[];drawSD()}});
 sdres.addEventListener('click',async e=>{const sv=e.target.closest('[data-say]');if(sv){say(sv,sdres.querySelector('.sd-top').innerText.replace(/\n/g,'。')+'。'+[...sdres.querySelectorAll('dd')].map(d=>d.innerText).join(''));return}const b=e.target.closest('[data-id]');if(b){open(b.dataset.id);return}const sh=e.target.closest('[data-share]');if(sh){const p=by[sh.dataset.share];const url=location.origin+location.pathname+'#'+p.id;const text=en()?`My Maebashi pioneer is ${E(p).n}! #MaebashiZukan`:`前橋の先人で、わたしに似ているのは「${p.name}」でした。 #前橋図鑑`;try{if(navigator.share){await navigator.share({title:en()?'Maebashi Zukan':'前橋図鑑',text,url});return}await navigator.clipboard.writeText(text+' '+url);sh.textContent=en()?'Copied!':'コピーしました'}catch(err){}}});
 
+
+// ---- 全問クイズチャレンジ
+const QT=[[18,'前橋図鑑 名人','Maebashi Master'],[15,'前橋先人博士','Pioneer Scholar'],[10,'前橋案内人','Maebashi Guide'],[5,'前橋見習い','Apprentice'],[0,'これからの前橋ファン','Future Fan']];
+const qtitle=(sc,n)=>{const r=Math.round(sc*18/n);const t=QT.find(x=>r>=x[0]);return en()?t[2]:t[1]};
+let QC=null;const qcbest=document.getElementById('qcbest');
+const qbest=()=>{try{return JSON.parse(localStorage.getItem('mz-qc')||'null')}catch(e){return null}};
+function drawQC(){document.getElementById('qcfaces').innerHTML=P.map(p=>`<img src="${face(p)}" alt="" width="40" height="40" loading="lazy" style="--c:${col(p.g)}">`).join('');
+ const b=qbest();qcbest.textContent=b?(en()?`Your best (all 18): ${b.s}/18 — ${qtitle(b.s,18)}`:`これまでの最高（全18問）：${b.s}問正解 ―「${qtitle(b.s,18)}」`):''}
+function qcStart(n){sayStop();const ids=shuffle(P.map(p=>p.id)).slice(0,n);QC={ids,i:0,sc:0,miss:[],n};qcShow();if(!dlg.open)dlg.showModal()}
+function qcShow(){const id=QC.ids[QC.i],p=by[id],q=en()?E(p).q:p.quiz;dlg.dataset.pid='';
+ dc.innerHTML=`<div class="qp" style="--c:${col(p.g)}"><button class="x" data-close aria-label="${en()?'Close':'閉じる'}" style="position:absolute;top:10px;right:10px">×</button>
+ <div class="n">${en()?'Question':'第'} ${QC.i+1}${en()?' of ':'問 ／ 全'}${QC.n}${en()?'':'問'}　${en()?'Score':'正解'} ${QC.sc}</div><div class="bar"><i style="width:${QC.i/QC.n*100}%"></i></div>
+ <div class="top">${fimg(p,76)}<div><div class="n">${era(p)}　${yr(p)}</div><div class="who">${nm(p)}</div></div></div>
+ <h3>${q[0]}</h3><div class="ops">${shuffle(q[1].map((c,j)=>[c,j])).map(([c,j])=>`<button type="button" data-qa="${j}">${c}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`;
+ dlg.scrollTop=0}
+function qcAnswer(b){const box=b.closest('.qp');if(box.dataset.done)return;box.dataset.done=1;const id=QC.ids[QC.i],p=by[id],ok=b.dataset.qa==='0';
+ if(ok)QC.sc++;else QC.miss.push(id);
+ box.querySelectorAll('[data-qa]').forEach(x=>{x.disabled=true;if(x.dataset.qa==='0')x.classList.add('ok')});if(!ok)b.classList.add('ng');
+ box.querySelector('.fb').innerHTML=`<b>${ok?(en()?'Correct!':'正解！'):(en()?'Not quite.':'ざんねん！')}</b> ${en()?E(p).c+'.':T(p.catch)+'。'}`;
+ const last=QC.i+1>=QC.n;box.insertAdjacentHTML('beforeend',`<button type="button" class="next" data-qn>${last?(en()?'See your result':'結果を見る'):(en()?'Next question →':'次の問題へ →')}</button>`);box.querySelector('[data-qn]').focus()}
+function qcResult(){const {sc,n,miss}=QC;const old=qbest();const nb=n===18&&(!old||sc>old.s);if(nb){try{localStorage.setItem('mz-qc',JSON.stringify({s:sc}))}catch(e){}}const b=qbest();
+ dc.innerHTML=`<div class="qr"><button class="x" data-close aria-label="${en()?'Close':'閉じる'}" style="position:absolute;top:10px;right:10px">×</button>
+ <div class="n" style="color:var(--sub)">${en()?'Your score':'あなたの成績'}</div><div class="score">${sc}<small> / ${n}</small></div>
+ <div class="title">${qtitle(sc,n)}</div>
+ ${n===18&&b?`<div class="best">${nb?(en()?'New best!':'自己ベスト更新！'):(en()?`Best: ${b.s}/18`:`これまでの最高：${b.s}問`)}</div>`:''}
+ ${n<18?`<div class="best">${en()?'Try all 18 to earn an official title.':'全18問に挑戦すると、正式な称号が記録されます。'}</div>`:''}
+ ${miss.length?`<p style="margin:18px 0 0;font-weight:700">${en()?'Read about the ones you missed':'まちがえた人のページを読んでみよう'}</p><ul>${miss.map(id=>`<li><button type="button" data-go="${id}">${fimg(by[id],36)}<span><b>${nm(by[id])}</b>　${en()?E(by[id]).c:T(by[id].catch)}</span></button></li>`).join('')}</ul>`:`<p style="margin:16px 0 0">${en()?'Perfect! You know the pioneers of Maebashi.':'全問正解！ 前橋の先人たちのことを、よく知っていますね。'}</p>`}
+ <div class="btns"><button type="button" class="p" data-qs="18">${en()?'Try all 18 again':'全18問にもう一度'}</button><button type="button" data-qshare>${en()?'Share':'結果をシェア'}</button></div></div>`;
+ dlg.scrollTop=0;drawQC();QC.done=true}
+document.getElementById('qc').addEventListener('click',e=>{const b=e.target.closest('[data-qc]');if(b)qcStart(+b.dataset.qc)});
+dlg.addEventListener('click',async e=>{const a=e.target.closest('[data-qa]');if(a){qcAnswer(a);return}
+ if(e.target.closest('[data-qn]')){QC.i++;QC.i>=QC.n?qcResult():qcShow();return}
+ const s=e.target.closest('[data-qs]');if(s){qcStart(+s.dataset.qs);return}
+ const sh=e.target.closest('[data-qshare]');if(sh&&QC){const url=location.origin+location.pathname+'#qc';const text=en()?`I scored ${QC.sc}/${QC.n} on the Maebashi Zukan quiz — “${qtitle(QC.sc,QC.n)}”! #MaebashiZukan`:`前橋図鑑クイズチャレンジで${QC.n}問中${QC.sc}問正解、称号は「${qtitle(QC.sc,QC.n)}」でした！ #前橋図鑑`;try{if(navigator.share){await navigator.share({text,url});return}await navigator.clipboard.writeText(text+' '+url);sh.textContent=en()?'Copied!':'コピーしました'}catch(err){}}});
+
 // ---- つながり図
 const REL=[
  ['sakutaro','bocho','人魚詩社の仲間','朔太郎・室生犀星と3人で「人魚詩社」をつくり、雑誌『卓上噴水』を出しました。'],
@@ -1165,7 +1251,7 @@ vtgo.addEventListener('click',async()=>{
 });
 
 // ---- まとめて描く
-function renderAll(){sayStop();applyStatic();drawChips();drawGrid();drawTL();drawVideos();drawPoems();drawSD();drawTG();drawMap();drawVote();
+function renderAll(){sayStop();applyStatic();drawChips();drawGrid();drawTL();drawVideos();drawPoems();drawSD();drawQC();drawTG();drawMap();drawVote();
  if(dlg.open){const h=location.hash.slice(1);if(by[h])open(h);else dlg.close()}}
 renderAll();
 
