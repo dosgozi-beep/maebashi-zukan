@@ -134,7 +134,7 @@ section.tour-on .sec-h h2,footer.tour-on h2{text-decoration:underline 3px #e4c58
 <div class="chips" id="chips"></div>
 </div>
 <div class="grid" id="grid"></div>
-<p class="note" data-en="Only people who died in or before 1967 are included. Portraits are imagined illustrations made with ChatGPT, not real likenesses. Vol.2 people show a crest with one character of their name until their portraits are ready.">収録は1967年以前に亡くなった人に限っています（作品の著作権の保護期間が切れている人）。肖像はChatGPTで描いたイメージ画で、実際の顔を写したものではありません。Vol.2の6人は、肖像ができるまで名前の一字の紋章で表示しています。</p>
+<p class="note" data-en="Only people who died in or before 1967 are included. Portraits are imagined illustrations made with ChatGPT, not real likenesses.">収録は1967年以前に亡くなった人に限っています（作品の著作権の保護期間が切れている人）。肖像はChatGPTで描いたイメージ画で、実際の顔を写したものではありません。</p>
 </section>
 
 <style>
@@ -402,7 +402,7 @@ section.tour-on .sec-h h2,footer.tour-on h2{text-decoration:underline 3px #e4c58
 <h3 data-en="Printable cards (PDF)">印刷用の人物カード（PDF）</h3>
 <p style="margin:0" data-en="All 18 people on A4 sheets, 9 cards per page. Cut along the lines.">18人の人物カードを、<wbr>A4用紙1枚に9枚ずつ並べました。<wbr>線に沿って切ると、<wbr>カードとして使えます。</p>
 <a class="pr-btn" href="cards.pdf" target="_blank" rel="noopener" data-en="Open the PDF">PDFをひらく</a>
-<div class="pr-prev"><img src="img/cards-p1.webp?v=1" alt="印刷用カード1ページ目の見本" width="595" height="842" loading="lazy"><img src="img/cards-p2.webp?v=1" alt="印刷用カード2ページ目の見本" width="595" height="842" loading="lazy"></div>
+<div class="pr-prev"><img src="img/cards-p1.webp?v=2" alt="印刷用カード1ページ目の見本" width="595" height="842" loading="lazy"><img src="img/cards-p2.webp?v=2" alt="印刷用カード2ページ目の見本" width="595" height="842" loading="lazy"></div>
 </div>
 </div>
 </section>
@@ -785,7 +785,7 @@ const yr=p=>en()?p.yr.replace(/(\d+)ごろ/g,'c.$1').replace('〜','–'):p.yr;
 const era=p=>en()?E(p).era:p.era;
 const ctc=p=>en()?E(p).c:W(p.catch);
 // 肖像がまだない人は、名前の一字の紋章で表示
-const HAS=new Set(['nobutsuna','tadakiyo','naokatsu','zentaro','katori','suzuki','funatsu','hayami','bocho','sakutaro','kyojiro','banson']);
+const HAS=new Set(P.map(p=>p.id));
 const face=p=>`img/${p.id}.webp?v=1`,bust=p=>`img/bust/${p.id}.webp?v=1`,gic=g=>`img/ic-${g}.webp?v=1`;
 const fimg=(p,px,extra='')=>HAS.has(p.id)?`<img src="${face(p)}" alt="${esc(nm(p))}" title="${esc(nm(p))}" width="${px}" height="${px}" loading="lazy" style="--c:${col(p.g)}" ${extra}>`:`<span class="kj" role="img" aria-label="${esc(nm(p))}" title="${esc(nm(p))}" style="--c:${col(p.g)};width:${px}px;height:${px}px;font-size:${Math.round(px*.55)}px">${p.k}</span>`;
 const tag=g=>`<span class="tag" style="--c:${col(g)}">${gname(g)}</span>`;

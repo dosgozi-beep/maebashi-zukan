@@ -231,7 +231,7 @@ const REL2=[
  ['shigetada','tadakiyo','龍海院に眠る酒井家','初代の重忠も、ひ孫の忠清も、前橋藩主・酒井家の人です。','Great-grandfather and great-grandson of the Sakai lords.']
 ];
 
-const HAS=new Set(['nobutsuna','tadakiyo','naokatsu','zentaro','katori','suzuki','funatsu','hayami','bocho','sakutaro','kyojiro','banson']);
+const HAS=new Set(P.map(p=>p.id));
 const CV={bu:'#a2412c',ma:'#0f6e67',it:'#b0841c',sh:'#3c58a3'};
 
 const first=s=>{const m=s.match(/^.*?。.*?。/);return m?m[0]:s};
