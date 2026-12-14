@@ -102,6 +102,8 @@ const fogCap = (cap) => (sh) => { sh.fragmentShader = sh.fragmentShader.replace(
   gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );
   #endif`); };
 
+// 登場シーンが終わってから、重い組み立てを始める（最大15秒待つ）
+if (window.__ldGate) await Promise.race([window.__ldGate, new Promise(r => setTimeout(r, 15000))]);
 // ---------- 地面（空中写真を貼った地形） ----------
 const photoTex = [];
 const tW = (EX1 - EX0) / GX, tH = (EZ1 - EZ0) / GY;

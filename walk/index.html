@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}
 #ld-quiz .qh img{width:46px;height:46px;border-radius:50%;background:var(--c);border:2px solid var(--c);flex:none}
 #ld-quiz .qh small{display:block;font-size:11.5px;color:#6b7b76}
 #ld-quiz .qh b{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:16px}
-#ld-quiz{transition:opacity .35s}
+
 #ld-quiz .cc{display:block;font-style:normal;font-weight:800;font-size:14.5px;line-height:1.6;margin:2px 0 6px;word-break:normal}
 #ld-quiz .tr{font-size:14px;line-height:1.85;margin:0;color:#33423e;word-break:normal;min-height:5.4em}
 #ld-quiz .nav button{font-size:22px;line-height:1;padding:2px 10px}
@@ -57,6 +57,28 @@ button{font:inherit;cursor:pointer}
 @keyframes lit{0%{r:2;opacity:0}60%{r:9}100%{r:6;opacity:1}}
 @media (min-width:980px){#ld-quiz{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:380px}}
 @media (max-height:640px){.ld-top img{display:none}#ld-quiz{padding:12px}#ld-quiz .ops button{padding:8px 10px}}
+
+/* 先人集結 */
+#ld-stage{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+#ld-fx{position:absolute;inset:0;width:100%;height:100%}
+#ld-group{position:absolute;inset:0}
+#ld-group img{position:absolute;transform-origin:50% 100%;opacity:0;transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.2),filter .6s;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) brightness(.95)}
+#ld-group img.on{opacity:1}
+#ld-group.final img{filter:drop-shadow(0 0 10px var(--c)) drop-shadow(0 8px 16px rgba(0,0,0,.6)) brightness(1.05)}
+#ld-hero{position:absolute;left:50%;bottom:22%;width:min(56vh,80vw);aspect-ratio:1;transform:translateX(-50%);opacity:0}
+#ld-hero .beam{position:absolute;left:50%;bottom:-20%;width:46%;height:180%;transform:translateX(-50%) scaleY(0);transform-origin:50% 100%;background:linear-gradient(to top,rgba(255,226,150,.85),rgba(255,226,150,.25) 45%,transparent);filter:blur(6px);border-radius:50%}
+#ld-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 22px var(--c)) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+#ld-hero .plate{position:absolute;left:50%;bottom:-16%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#ld-hero .plate small{display:block;color:var(--c2);font-weight:800;letter-spacing:.3em;font-size:clamp(11px,1.8vh,15px);text-shadow:0 1px 8px #000}
+#ld-hero .plate b{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:min(6.4vh,11vw,58px);letter-spacing:.12em;color:#fff;text-shadow:0 0 24px var(--c),0 3px 14px #000}
+#ld-hero .plate span{display:block;color:#f2e6c4;font-size:clamp(11px,1.7vh,14px);font-weight:700;text-shadow:0 1px 8px #000;margin-top:2px}
+#ld-title{position:absolute;left:0;right:0;top:12%;text-align:center;opacity:0;transform:scale(1.4);letter-spacing:.2em}
+#ld-title small{display:block;color:#e8c97a;font-weight:800;font-size:clamp(12px,2vh,16px);letter-spacing:.35em;text-shadow:0 1px 8px #000}
+#ld-title b{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:min(9vh,13vw,86px);color:#fff7dc;background:linear-gradient(180deg,#fff8e0,#e8c97a 55%,#b88a2c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(232,201,122,.65)) drop-shadow(0 4px 10px #000);white-space:nowrap}
+#ld-flash{position:absolute;inset:0;background:radial-gradient(circle,#fff,#ffe9a8 40%,transparent 75%);opacity:0;pointer-events:none}
+#ld-skip{position:absolute;z-index:3;right:14px;top:max(14px,env(safe-area-inset-top));border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+#loading.final .ld-top{opacity:0}
+.ld-top{transition:opacity .6s}
 /* 上：次の目的地 */
 #hud{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:18px;background:var(--bg);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
 #nx-arrow{width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle,#2c5f53,#173a33);display:grid;place-items:center;border:2px solid var(--gold);transition:transform .15s linear}
@@ -145,8 +167,10 @@ button{font:inherit;cursor:pointer}
 
 <div id="loading">
  <div id="ld-map"><img id="ld-photo" src="data/photo_low.webp" alt=""><svg id="ld-svg" preserveAspectRatio="xMidYMid slice"></svg></div>
- <div class="ld-top"><img src="../img/logo-white.svg?v=1" alt="前橋図鑑"><h1>前橋3Dさんぽ</h1><p id="ld-lit">ゆかりの地に、灯りがともっていきます</p></div>
- <div id="ld-quiz" aria-live="polite"></div>
+ <div class="ld-top"><img src="../img/logo-white.svg?v=1" alt="前橋図鑑"><h1>前橋3Dさんぽ</h1><p id="ld-lit">時代をこえて、先人たちが集まってきます</p></div>
+ <div id="ld-stage" aria-hidden="true"><canvas id="ld-fx"></canvas><div id="ld-group"></div><div id="ld-hero"><i class="beam"></i><img alt=""><div class="plate"><small></small><b></b><span></span></div></div>
+  <div id="ld-title"><small>時代をこえて、先人たちが集う</small><b>前橋3Dさんぽ</b></div><i id="ld-flash"></i></div>
+ <button id="ld-skip">スキップ ›</button>
  <div class="ld-bottom">
   <div id="ld-steps" aria-label="読み込みの進み具合"><span class="a">前橋駅</span><div id="ld-track"></div><span class="b">県庁</span></div>
   <div id="ld-msg">準備しています</div>
@@ -200,7 +224,7 @@ button{font:inherit;cursor:pointer}
     const halo = document.createElementNS(svgNS, 'circle'); halo.setAttribute('cx', x); halo.setAttribute('cy', y); halo.setAttribute('r', 90); halo.setAttribute('fill', 'none'); halo.setAttribute('stroke', '#ffd98a'); halo.setAttribute('stroke-width', '14');
     halo.style.transformOrigin = `${x}px ${y}px`; halo.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(2.2)', opacity: 0 }], { duration: 2400, iterations: Infinity });
     g.append(halo, c);
-    $('#ld-lit').textContent = `${s.n} に灯りがともりました（${lit.size} / ${spots.length}）`;
+    
   }
   // 地図の縮尺は「メートル」で、画像と同じ範囲
   Promise.all(['data/meta.json', 'spots.json', 'people.json'].map(u => fetch(u).then(r => r.json()))).then(([m, s, p]) => {
@@ -214,47 +238,75 @@ button{font:inherit;cursor:pointer}
     $('#ld-svg').appendChild(pl);
     const [sx, sy] = xy(s.start.lat, s.start.lon), st = document.createElementNS(svgNS, 'circle');
     Object.entries({ cx: sx, cy: sy, r: 60, fill: '#ff6b4a', stroke: '#fff', 'stroke-width': 18 }).forEach(([k, v]) => st.setAttribute(k, v)); $('#ld-svg').appendChild(st);
-    window.__ldProg(P); card();
+    window.__ldProg(P); show();
   }).catch(() => {});
-  // 先人の豆知識カード（自動で入れかわる）
-  const COL = { bu: '#c0463a', ma: '#1f7a6d', it: '#c8922b', sh: '#3f5fb0' };
-  let qi = 0, qs = [], timer = null;
-  function card() {
-    if (!qs.length) qs = [...people].filter(p => p.tri).sort(() => Math.random() - .5);
-    const p = qs[qi % qs.length], sp = spots.find(s => s.who.includes(p.id)), box = $('#ld-quiz');
-    if (!box) return;
-    box.style.opacity = 0;
-    setTimeout(() => {
-      if (!document.body.contains(box)) return;
-      box.innerHTML = `<div class="qh" style="--c:${COL[p.g]}"><img src="../img/${p.id}.webp?v=1" alt=""><div><small>${p.era}　${p.yr}</small><b>${p.name}</b></div></div>
-        <em class="cc" style="color:${COL[p.g]}">${(p.catch || '').replace(/[|｜]/g, '')}</em><p class="tr">${p.tri}</p>
-        <div class="nav"><span>${sp ? 'ゆかりの地：' + sp.n : ''}</span><button id="ld-next" aria-label="次の先人">›</button></div>`;
-      box.style.opacity = 1;
-      $('#ld-next').onclick = () => { qi++; clearTimeout(timer); card(); };
-      if (sp) pulse(sp);
-    }, qi ? 350 : 0);
-    timer = setTimeout(() => { qi++; card(); }, 7000);
+  // ===== 先人集結 =====
+  const COL = { bu: '#e0584a', ma: '#3fb5a3', it: '#f0b544', sh: '#6f8fe6' };
+  const yr0 = p => parseInt(String(p.yr).match(/\d+/)?.[0] || 0, 10);
+  let showDone = false, ready = null, skip = false;
+  let gateOpen; window.__ldGate = new Promise(r => gateOpen = r);
+  const wait = ms => new Promise(r => setTimeout(r, skip ? 0 : ms));
+  // 金色の光の粒
+  const cv = $('#ld-fx'), cx = cv.getContext('2d'); let parts = [], burst = 0;
+  const fit = () => { cv.width = innerWidth * Math.min(devicePixelRatio, 2); cv.height = innerHeight * Math.min(devicePixelRatio, 2); }; fit(); addEventListener('resize', fit);
+  for (let i = 0; i < 140; i++) parts.push({ x: Math.random(), y: Math.random(), v: .0006 + Math.random() * .0016, s: .6 + Math.random() * 2.2, a: Math.random() });
+  (function fx() { if (!document.getElementById('ld-fx')) return; const W = cv.width, H = cv.height, k = W / innerWidth; cx.clearRect(0, 0, W, H);
+    for (const p of parts) { p.y -= p.v * (1 + burst * 6); p.x += Math.sin(p.y * 20 + p.a * 6) * .0004; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+      cx.globalAlpha = .35 + .5 * Math.abs(Math.sin(p.a * 10 + p.y * 8)); cx.fillStyle = '#ffd98a'; cx.beginPath(); cx.arc(p.x * W, p.y * H, p.s * k * (1 + burst), 0, 7); cx.fill(); }
+    burst *= .96; requestAnimationFrame(fx); })();
+  function layout(list) {
+    const portrait = innerHeight > innerWidth, per = portrait ? 6 : 8, rows = Math.ceil(list.length / per);
+    const g = $('#ld-group'); g.innerHTML = '';
+    return list.map((p, i) => {
+      const r = Math.floor(i / per), c = i % per, nInRow = Math.min(per, list.length - r * per), depth = r / Math.max(1, rows - 1); // 0=奥
+      const h = (portrait ? 11 : 15) + depth * (portrait ? 7 : 10), base = (portrait ? 40 : 22) - (rows - 1 - r) * 0 + (1 - depth) * (portrait ? 20 : 16);
+      const left = 50 + (c - (nInRow - 1) / 2) * (portrait ? 15.5 : 11.2) * (0.82 + depth * .22) + (r % 2 ? 3 : 0);
+      const im = document.createElement('img'); im.src = `../img/bust/${p.id}.webp?v=1`; im.alt = '';
+      Object.assign(im.style, { height: h + 'vh', left: `calc(${left}% - ${h / 2}vh)`, bottom: base + '%', zIndex: 10 + r, transform: 'translateY(30px) scale(.8)' });
+      im.style.setProperty('--c', COL[p.g]); g.appendChild(im); return im;
+    });
   }
-  // 紹介中の先人のゆかりの地を、地図の上で強く光らせる
-  let pulseEl = null;
-  function pulse(s) {
-    const [x, y] = xy(s.lat, s.lon); if (pulseEl) pulseEl.remove();
-    pulseEl = document.createElementNS(svgNS, 'circle'); Object.entries({ cx: x, cy: y, r: 160, fill: 'none', stroke: '#fff3c4', 'stroke-width': 22 }).forEach(([k, v]) => pulseEl.setAttribute(k, v));
-    pulseEl.style.transformOrigin = `${x}px ${y}px`; pulseEl.animate([{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(1.6)', opacity: 0 }], { duration: 1600, iterations: Infinity });
-    $('#ld-svg').appendChild(pulseEl);
+  async function show() {
+    const list = [...people].sort((a, b) => yr0(a) - yr0(b)); const slots = layout(list);
+    const hero = $('#ld-hero'), himg = hero.querySelector('img'), beam = hero.querySelector('.beam');
+    await wait(900);
+    for (let i = 0; i < list.length && !skip; i++) {
+      const p = list[i], d = i < 4 ? 1150 : i < 9 ? 700 : 360;
+      hero.style.setProperty('--c', COL[p.g]); hero.style.setProperty('--c2', COL[p.g]);
+      himg.src = `../img/bust/${p.id}.webp?v=1`; hero.querySelector('small').textContent = p.era; hero.querySelector('b').textContent = p.name; hero.querySelector('span').textContent = (p.catch || '').replace(/[|｜]/g, '');
+      hero.animate([{ opacity: 0, transform: 'translateX(-50%) translateY(8%) scale(.92)' }, { opacity: 1, transform: 'translateX(-50%) translateY(0) scale(1)', offset: .25 }, { opacity: 1, transform: 'translateX(-50%) scale(1.02)', offset: .8 }, { opacity: 0, transform: 'translateX(-50%) scale(1.06)' }], { duration: d, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+      beam.animate([{ transform: 'translateX(-50%) scaleY(0)', opacity: 1 }, { transform: 'translateX(-50%) scaleY(1)', opacity: 1, offset: .3 }, { transform: 'translateX(-50%) scaleY(1)', opacity: 0 }], { duration: d, fill: 'forwards' });
+      burst = Math.max(burst, i < 4 ? .8 : .4);
+      setTimeout(() => { slots[i].classList.add('on'); slots[i].style.transform = 'none'; }, d * .7);
+      const sp = spots && spots.find(s => s.who.includes(p.id)); if (sp) light(sp);
+      await wait(d);
+    }
+    slots.forEach(s => { s.classList.add('on'); s.style.transform = 'none'; });
+    gateOpen();
+    hero.getAnimations().forEach(a => a.cancel()); hero.style.opacity = 0;
+    // 全員集合 → タイトル
+    await wait(350);
+    const fl = $('#ld-flash'); fl.animate([{ opacity: 0 }, { opacity: .95, offset: .15 }, { opacity: 0 }], { duration: 1100 });
+    burst = 2.2; $('#ld-group').classList.add('final'); $('#loading').classList.add('final');
+    $('#ld-title').animate([{ opacity: 0, transform: 'scale(1.5)', filter: 'blur(8px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], { duration: 900, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' });
+    $('#ld-group').animate([{ transform: 'translateY(0)' }, { transform: 'translateY(4px)' }, { transform: 'translateY(-2px)' }, { transform: 'translateY(0)' }], { duration: 260 });
+    $('#ld-skip').hidden = true; showDone = true; if (ready) reveal();
+    if (!ready) $('#ld-lit').textContent = '';
   }
+  $('#ld-skip').onclick = () => { skip = true; gateOpen && gateOpen(); };
+  function reveal() { const b = $('#ld-go'); b.hidden = false; b.focus(); b.onclick = ready; }
   window.__ldReady = (start) => {
     window.__ldProg(1, '準備ができました');
     const pl = document.getElementById('ld-route');
     if (pl) { const L = pl.getTotalLength ? pl.getTotalLength() : 20000; pl.style.strokeDasharray = L; pl.style.strokeDashoffset = L; pl.style.opacity = .9; pl.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 2200, easing: 'ease-in-out', fill: 'forwards' }); }
-    (spots || []).forEach(s => light(s)); $('#ld-lit').textContent = 'すべてのゆかりの地に灯りがともりました';
-    const b = $('#ld-go'); b.hidden = false; b.focus(); b.onclick = start;
+    (spots || []).forEach(s => light(s));
+    ready = start; if (showDone) reveal();
   };
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import('./walk.js?v=9').catch(e => { console.error(e); document.getElementById('ld-err').style.display = 'block'; document.getElementById('ld-msg').textContent = String(e).slice(0, 120); });
+import('./walk.js?v=10').catch(e => { console.error(e); document.getElementById('ld-err').style.display = 'block'; document.getElementById('ld-msg').textContent = String(e).slice(0, 120); });
 </script>
 </body>
 </html>
