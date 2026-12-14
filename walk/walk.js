@@ -38,7 +38,7 @@ function H(x, z) {
 
 // ---------- レンダラー ----------
 const renderer = new THREE.WebGLRenderer({ antialias: !lowGPU, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, lowGPU ? 1.5 : 2));
+let PR = Math.min(devicePixelRatio, lowGPU ? 1.3 : 1.5); renderer.setPixelRatio(PR);
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -49,8 +49,8 @@ const SKY_H = new THREE.Color('#cfe0ec'), SKY_T = new THREE.Color('#5d8fc4');
 scene.fog = new THREE.FogExp2(SKY_H.getHex(), 0.00028);
 const sunDir = new THREE.Vector3(-0.45, 0.62, 0.64).normalize();  // 南西寄りの午後の光
 const maxAniso = renderer.capabilities.getMaxAnisotropy();
-const LOD = [], VIS = lowGPU ? 1500 : 2800;
-scene.fog.density = lowGPU ? 0.00062 : 0.00036;
+const LOD = [], VIS = lowGPU ? 1150 : 2000;
+scene.fog.density = lowGPU ? 0.0008 : 0.00048;
 
 // 空
 {
@@ -523,7 +523,7 @@ function drawMini() {
 }
 
 // ---------- ループ ----------
-const clock = new THREE.Clock(); let near = -1, lastT = 0, frameN = 0;
+const clock = new THREE.Clock(); let near = -1, lastT = 0, frameN = 0, fpsN = 0, fpsT = 0;
 function step(dt) {
   const fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y;
   const str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + joy.x;
@@ -580,6 +580,10 @@ function frame() {
   const bear = Math.atan2(-(s.x - px), -(s.z - pz)) - yaw;
   $('#nx-arrow').style.transform = `rotate(${-bear}rad)`;
   if (t - lastT > 0.1) { drawMini(); lastT = t; }
+  // 重いときは自動で解像度を下げる
+  fpsN++; if (t - fpsT > 2.5) { const fps = fpsN / (t - fpsT); fpsN = 0; fpsT = t;
+    if (!document.hidden && fps < 32 && PR > 0.7) { PR = Math.max(0.7, PR - 0.2); renderer.setPixelRatio(PR); renderer.setSize(innerWidth, innerHeight); }
+    else if (fps > 57 && PR < Math.min(devicePixelRatio, lowGPU ? 1.3 : 1.5) - 0.05) { PR += 0.1; renderer.setPixelRatio(PR); renderer.setSize(innerWidth, innerHeight); } }
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
