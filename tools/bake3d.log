@@ -1,8 +1,58 @@
 extent m 4659.660071561648 3759.5159999998805
-photo (4847, 3937)
-dem 582 469 87.735596 127.234665
-far 320 343 29.570332 1794.8594
-overpass fail https://overpass-api.de/api/interpreter 504 Server Error: Gateway Timeout for url: https://overpass-api.de/api/interpreter
-overpass fail https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
-overpass fail https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
-overpass failed
+op ok https://overpass-api.de/api/interpreter 155
+op https://overpass-api.de/api/interpreter 502
+op fail https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+op ok https://maps.mail.ru/osm/tools/overpass/api/interpreter 1170
+op https://overpass-api.de/api/interpreter 502
+op fail https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+op ok https://maps.mail.ru/osm/tools/overpass/api/interpreter 284
+op https://overpass-api.de/api/interpreter 502
+op fail https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+op ok https://maps.mail.ru/osm/tools/overpass/api/interpreter 173
+op https://overpass-api.de/api/interpreter 502
+op fail https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+op https://maps.mail.ru/osm/tools/overpass/api/interpreter 504
+op fail https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+op ok https://overpass-api.de/api/interpreter 2716
+op ok https://overpass-api.de/api/interpreter 288
+op ok https://overpass-api.de/api/interpreter 1495
+op ok https://overpass-api.de/api/interpreter 1799
+op https://overpass-api.de/api/interpreter 504
+op fail https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+op https://maps.mail.ru/osm/tools/overpass/api/interpreter 504
+op fail https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+op ok https://overpass-api.de/api/interpreter 555
+op https://overpass-api.de/api/interpreter 502
+op fail https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+op https://maps.mail.ru/osm/tools/overpass/api/interpreter 504
+op fail https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+op ok https://overpass-api.de/api/interpreter 5011
+op ok https://overpass-api.de/api/interpreter 313
+op ok https://overpass-api.de/api/interpreter 580
+elements 14248
+bld.bin 240272
+dem.bin 545916
+far.bin 219520
+far.webp 356968
+meta.json 863
+meta_img.json 268
+osm.json 571284
+photo_0_0.webp 284522
+photo_0_1.webp 403746
+photo_0_2.webp 398678
+photo_0_3.webp 333706
+photo_1_0.webp 324900
+photo_1_1.webp 345980
+photo_1_2.webp 407906
+photo_1_3.webp 369656
+photo_2_0.webp 357348
+photo_2_1.webp 350474
+photo_2_2.webp 428470
+photo_2_3.webp 411334
+photo_3_0.webp 392074
+photo_3_1.webp 348538
+photo_3_2.webp 372762
+photo_3_3.webp 385378
+photo_low.webp 90836
+pois.json 158410
+{'buildings': 8496, 'roads': 3449, 'water': 61, 'parks': 112, 'trees': 140, 'pois': 1018}
