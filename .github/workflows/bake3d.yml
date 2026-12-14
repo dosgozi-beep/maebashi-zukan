@@ -1,0 +1,24 @@
+name: bake3d
+on:
+  push:
+    paths: ['tools/bake3d.py', '.github/workflows/bake3d.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install requests pillow numpy shapely
+      - run: python tools/bake3d.py 2>&1 | tee tools/bake3d.log
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add walk/data tools/bake3d.log
+          git commit -m "bake3d data [skip ci]" || echo nothing
+          git pull --rebase -q && git push
