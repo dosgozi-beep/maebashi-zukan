@@ -935,7 +935,7 @@ const yr=p=>en()?p.yr.replace(/(\d+)ごろ/g,'c.$1').replace('〜','–'):p.yr;
 const era=p=>en()?E(p).era:p.era;
 const ctc=p=>en()?E(p).c:W(p.catch);
 // 肖像がまだない人は、名前の一字の紋章で表示
-const HAS=new Set(P.filter(p=>(p.vol||1)<3).map(p=>p.id));const QN=P.length;
+const HAS=new Set(P.map(p=>p.id));const QN=P.length;
 const face=p=>`img/${p.id}.webp?v=1`,bust=p=>`img/bust/${p.id}.webp?v=1`,gic=g=>`img/ic-${g}.webp?v=1`;
 const fimg=(p,px,extra='')=>HAS.has(p.id)?`<img src="${face(p)}" alt="${esc(nm(p))}" title="${esc(nm(p))}" width="${px}" height="${px}" loading="lazy" style="--c:${col(p.g)}" ${extra}>`:`<span class="kj" role="img" aria-label="${esc(nm(p))}" title="${esc(nm(p))}" style="--c:${col(p.g)};width:${px}px;height:${px}px;font-size:${Math.round(px*.55)}px">${p.k}</span>`;
 const tag=g=>`<span class="tag" style="--c:${col(g)}">${gname(g)}</span>`;
