@@ -9,7 +9,7 @@ const hash = (a, b = 0) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h
 
 // ---------- 読み込みの進み具合 ----------
 let loaded = 0, total = 1;
-const prog = (msg) => { $('#ld-bar i').style.width = Math.min(100, loaded / total * 100) + '%'; if (msg) $('#ld-msg').textContent = msg; };
+const prog = (msg) => { if (window.__ldProg) window.__ldProg(Math.min(.97, loaded / total), msg); else if (msg) $('#ld-msg').textContent = msg; };
 async function fetchBuf(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); const b = await r.arrayBuffer(); loaded++; prog(); return b; }
 async function fetchJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); const j = await r.json(); loaded++; prog(); return j; }
 const texLoader = new THREE.TextureLoader();
@@ -20,7 +20,7 @@ const meta = await fetchJSON(D + 'meta.json');
 const [EX0, EZ0, EX1, EZ1] = meta.ext;
 const LL = (lat, lon) => [(lon - meta.lon0) * meta.kx, -(lat - meta.lat0) * meta.kz];
 const [GX, GY] = meta.photo.grid;
-total = 8 + GX * GY;
+total = 13 + GX * GY;
 prog('地形を読みこんでいます');
 const lod2P = fetch('lod2/index.json').then(r => r.ok ? r.json() : null).catch(() => null);
 const [demBuf, farBuf, bldBuf, osm, spotsJ, people] = await Promise.all([
@@ -175,7 +175,9 @@ function hasLod2(xs, zs, minx, maxx, minz, maxz) {
   return false;
 }
 // ---------- 建物 ----------
-prog('建物を組み立てています');
+loaded += 1; prog('建物を組み立てています');
+await new Promise(r => setTimeout(r, 30));
+
 const PAL = {
   house: ['#ece6da', '#ddd5c4', '#cdbda6', '#f2efe8', '#bdb6ab', '#d6c9b2', '#e3dccd', '#a9a196', '#c9c2b4', '#8f8a82'],
   city: ['#d3d6d8', '#c2c7cb', '#e6e3dc', '#adb2b7', '#d9d1c4', '#bfb7aa', '#9ea6ad', '#b8a894', '#e8e4dc'],
@@ -362,6 +364,8 @@ function blocked(x, z, r = 0.5) {
   return false;
 }
 
+loaded += 1; prog('道と川を描いています');
+await new Promise(r => setTimeout(r, 30));
 // ---------- 道路・歩道・川 ----------
 const junc = new Map(); // 交差点の点
 const jk = (x, z) => Math.round(x * 2) + ',' + Math.round(z * 2);
@@ -446,6 +450,8 @@ const newB = () => ({ P: [], U: [], A: [], I: [] });
   buildBlocks(WB, waterMat, 0);
 }
 
+loaded += 1; prog('電柱と並木を立てています');
+await new Promise(r => setTimeout(r, 30));
 // ---------- 電柱・街路樹・柳 ----------
 const crownCluster = (() => { const parts = [[0, 0, 0, 1], [0.55, -0.25, 0.3, 0.72], [-0.5, -0.2, -0.35, 0.7], [0.1, 0.45, -0.3, 0.62], [-0.2, -0.35, 0.55, 0.6]];
   const P = [], N = []; for (const [x, y, z, s] of parts) { const g = new THREE.IcosahedronGeometry(s, 2).toNonIndexed(); g.translate(x, y, z); const pa = g.attributes.position.array; for (let i = 0; i < pa.length; i += 3) { const j = hash(i, Math.round(s * 100)) * 0.14 - 0.07; pa[i] += j; pa[i + 1] += j; pa[i + 2] -= j; } g.computeVertexNormals(); P.push(...pa); N.push(...g.attributes.normal.array); }
@@ -542,6 +548,8 @@ const crownCluster = (() => { const parts = [[0, 0, 0, 1], [0.55, -0.25, 0.3, 0.
   }
 }
 
+loaded += 1; prog('公園に木を植えています');
+await new Promise(r => setTimeout(r, 30));
 // ---------- 公園の木 ----------
 {
   const pts = [...osm.trees];
@@ -575,6 +583,8 @@ const crownCluster = (() => { const parts = [[0, 0, 0, 1], [0.55, -0.25, 0.3, 0.
   }
 }
 
+loaded += 1; prog('先人たちを迎える準備をしています');
+await new Promise(r => setTimeout(r, 30));
 // ---------- ゆかりの地（スポット） ----------
 const byId = Object.fromEntries(people.map(p => [p.id, p]));
 const spots = spotsJ.spots.map((s, i) => { const [x, z] = LL(s.lat, s.lon); return { ...s, i, x, z }; });
@@ -994,7 +1004,7 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 $('#credit').textContent = meta.attribution;
 setTarget(0);
 yaw = start.yaw ?? Math.atan2(-(spots[0].x - px), -(spots[0].z - pz));
-$('#loading').classList.add('done');
-setTimeout(() => $('#loading').remove(), 900);
+const startWalk = () => { audioInit(); $('#loading').classList.add('done'); setTimeout(() => $('#loading')?.remove(), 900); };
+if (window.__ldReady) window.__ldReady(startWalk); else startWalk();
 window.__walk = { renderer, camera, scene, Hg, get pos() { return [px, pz, yaw]; }, spots, blocked, H, setTarget, openPanel, counts: meta.counts, bld: bld.length };
 frame();

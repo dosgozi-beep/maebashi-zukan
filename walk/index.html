@@ -17,16 +17,42 @@ html,body{margin:0;height:100%;overflow:hidden;background:#cfe0ec;font-family:"H
 #view canvas:active{cursor:grabbing}
 button{font:inherit;cursor:pointer}
 /* 読みこみ */
-#loading{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#2b5a50,#0d1f1b 70%);transition:opacity .8s}
+#loading{position:fixed;inset:0;z-index:50;background:#0d1f1b;overflow:hidden;transition:opacity .8s;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
 #loading.done{opacity:0;pointer-events:none}
-#loading .in{width:min(420px,86vw);text-align:center}
-#loading img{width:min(300px,70vw);filter:drop-shadow(0 4px 18px rgba(0,0,0,.4))}
-#loading h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;font-size:clamp(22px,5vw,30px);margin:18px 0 6px;letter-spacing:.12em;white-space:nowrap}
-#loading p{margin:0 0 22px;color:#cfe3dc;font-size:14px;line-height:1.8}
-#ld-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
-#ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c89b3c,#f3dc98);transition:width .3s}
-#ld-msg{margin-top:10px;font-size:13px;color:#a9c7be}
-#ld-err{display:none;margin-top:14px;color:#ffd2c8;font-size:13px;line-height:1.7}
+#ld-map{position:absolute;inset:0}
+#ld-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(.6) brightness(.45);transform:scale(1.08);transition:filter 1.2s,transform 1.2s}
+#ld-svg{position:absolute;inset:0;width:100%;height:100%}
+#ld-map::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(13,31,27,.15),rgba(13,31,27,.75) 80%)}
+.ld-top,#ld-quiz,.ld-bottom{position:relative;z-index:2;width:min(460px,100%);text-align:center}
+.ld-top img{width:min(200px,50vw);filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
+.ld-top h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;font-size:clamp(22px,5vw,28px);margin:8px 0 2px;letter-spacing:.12em;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.ld-top p{margin:0;color:#e8c97a;font-size:13px;min-height:1.6em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#ld-quiz{background:rgba(251,247,238,.95);color:#14302b;border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.4);text-align:left}
+#ld-quiz .qh{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+#ld-quiz .qh img{width:46px;height:46px;border-radius:50%;background:var(--c);border:2px solid var(--c);flex:none}
+#ld-quiz .qh small{display:block;font-size:11.5px;color:#6b7b76}
+#ld-quiz .qh b{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:16px}
+#ld-quiz h3{font-size:15.5px;margin:4px 0 10px;line-height:1.6;word-break:normal}
+#ld-quiz .ops{display:grid;gap:7px}
+#ld-quiz .ops button{border:0;border-radius:12px;padding:10px 12px;background:#efe8d8;color:#14302b;font-weight:700;font-size:14.5px;text-align:left}
+#ld-quiz .ops button.ok{background:#1f7a6d;color:#fff}
+#ld-quiz .ops button.ng{background:#b9553f;color:#fff}
+#ld-quiz .fb{font-size:13px;line-height:1.7;margin-top:8px;min-height:1em;word-break:normal}
+#ld-quiz .nav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:#6b7b76}
+#ld-quiz .nav button{border:0;background:none;color:#1f7a6d;font-weight:800;font-size:13.5px;padding:6px 4px}
+.ld-bottom{display:flex;flex-direction:column;align-items:center;gap:8px}
+#ld-steps{display:flex;align-items:center;gap:8px;width:100%;font-size:12px;color:#cfe3dc;font-weight:700}
+#ld-steps span{white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#ld-track{position:relative;flex:1;height:26px;border-bottom:2px dotted rgba(232,201,122,.45)}
+#ld-track i{position:absolute;bottom:3px;width:11px;height:16px;opacity:0;transition:opacity .4s;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cellipse cx='5' cy='5' rx='4' ry='5' fill='%23e8c97a'/%3E%3Cellipse cx='5' cy='13' rx='3' ry='2.6' fill='%23e8c97a'/%3E%3C/svg%3E")}
+#ld-track i.on{opacity:1}
+#ld-msg{font-size:12.5px;color:#a9c7be;min-height:1.5em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#ld-go{border:0;border-radius:999px;padding:14px 34px;font-size:17px;font-weight:800;color:#2a1f05;background:linear-gradient(135deg,#c89b3c,#f3dc98);box-shadow:0 10px 30px rgba(200,155,60,.45);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 10px 40px rgba(232,201,122,.7)}}
+#ld-err{display:none;color:#ffd2c8;font-size:13px;line-height:1.7}
+@keyframes lit{0%{r:2;opacity:0}60%{r:9}100%{r:6;opacity:1}}
+@media (min-width:980px){#ld-quiz{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:380px}}
+@media (max-height:640px){.ld-top img{display:none}#ld-quiz{padding:12px}#ld-quiz .ops button{padding:8px 10px}}
 /* 上：次の目的地 */
 #hud{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:18px;background:var(--bg);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
 #nx-arrow{width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle,#2c5f53,#173a33);display:grid;place-items:center;border:2px solid var(--gold);transition:transform .15s linear}
@@ -113,14 +139,17 @@ button{font:inherit;cursor:pointer}
 <body>
 <div id="view"></div>
 
-<div id="loading"><div class="in">
- <img src="../img/logo-white.svg?v=1" alt="前橋図鑑">
- <h1>前橋3Dさんぽ</h1>
- <p>本物の空中写真と地形・建物でつくった前橋の街を歩いて、<wbr>先人たちのゆかりの地をめぐります。</p>
- <div id="ld-bar"><i></i></div>
- <div id="ld-msg">準備しています</div>
- <div id="ld-err">読みこみに失敗しました。通信のよい場所で、もう一度開いてください。</div>
-</div></div>
+<div id="loading">
+ <div id="ld-map"><img id="ld-photo" src="data/photo_low.webp" alt=""><svg id="ld-svg" preserveAspectRatio="xMidYMid slice"></svg></div>
+ <div class="ld-top"><img src="../img/logo-white.svg?v=1" alt="前橋図鑑"><h1>前橋3Dさんぽ</h1><p id="ld-lit">ゆかりの地に、灯りがともっていきます</p></div>
+ <div id="ld-quiz" aria-live="polite"></div>
+ <div class="ld-bottom">
+  <div id="ld-steps" aria-label="読み込みの進み具合"><span class="a">前橋駅</span><div id="ld-track"></div><span class="b">県庁</span></div>
+  <div id="ld-msg">準備しています</div>
+  <button id="ld-go" hidden>歩きはじめる →</button>
+  <div id="ld-err">読みこみに失敗しました。通信のよい場所で、もう一度開いてください。</div>
+ </div>
+</div>
 
 <a id="back" href="../">← 前橋図鑑へ</a>
 <button id="b-snd" aria-label="音のオン・オフ">🔊</button>
@@ -147,9 +176,73 @@ button{font:inherit;cursor:pointer}
 </div></div>
 <div id="credit"></div>
 
+<script>
+(() => {
+  const $ = s => document.querySelector(s), svgNS = 'http://www.w3.org/2000/svg';
+  let meta, spots, people, W = 1, H = 1, P = 0, lit = new Set(), order = [];
+  const track = $('#ld-track'); for (let i = 0; i < 18; i++) { const e = document.createElement('i'); e.style.left = (i / 17 * 100) + '%'; e.style.bottom = (i % 2 ? 10 : 2) + 'px'; e.style.transform = 'translateX(-50%) rotate(90deg)'; track.appendChild(e); }
+  const steps = [...track.children];
+  window.__ldProg = (f, msg) => {
+    P = Math.max(P, f); steps.forEach((e, i) => e.classList.toggle('on', i / steps.length < P));
+    if (msg) $('#ld-msg').textContent = msg;
+    const ph = $('#ld-photo'); ph.style.filter = `blur(${Math.round(14 * (1 - P))}px) saturate(${.6 + .4 * P}) brightness(${.45 + .25 * P})`; ph.style.transform = `scale(${1.08 - .06 * P})`;
+    if (order.length) { const n = Math.floor(P * order.length + .001); for (let i = 0; i < n; i++) light(order[i], false); }
+  };
+  const xy = (la, lo) => [((lo - meta.lon0) * meta.kx - meta.ext[0]), (-(la - meta.lat0) * meta.kz - meta.ext[1])];
+  function light(s, quiz) {
+    if (lit.has(s.id)) return; lit.add(s.id); const [x, y] = xy(s.lat, s.lon); const g = $('#ld-svg');
+    const c = document.createElementNS(svgNS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 55); c.setAttribute('fill', '#ffd98a');
+    c.style.filter = 'drop-shadow(0 0 40px #ffd98a)'; c.style.transformOrigin = `${x}px ${y}px`; c.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(2.4)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 900, easing: 'ease-out' });
+    const halo = document.createElementNS(svgNS, 'circle'); halo.setAttribute('cx', x); halo.setAttribute('cy', y); halo.setAttribute('r', 90); halo.setAttribute('fill', 'none'); halo.setAttribute('stroke', '#ffd98a'); halo.setAttribute('stroke-width', '14');
+    halo.style.transformOrigin = `${x}px ${y}px`; halo.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(2.2)', opacity: 0 }], { duration: 2400, iterations: Infinity });
+    g.append(halo, c);
+    $('#ld-lit').textContent = (quiz ? '正解！ ' : '') + `${s.n} に灯りがともりました（${lit.size} / ${spots.length}）`;
+  }
+  // 地図の縮尺は「メートル」で、画像と同じ範囲
+  Promise.all(['data/meta.json', 'spots.json', 'people.json'].map(u => fetch(u).then(r => r.json()))).then(([m, s, p]) => {
+    meta = m; spots = s.spots; people = p; W = m.ext[2] - m.ext[0]; H = m.ext[3] - m.ext[1];
+    $('#ld-svg').setAttribute('viewBox', `0 0 ${W} ${H}`);
+    order = [...spots].sort(() => Math.random() - .5);
+    // 出発点から、ゆかりの地を順につなぐ線（準備ができたら光る）
+    const pl = document.createElementNS(svgNS, 'polyline'); pl.id = 'ld-route';
+    pl.setAttribute('points', [[s.start.lat, s.start.lon], ...spots.map(q => [q.lat, q.lon])].map(([a, b]) => xy(a, b).join(',')).join(' '));
+    Object.assign(pl.style, { fill: 'none', stroke: '#ffd98a', strokeWidth: 26, strokeLinejoin: 'round', strokeLinecap: 'round', opacity: 0, filter: 'drop-shadow(0 0 30px #ffd98a)' });
+    $('#ld-svg').appendChild(pl);
+    const [sx, sy] = xy(s.start.lat, s.start.lon), st = document.createElementNS(svgNS, 'circle');
+    Object.entries({ cx: sx, cy: sy, r: 60, fill: '#ff6b4a', stroke: '#fff', 'stroke-width': 18 }).forEach(([k, v]) => st.setAttribute(k, v)); $('#ld-svg').appendChild(st);
+    window.__ldProg(P); quiz();
+  }).catch(() => {});
+  // クイズ
+  const COL = { bu: '#c0463a', ma: '#1f7a6d', it: '#c8922b', sh: '#3f5fb0' };
+  let qi = 0, qs = [], score = 0;
+  function quiz() {
+    if (!qs.length) qs = [...people].filter(p => p.quiz).sort(() => Math.random() - .5);
+    const p = qs[qi % qs.length], [q, opts] = p.quiz, sp = spots.find(s => s.who.includes(p.id));
+    const sh = opts.map((t, j) => [t, j]).sort(() => Math.random() - .5);
+    $('#ld-quiz').innerHTML = `<div class="qh" style="--c:${COL[p.g]}"><img src="../img/${p.id}.webp?v=1" alt=""><div><small>待っているあいだに一問</small><b>${p.name}</b></div></div><h3>${q}</h3>
+      <div class="ops">${sh.map(([t, j]) => `<button data-j="${j}">${t}</button>`).join('')}</div><div class="fb"></div>
+      <div class="nav"><span>正解 ${score}</span><button id="ld-next">${qi ? 'つぎの問題 →' : 'とばす →'}</button></div>`;
+    $('#ld-quiz').querySelectorAll('[data-j]').forEach(b => b.onclick = () => {
+      if ($('#ld-quiz').dataset.done === String(qi)) return; $('#ld-quiz').dataset.done = String(qi);
+      const ok = b.dataset.j === '0'; $('#ld-quiz').querySelectorAll('[data-j]').forEach(x => { if (x.dataset.j === '0') x.classList.add('ok'); }); if (!ok) b.classList.add('ng');
+      if (ok) { score++; if (sp) light(sp, true); }
+      $('#ld-quiz .fb').textContent = (ok ? '正解！ ' : 'ざんねん。 ') + (p.tri || '').slice(0, 70) + ((p.tri || '').length > 70 ? '…' : '');
+      $('#ld-quiz .nav span').textContent = `正解 ${score}`; $('#ld-next').textContent = 'つぎの問題 →';
+    });
+    $('#ld-next').onclick = () => { qi++; quiz(); };
+  }
+  window.__ldReady = (start) => {
+    window.__ldProg(1, '準備ができました');
+    const pl = document.getElementById('ld-route');
+    if (pl) { const L = pl.getTotalLength ? pl.getTotalLength() : 20000; pl.style.strokeDasharray = L; pl.style.strokeDashoffset = L; pl.style.opacity = .9; pl.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 2200, easing: 'ease-in-out', fill: 'forwards' }); }
+    (spots || []).forEach(s => light(s, false)); $('#ld-lit').textContent = 'すべてのゆかりの地に灯りがともりました';
+    const b = $('#ld-go'); b.hidden = false; b.focus(); b.onclick = start;
+  };
+})();
+</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import('./walk.js?v=8').catch(e => { console.error(e); document.getElementById('ld-err').style.display = 'block'; document.getElementById('ld-msg').textContent = String(e).slice(0, 120); });
+import('./walk.js?v=9').catch(e => { console.error(e); document.getElementById('ld-err').style.display = 'block'; document.getElementById('ld-msg').textContent = String(e).slice(0, 120); });
 </script>
 </body>
 </html>
