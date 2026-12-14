@@ -3,10 +3,11 @@ tiles 95
 batch keys ['meshcode', 'feature_type', 'city_code', 'city_name', 'gml_id', 'attributes', 'gml:name', 'core:creationDate', 'bldg:class', 'bldg:usage', 'bldg:yearOfConstruction', 'bldg:measuredHeight', 'bldg:storeysAboveGround', 'uro:BuildingIDAttribute_uro:buildingID', 'uro:BuildingIDAttribute_uro:prefecture', 'uro:BuildingIDAttribute_uro:city', 'uro:BuildingDetailAttribute_uro:siteArea', 'uro:BuildingDetailAttribute_uro:totalFloorArea', 'uro:BuildingDetailAttribute_uro:buildingStructureType', 'uro:BuildingDetailAttribute_uro:urbanPlanType', 'uro:BuildingDetailAttribute_uro:areaClassificationType', 'uro:BuildingDetailAttribute_uro:districtsAndZonesType', 'uro:BuildingDetailAttribute_uro:landUseType', 'uro:BuildingDetailAttribute_uro:surveyYear', 'uro:geometrySrcDescLod1', 'uro:lodType', 'uro:lod1HeightType', '前橋市ハザードマップ_浸水ランク', '地盤高', '公称面積', '所有者区分', '防火・準防火', '利根川水系利根川（都道府県管理区間）_L1（計画規模）_浸水ランク', '利根川水系利根川（都道府県管理区間）_L1（計画規模）_浸水ランクコード', '利根川水系利根川（都道府県管理区間）_L1（計画規模）_浸水深', '利根川水系利根川（都道府県管理区間）_L2（想定最大規模）_浸水ランク', '利根川水系利根川（都道府県管理区間）_L2（想定最大規模）_浸水ランクコード', '利根川水系利根川（都道府県管理区間）_L2（想定最大規模）_浸水深', '利根川水系利根川（都道府県管理区間）_L2（想定最大規模）_浸水継続時間', '利根川水系桃ノ木川（都道府県管理区間）_L1（計画規模）_浸水ランク']
 feature table {'BATCH_LENGTH': 633}
 tile 0 0
-tile 20 0
-tile 40 0
-tile 60 0
-tile 80 0
+tile 20 8792
+tile 40 25143
+tile 60 47649
+tile 80 61024
 extensions {'KHR_draco_mesh_compression', 'CESIUM_RTC'}
-records 0
-no plateau records
+records 65941
+matched 61540 of 74157
+uses [('', 61540)]

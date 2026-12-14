@@ -51,6 +51,11 @@
   "trees": 140,
   "pois": 1364
  },
- "attribution": "地図データ © OpenStreetMap contributors（ODbL）／空中写真・標高：国土地理院（地理院タイル）",
- "baked": "2026-12-14 09:36 UTC"
+ "attribution": "地図データ © OpenStreetMap contributors（ODbL）／空中写真・標高：国土地理院（地理院タイル）／建物の高さ：3D都市モデル（PLATEAU）国土交通省",
+ "baked": "2026-12-14 09:36 UTC",
+ "plateau": {
+  "matched": 61540,
+  "total": 74157,
+  "source": "3D都市モデル（PLATEAU）前橋市 2023 LOD1"
+ }
 }
