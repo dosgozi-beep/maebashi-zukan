@@ -1,5 +1,5 @@
 # PLATEAU（国土交通省）前橋市 3D都市モデル LOD1 から、建物ごとの実際の高さを取り出して bld.bin に入れる
-import json, math, struct, sys, time, io, os
+import json, math, struct, sys, time, io, os, re
 import requests, numpy as np
 S = requests.Session(); S.headers['User-Agent'] = 'maebashi-zukan-plateau/1.0'
 TS = 'https://assets.cms.plateau.reearth.io/assets/de/df015e-3897-4ed3-af00-05bee1eb9d78/10201_maebashi-shi_city_2023_citygml_2_op_bldg_3dtiles_lod1/tileset.json'
@@ -152,6 +152,6 @@ for bi in range(n):
     o += 7 + 4 * nv
 open('walk/data/bld.bin', 'wb').write(b)
 meta['plateau'] = {'matched': hit, 'total': n, 'source': '3D都市モデル（PLATEAU）前橋市 2023 LOD1'}
-meta['attribution'] = meta['attribution'].split('／建物の高さ')[0] + '／建物：3D都市モデル（PLATEAU）国土交通省'
+meta['attribution'] = re.split('／建物', meta['attribution'])[0] + '／建物：3D都市モデル（PLATEAU）国土交通省'
 json.dump(meta, open('walk/data/meta.json', 'w'), ensure_ascii=False, indent=1)
 print('matched', hit, 'of', n); print('uses', sorted(uses.items(), key=lambda x: -x[1])[:20])
