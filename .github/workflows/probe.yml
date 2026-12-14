@@ -1,0 +1,18 @@
+name: probe
+on:
+  push:
+    paths: ['tools/probe.py']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python tools/probe.py || true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/probe.log && git commit -m "probe [skip ci]" || true
+          git pull --rebase -q && git push
