@@ -18,6 +18,7 @@ function loadTex(u) { return new Promise((ok, ng) => texLoader.load(u, t => { lo
 // ---------- メイン ----------
 const meta = await fetchJSON(D + 'meta.json');
 const [EX0, EZ0, EX1, EZ1] = meta.ext;
+const LL = (lat, lon) => [(lon - meta.lon0) * meta.kx, -(lat - meta.lat0) * meta.kz];
 const [GX, GY] = meta.photo.grid;
 total = 8 + GX * GY;
 prog('地形を読みこんでいます');
@@ -444,7 +445,8 @@ const crownCluster = (() => { const parts = [[0, 0, 0, 1], [0.55, -0.25, 0.3, 0.
   const trunkG = new THREE.CylinderGeometry(0.14, 0.24, 3, 7); trunkG.translate(0, 1.5, 0);
   const crownG = crownCluster;
   const PB = new Map(); const get = k => PB.get(k) || PB.set(k, { poles: [], cans: [], wires: [], trees: [], wil: [], vend: [], sig: [] }).get(k);
-  const sideOK = (x, z, r) => !blocked(x, z, r) && !onRoad(x, z, 0.15) && x > EX0 + 10 && x < EX1 - 10 && z > EZ0 + 10 && z < EZ1 - 10;
+  const keepClear = [LL(spotsJ.start.lat, spotsJ.start.lon), ...spotsJ.spots.map(p => LL(p.lat, p.lon))];
+  const sideOK = (x, z, r) => !blocked(x, z, r) && !onRoad(x, z, 0.15) && !keepClear.some(([a, c]) => Math.hypot(a - x, c - z) < 12) && x > EX0 + 10 && x < EX1 - 10 && z > EZ0 + 10 && z < EZ1 - 10;
   for (const r of roadsD) {
     const q = r.q; let acc = 0, last = -999, prev = null; const side = hash(r.id, 31) < .5 ? -1 : 1;
     const poleRoad = r.w < 9.5 && r.w >= 4 && r.k !== 'service';
@@ -562,7 +564,6 @@ const crownCluster = (() => { const parts = [[0, 0, 0, 1], [0.55, -0.25, 0.3, 0.
 }
 
 // ---------- ゆかりの地（スポット） ----------
-const LL = (lat, lon) => [(lon - meta.lon0) * meta.kx, -(lat - meta.lat0) * meta.kz];
 const byId = Object.fromEntries(people.map(p => [p.id, p]));
 const spots = spotsJ.spots.map((s, i) => { const [x, z] = LL(s.lat, s.lon); return { ...s, i, x, z }; });
 const far = spotsJ.far.map(s => { const [x, z] = LL(s.lat, s.lon); return { ...s, x, z }; });

@@ -99,11 +99,11 @@ button{font:inherit;cursor:pointer}
  #nx-name{font-size:15px}
  #mini{width:104px;height:104px;top:max(96px,calc(env(safe-area-inset-top) + 88px))}
  #b-menu{top:max(96px,calc(env(safe-area-inset-top) + 88px))}
- #b-snd{position:fixed;left:148px;top:max(12px,env(safe-area-inset-top));z-index:11;border:0;border-radius:12px;width:40px;height:36px;background:var(--bg);color:#fff;font-size:16px;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
 #back{display:none}
  #bar{left:auto;right:12px;transform:none;flex-direction:column;align-items:flex-end;bottom:max(34px,calc(env(safe-area-inset-bottom) + 22px))}
  #bar .row{display:flex;gap:8px}
  #panel{left:10px;right:10px;width:auto;top:auto;bottom:0;border-radius:20px 20px 0 0;max-height:62vh;transform:translateY(110%)}
+ #b-snd{left:auto;right:12px;top:auto;bottom:max(170px,calc(env(safe-area-inset-bottom) + 160px))}
  #credit{bottom:4px;left:10px;right:10px;text-align:left;max-width:none;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #joy{bottom:max(100px,calc(env(safe-area-inset-bottom) + 90px))}
 }
@@ -148,7 +148,7 @@ button{font:inherit;cursor:pointer}
 <div id="credit"></div>
 
 <script type="module">
-import('./walk.js?v=6').catch(e => { console.error(e); document.getElementById('ld-err').style.display = 'block'; document.getElementById('ld-msg').textContent = String(e).slice(0, 120); });
+import('./walk.js?v=7').catch(e => { console.error(e); document.getElementById('ld-err').style.display = 'block'; document.getElementById('ld-msg').textContent = String(e).slice(0, 120); });
 </script>
 </body>
 </html>
