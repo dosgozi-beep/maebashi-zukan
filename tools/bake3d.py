@@ -8,7 +8,7 @@ OUT = 'walk/data'; os.makedirs(OUT, exist_ok=True)
 S = requests.Session(); S.headers['User-Agent'] = 'maebashi-zukan-bake/1.0 (github.com/dosgozi-beep/maebashi-zukan)'
 
 # 街なかの範囲（前橋駅〜県庁〜敷島公園〜前橋高校）
-S_, W_, N_, E_ = 36.376, 139.040, 36.410, 139.092
+S_, W_, N_, E_ = 36.376, 139.038, 36.424, 139.110
 LAT0, LON0 = (S_ + N_) / 2, (W_ + E_) / 2
 KX = 111320 * math.cos(math.radians(LAT0)); KZ = 110574
 def xy(lat, lon): return ((lon - LON0) * KX, -(lat - LAT0) * KZ)   # x=東, z=南（three.js 向け）
@@ -80,6 +80,7 @@ GSI_PHOTO = 'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg'
 HAVE = os.path.exists(f'{OUT}/far.webp') and os.path.exists(f'{OUT}/meta_img.json')
 if HAVE: meta.update(json.load(open(f'{OUT}/meta_img.json')))
 photo = None if HAVE else mosaic(GSI_PHOTO, 17, S_, W_, N_, E_)
+if photo is not None and photo.size[0] > 5200: photo = photo.resize((5200, int(5200 * photo.size[1] / photo.size[0])), Image.LANCZOS)
 if not HAVE:
  print('photo', photo.size)
  GX, GY = 4, 4; pw, ph = photo.size
@@ -133,7 +134,7 @@ def op(body, bb):
         time.sleep(20 * (rnd + 1))
     sys.exit('overpass failed')
 els = []; seen = set()
-NS, NW = 3, 3
+NS, NW = 4, 4
 for a in range(NS):
     for b in range(NW):
         bb = (S_ + (N_ - S_) * a / NS, W_ + (E_ - W_) * b / NW, S_ + (N_ - S_) * (a + 1) / NS, W_ + (E_ - W_) * (b + 1) / NW)
@@ -174,7 +175,7 @@ def parse_h(t):
     return 0.0
 
 KIND = {'church': 1, 'cathedral': 1, 'chapel': 1, 'temple': 2, 'shrine': 3, 'school': 4, 'university': 4, 'train_station': 5, 'house': 6, 'detached': 6, 'residential': 7, 'apartments': 7, 'commercial': 8, 'retail': 8, 'office': 8, 'public': 9, 'government': 9, 'civic': 9, 'garage': 10, 'shed': 10, 'warehouse': 11, 'industrial': 11, 'hospital': 12}
-bld = bytearray(); nb = 0
+bld_parts = []; osm_bld_pts = []
 roads = []; water = []; parks = []; trees = []; pois = []
 for el in els:
     t = el.get('tags', {})
@@ -194,10 +195,9 @@ for el in els:
             pts = [xy(a, b) for a, b in rg]
             if pts[0] == pts[-1]: pts = pts[:-1]
             if len(pts) < 3 or len(pts) > 4000: continue
-            if any(abs(x) > 3200 or abs(z) > 3200 for x, z in pts): continue
-            bld += struct.pack('<HHHB', len(pts), int(min(h, 600) * 10), int(min(mh, 600) * 10), k)
-            for x, z in pts: bld += struct.pack('<hh', int(round(x * 10)), int(round(z * 10)))
-            nb += 1
+            if any(abs(x) > 3270 or abs(z) > 3270 for x, z in pts): continue
+            bld_parts.append(struct.pack('<HHHB', len(pts), int(min(h, 600) * 10), int(min(mh, 600) * 10), k) + b''.join(struct.pack('<hh', int(round(x * 10)), int(round(z * 10))) for x, z in pts))
+            osm_bld_pts.append(pts)
     hw = t.get('highway')
     if el['type'] == 'way' and hw and 'geometry' in el and hw not in ('footway', 'steps', 'path', 'track', 'corridor', 'proposed', 'construction', 'platform', 'elevator'):
         roads.append({'k': hw, 'n': t.get('name', ''), 'p': [[round(v, 1) for v in xy(a, b)] for a, b in ring_of(el)]})
@@ -213,6 +213,56 @@ for el in els:
             keep = {k: t[k] for k in ('name', 'name:en', 'amenity', 'tourism', 'historic', 'leisure', 'religion', 'building', 'office', 'railway', 'addr:full', 'memorial') if k in t}
             pois.append({'id': el['type'][0] + str(el['id']), 'lat': round(c[0], 6), 'lon': round(c[1], 6), 'xz': [round(v, 1) for v in xy(*c)], 't': keep})
 
+
+# ---- 国土地理院ベクトルタイルの建物（OSMにない建物をおぎなう）----
+try:
+    import mapbox_vector_tile
+    from shapely.geometry import Polygon, Point
+    from shapely.strtree import STRtree
+    osm_polys = [Polygon(p) for p in osm_bld_pts if len(p) >= 3]
+    osm_polys = [p if p.is_valid else p.buffer(0) for p in osm_polys]
+    tree = STRtree(osm_polys) if osm_polys else None
+    z = 16; fx0, fy0 = tile_xy(N_, W_, z); fx1, fy1 = tile_xy(S_, E_, z)
+    layers_seen = set(); added = 0; ftc = {}
+    for ty in range(int(fy0), int(fy1) + 1):
+        for tx in range(int(fx0), int(fx1) + 1):
+            b = get(f'https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/{z}/{tx}/{ty}.pbf')
+            if not b: continue
+            try: dec = mapbox_vector_tile.decode(b, default_options={'y_coord_down': True})
+            except TypeError: dec = mapbox_vector_tile.decode(b, y_coord_down=True)
+            for lname, layer in dec.items():
+                layers_seen.add(lname)
+                if lname.lower() not in ('building', 'bldg', 'blda'): continue
+                ext = layer.get('extent', 4096)
+                for f in layer['features']:
+                    g = f['geometry']; pr = f.get('properties', {})
+                    code = pr.get('ftCode', pr.get('vt_code', 0)); ftc[code] = ftc.get(code, 0) + 1
+                    polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates'] if g['type'] == 'MultiPolygon' else []
+                    for poly in polys:
+                        ring = poly[0]
+                        pts = []
+                        for X, Y in ring:
+                            px_, py_ = tx + X / ext, ty + Y / ext; n = 2 ** z
+                            lon = px_ / n * 360 - 180; lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * py_ / n))))
+                            pts.append(xy(lat, lon))
+                        if len(pts) < 4: continue
+                        if pts[0] == pts[-1]: pts = pts[:-1]
+                        if any(abs(x) > 3270 or abs(z_) > 3270 for x, z_ in pts): continue
+                        P_ = Polygon(pts)
+                        if not P_.is_valid: P_ = P_.buffer(0)
+                        if P_.is_empty or P_.area < 6: continue
+                        c = P_.representative_point()
+                        if tree is not None:
+                            hit = tree.query(c)
+                            if len(hit) and any(osm_polys[i].contains(c) for i in hit): continue
+                        k = {3102: 13, 3103: 14, 3111: 10, 3112: 10}.get(int(code) if str(code).isdigit() else 0, 0)
+                        bld_parts.append(struct.pack('<HHHB', len(pts), 0, 0, k) + b''.join(struct.pack('<hh', int(round(x * 10)), int(round(z_ * 10))) for x, z_ in pts))
+                        added += 1
+            time.sleep(0.03)
+    print('gsi layers', sorted(layers_seen)); print('gsi ftCode', ftc); print('gsi buildings added', added)
+except Exception as e:
+    import traceback; traceback.print_exc(); print('gsi buildings skipped', e)
+nb = len(bld_parts); bld = b''.join(bld_parts)
 open(f'{OUT}/bld.bin', 'wb').write(struct.pack('<I', nb) + bld)
 json.dump({'roads': roads, 'water': water, 'parks': parks, 'trees': trees}, open(f'{OUT}/osm.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(pois, open(f'{OUT}/pois.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
