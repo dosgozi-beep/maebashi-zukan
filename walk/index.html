@@ -65,7 +65,7 @@ button{font:inherit;cursor:pointer}
 #ld-group img{position:absolute;transform-origin:50% 100%;opacity:0;transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.2),filter .6s;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) brightness(.95)}
 #ld-group img.on{opacity:1}
 #ld-group.final img{filter:drop-shadow(0 0 10px var(--c)) drop-shadow(0 8px 16px rgba(0,0,0,.6)) brightness(1.05)}
-#ld-hero{position:absolute;left:50%;bottom:22%;width:min(56vh,80vw);aspect-ratio:1;transform:translateX(-50%);opacity:0}
+#ld-hero{position:absolute;left:50%;bottom:31%;width:min(48vh,78vw);aspect-ratio:1;transform:translateX(-50%);opacity:0}
 #ld-hero .beam{position:absolute;left:50%;bottom:-20%;width:46%;height:180%;transform:translateX(-50%) scaleY(0);transform-origin:50% 100%;background:linear-gradient(to top,rgba(255,226,150,.85),rgba(255,226,150,.25) 45%,transparent);filter:blur(6px);border-radius:50%}
 #ld-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 22px var(--c)) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
 #ld-hero .plate{position:absolute;left:50%;bottom:-16%;transform:translateX(-50%);text-align:center;white-space:nowrap}
@@ -167,10 +167,9 @@ button{font:inherit;cursor:pointer}
 
 <div id="loading">
  <div id="ld-map"><img id="ld-photo" src="data/photo_low.webp" alt=""><svg id="ld-svg" preserveAspectRatio="xMidYMid slice"></svg></div>
- <div class="ld-top"><img src="../img/logo-white.svg?v=1" alt="前橋図鑑"><h1>前橋3Dさんぽ</h1><p id="ld-lit">時代をこえて、先人たちが集まってきます</p></div>
- <div id="ld-stage" aria-hidden="true"><canvas id="ld-fx"></canvas><div id="ld-group"></div><div id="ld-hero"><i class="beam"></i><img alt=""><div class="plate"><small></small><b></b><span></span></div></div>
-  <div id="ld-title"><small>時代をこえて、先人たちが集う</small><b>前橋3Dさんぽ</b></div><i id="ld-flash"></i></div>
- <button id="ld-skip">スキップ ›</button>
+ <div class="ld-top"><img src="../img/logo-white.svg?v=1" alt="前橋図鑑"><h1>前橋3Dさんぽ</h1><p id="ld-lit">時代をこえて、前橋の先人たちが迎えてくれます</p></div>
+ <div id="ld-stage" aria-hidden="true"><canvas id="ld-fx"></canvas><div id="ld-hero"><i class="beam"></i><img alt=""><div class="plate"><small></small><b></b><span></span></div></div>
+  </div>
  <div class="ld-bottom">
   <div id="ld-steps" aria-label="読み込みの進み具合"><span class="a">前橋駅</span><div id="ld-track"></div><span class="b">県庁</span></div>
   <div id="ld-msg">準備しています</div>
@@ -254,59 +253,40 @@ button{font:inherit;cursor:pointer}
     for (const p of parts) { p.y -= p.v * (1 + burst * 6); p.x += Math.sin(p.y * 20 + p.a * 6) * .0004; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
       cx.globalAlpha = .35 + .5 * Math.abs(Math.sin(p.a * 10 + p.y * 8)); cx.fillStyle = '#ffd98a'; cx.beginPath(); cx.arc(p.x * W, p.y * H, p.s * k * (1 + burst), 0, 7); cx.fill(); }
     burst *= .96; requestAnimationFrame(fx); })();
-  function layout(list) {
-    const portrait = innerHeight > innerWidth, per = portrait ? 6 : 8, rows = Math.ceil(list.length / per);
-    const g = $('#ld-group'); g.innerHTML = '';
-    return list.map((p, i) => {
-      const r = Math.floor(i / per), c = i % per, nInRow = Math.min(per, list.length - r * per), depth = r / Math.max(1, rows - 1); // 0=奥
-      const h = (portrait ? 11 : 15) + depth * (portrait ? 7 : 10), base = (portrait ? 40 : 22) - (rows - 1 - r) * 0 + (1 - depth) * (portrait ? 20 : 16);
-      const left = 50 + (c - (nInRow - 1) / 2) * (portrait ? 15.5 : 11.2) * (0.82 + depth * .22) + (r % 2 ? 3 : 0);
-      const im = document.createElement('img'); im.src = `../img/bust/${p.id}.webp?v=1`; im.alt = '';
-      Object.assign(im.style, { height: h + 'vh', left: `calc(${left}% - ${h / 2}vh)`, bottom: base + '%', zIndex: 10 + r, transform: 'translateY(30px) scale(.8)' });
-      im.style.setProperty('--c', COL[p.g]); g.appendChild(im); return im;
-    });
-  }
   async function show() {
-    const list = [...people].sort((a, b) => yr0(a) - yr0(b)); const slots = layout(list);
+    const list = [...people].sort((a, b) => yr0(a) - yr0(b));
     const hero = $('#ld-hero'), himg = hero.querySelector('img'), beam = hero.querySelector('.beam');
-    await wait(900);
-    for (let i = 0; i < list.length && !skip; i++) {
-      const p = list[i], d = i < 4 ? 1150 : i < 9 ? 700 : 360;
+    await wait(600);
+    for (let i = 0; ; i++) {
+      if (!document.getElementById('ld-hero')) return;
+      const p = list[i % list.length], D = 4200;
+      // 画像を先に読みこんでから出す
+      await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `../img/bust/${p.id}.webp?v=1`; });
       hero.style.setProperty('--c', COL[p.g]); hero.style.setProperty('--c2', COL[p.g]);
       himg.src = `../img/bust/${p.id}.webp?v=1`; hero.querySelector('small').textContent = p.era; hero.querySelector('b').textContent = p.name; hero.querySelector('span').textContent = (p.catch || '').replace(/[|｜]/g, '');
-      hero.animate([{ opacity: 0, transform: 'translateX(-50%) translateY(8%) scale(.92)' }, { opacity: 1, transform: 'translateX(-50%) translateY(0) scale(1)', offset: .25 }, { opacity: 1, transform: 'translateX(-50%) scale(1.02)', offset: .8 }, { opacity: 0, transform: 'translateX(-50%) scale(1.06)' }], { duration: d, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
-      beam.animate([{ transform: 'translateX(-50%) scaleY(0)', opacity: 1 }, { transform: 'translateX(-50%) scaleY(1)', opacity: 1, offset: .3 }, { transform: 'translateX(-50%) scaleY(1)', opacity: 0 }], { duration: d, fill: 'forwards' });
-      burst = Math.max(burst, i < 4 ? .8 : .4);
-      setTimeout(() => { slots[i].classList.add('on'); slots[i].style.transform = 'none'; }, d * .7);
+      hero.getAnimations().forEach(a => a.cancel());
+      hero.animate([{ opacity: 0, transform: 'translateX(-50%) translateY(5%) scale(.96)', filter: 'blur(6px)' }, { opacity: 1, transform: 'translateX(-50%) translateY(0) scale(1)', filter: 'blur(0)', offset: .3 },
+        { opacity: 1, transform: 'translateX(-50%) scale(1.015)', filter: 'blur(0)', offset: .78 }, { opacity: 0, transform: 'translateX(-50%) scale(1.04)', filter: 'blur(4px)' }], { duration: D, easing: 'ease-in-out', fill: 'forwards' });
+      beam.animate([{ transform: 'translateX(-50%) scaleY(0)', opacity: .9 }, { transform: 'translateX(-50%) scaleY(1)', opacity: .9, offset: .35 }, { transform: 'translateX(-50%) scaleY(1)', opacity: 0 }], { duration: D, easing: 'ease-out', fill: 'forwards' });
+      burst = Math.max(burst, .5);
       const sp = spots && spots.find(s => s.who.includes(p.id)); if (sp) light(sp);
-      await wait(d);
+      if (i === 0) setTimeout(() => gateOpen(), D * .8);
+      await new Promise(r => setTimeout(r, D + 200));
     }
-    slots.forEach(s => { s.classList.add('on'); s.style.transform = 'none'; });
-    gateOpen();
-    hero.getAnimations().forEach(a => a.cancel()); hero.style.opacity = 0;
-    // 全員集合 → タイトル
-    await wait(350);
-    const fl = $('#ld-flash'); fl.animate([{ opacity: 0 }, { opacity: .95, offset: .15 }, { opacity: 0 }], { duration: 1100 });
-    burst = 2.2; $('#ld-group').classList.add('final'); $('#loading').classList.add('final');
-    $('#ld-title').animate([{ opacity: 0, transform: 'scale(1.5)', filter: 'blur(8px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], { duration: 900, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' });
-    $('#ld-group').animate([{ transform: 'translateY(0)' }, { transform: 'translateY(4px)' }, { transform: 'translateY(-2px)' }, { transform: 'translateY(0)' }], { duration: 260 });
-    $('#ld-skip').hidden = true; showDone = true; if (ready) reveal();
-    if (!ready) $('#ld-lit').textContent = '';
   }
-  $('#ld-skip').onclick = () => { skip = true; gateOpen && gateOpen(); };
   function reveal() { const b = $('#ld-go'); b.hidden = false; b.focus(); b.onclick = ready; }
   window.__ldReady = (start) => {
     window.__ldProg(1, '準備ができました');
     const pl = document.getElementById('ld-route');
     if (pl) { const L = pl.getTotalLength ? pl.getTotalLength() : 20000; pl.style.strokeDasharray = L; pl.style.strokeDashoffset = L; pl.style.opacity = .9; pl.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 2200, easing: 'ease-in-out', fill: 'forwards' }); }
     (spots || []).forEach(s => light(s));
-    ready = start; if (showDone) reveal();
+    ready = start; reveal();
   };
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module">
-import('./walk.js?v=10').catch(e => { console.error(e); document.getElementById('ld-err').style.display = 'block'; document.getElementById('ld-msg').textContent = String(e).slice(0, 120); });
+import('./walk.js?v=11').catch(e => { console.error(e); document.getElementById('ld-err').style.display = 'block'; document.getElementById('ld-msg').textContent = String(e).slice(0, 120); });
 </script>
 </body>
 </html>
