@@ -1,0 +1,43 @@
+tiles near spots 39
+tile 0 t0.glb 307 KB bldgs 163 yoff -129.48
+tile 1 t1.glb 413 KB bldgs 236 yoff -129.52
+tile 2 t2.glb 510 KB bldgs 245 yoff -129.49
+tile 3 t3.glb 134 KB bldgs 59 yoff -129.49
+tile 4 t4.glb 60 KB bldgs 34 yoff -129.56
+tile 5 t5.glb 319 KB bldgs 180 yoff -129.56
+tile 6 t6.glb 202 KB bldgs 97 yoff -129.54
+tile 7 t7.glb 275 KB bldgs 132 yoff -129.56
+tile 8 t8.glb 597 KB bldgs 305 yoff -129.57
+tile 9 t9.glb 631 KB bldgs 295 yoff -129.54
+tile 10 t10.glb 1009 KB bldgs 502 yoff -129.55
+tile 11 t11.glb 1364 KB bldgs 608 yoff -129.57
+tile 12 t12.glb 1415 KB bldgs 661 yoff -129.56
+tile 13 t13.glb 959 KB bldgs 518 yoff -129.58
+tile 14 t14.glb 790 KB bldgs 410 yoff -129.59
+tile 15 t15.glb 1107 KB bldgs 425 yoff -129.55
+tile 16 t16.glb 219 KB bldgs 67 yoff -129.46
+tile 17 t17.glb 1493 KB bldgs 720 yoff -129.54
+tile 18 t18.glb 643 KB bldgs 331 yoff -129.54
+tile 19 t19.glb 1235 KB bldgs 548 yoff -129.52
+tile 20 t20.glb 1278 KB bldgs 511 yoff -129.52
+tile 21 t21.glb 2061 KB bldgs 976 yoff -129.55
+tile 22 t22.glb 1515 KB bldgs 648 yoff -129.52
+tile 23 t23.glb 1110 KB bldgs 542 yoff -129.53
+tile 24 t24.glb 1705 KB bldgs 837 yoff -129.55
+tile 25 t25.glb 1341 KB bldgs 504 yoff -129.55
+tile 26 t26.glb 542 KB bldgs 106 yoff -129.57
+tile 27 t27.glb 900 KB bldgs 368 yoff -129.53
+tile 28 t28.glb 639 KB bldgs 283 yoff -129.55
+tile 29 t29.glb 925 KB bldgs 390 yoff -129.51
+tile 30 t30.glb 988 KB bldgs 489 yoff -129.52
+tile 31 t31.glb 579 KB bldgs 399 yoff -129.54
+tile 32 t32.glb 531 KB bldgs 369 yoff -129.51
+tile 33 t33.glb 366 KB bldgs 204 yoff -129.66
+tile 34 t34.glb 724 KB bldgs 431 yoff -129.66
+tile 35 t35.glb 98 KB bldgs 63 yoff -129.6
+tile 36 t36.glb 625 KB bldgs 360 yoff -129.62
+tile 37 t37.glb 12 KB bldgs 10 yoff -129.06
+tile 38 t38.glb 56 KB bldgs 29 yoff -129.24
+extensions {'KHR_draco_mesh_compression', 'CESIUM_RTC', 'EXT_texture_webp'}
+mimes {'image/webp': 18}
+total MB 30.4 tiles 39
