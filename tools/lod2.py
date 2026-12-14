@@ -88,11 +88,14 @@ for ti, (url, tr, reg) in enumerate(tiles):
         if 'mesh' in nd: mats.append((nd['mesh'], M2))
         for c in nd.get('children', []): wn(c, M2)
     for ni in gl['scenes'][gl.get('scene', 0)]['nodes']: wn(ni, np.eye(4))
-    pts_local = []; bases = []
+    pts_local = []; bases = []; drop_bv = []
     for mi, M in mats:
+        keep = []
         for pr in gl['meshes'][mi]['primitives']:
             d = pr.get('extensions', {}).get('KHR_draco_mesh_compression')
-            if not d: continue
+            mt = gl['materials'][pr['material']] if 'material' in pr and gl.get('materials') else {}
+            if not d or 'baseColorTexture' not in mt.get('pbrMetallicRoughness', {}): drop_bv.append(d['bufferView'] if d else None); continue
+            keep.append(pr)
             bv = gl['bufferViews'][d['bufferView']]
             m = DracoPy.decode(bytes(binb[bv.get('byteOffset', 0): bv.get('byteOffset', 0) + bv['byteLength']]))
             P = np.array(m.points, float).reshape(-1, 3); Fc = np.array(m.faces, int).reshape(-1, 3)
@@ -105,7 +108,11 @@ for ti, (url, tr, reg) in enumerate(tiles):
             ok = cnt > 0
             pts_local += [[round(float(a), 1), round(float(c), 1)] for a, c in zip(cx[ok], cz[ok])]
             bases += list(Hm(cx[ok], cz[ok]) - ymin[ok])
-    if not pts_local: continue
+        gl['meshes'][mi]['primitives'] = keep
+    if not pts_local: print('tile', ti, 'no textured buildings'); continue
+    for nd in gl['nodes']:
+        if 'mesh' in nd and not gl['meshes'][nd['mesh']]['primitives']: del nd['mesh']
+    drop_set = set(x for x in drop_bv if x is not None)
     off = float(np.median(bases)); L2 = L.copy(); L2[1, 3] += off
     Mfinal = L2 @ G
     # 画像を小さくして（最大1024px）、GLB を組み直す
@@ -126,7 +133,7 @@ for ti, (url, tr, reg) in enumerate(tiles):
         except Exception as ex: print('img skip', ex)
     out = bytearray()
     for vi, bv in enumerate(gl['bufferViews']):
-        data = newimg.get(vi) or bytes(binb[bv.get('byteOffset', 0): bv.get('byteOffset', 0) + bv['byteLength']])
+        data = b'\0\0\0\0' if vi in drop_set else newimg.get(vi) or bytes(binb[bv.get('byteOffset', 0): bv.get('byteOffset', 0) + bv['byteLength']])
         while len(out) % 8: out += b'\0'
         bv['byteOffset'] = len(out); bv['byteLength'] = len(data); bv['buffer'] = 0; out += data
         if vi in newimg: bv.pop('byteStride', None)

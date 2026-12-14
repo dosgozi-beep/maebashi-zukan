@@ -152,6 +152,6 @@ for bi in range(n):
     o += 7 + 4 * nv
 open('walk/data/bld.bin', 'wb').write(b)
 meta['plateau'] = {'matched': hit, 'total': n, 'source': '3D都市モデル（PLATEAU）前橋市 2023 LOD1'}
-meta['attribution'] = meta['attribution'].split('／PLATEAU')[0] + '／建物の高さ：3D都市モデル（PLATEAU）国土交通省'
+meta['attribution'] = meta['attribution'].split('／建物の高さ')[0] + '／建物：3D都市モデル（PLATEAU）国土交通省'
 json.dump(meta, open('walk/data/meta.json', 'w'), ensure_ascii=False, indent=1)
 print('matched', hit, 'of', n); print('uses', sorted(uses.items(), key=lambda x: -x[1])[:20])

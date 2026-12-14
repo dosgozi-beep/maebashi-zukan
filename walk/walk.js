@@ -22,6 +22,7 @@ const LL = (lat, lon) => [(lon - meta.lon0) * meta.kx, -(lat - meta.lat0) * meta
 const [GX, GY] = meta.photo.grid;
 total = 8 + GX * GY;
 prog('地形を読みこんでいます');
+const lod2P = fetch('lod2/index.json').then(r => r.ok ? r.json() : null).catch(() => null);
 const [demBuf, farBuf, bldBuf, osm, spotsJ, people] = await Promise.all([
   fetchBuf(D + 'dem.bin'), fetchBuf(D + 'far.bin'), fetchBuf(D + 'bld.bin'), fetchJSON(D + 'osm.json'), fetchJSON('spots.json'), fetchJSON('people.json')
 ]);
@@ -163,6 +164,16 @@ const farTex = await loadTex(D + 'far.webp'); farTex.colorSpace = THREE.SRGBColo
 }
 await Promise.all(texJobs);
 
+const lod2 = await lod2P;
+// PLATEAU LOD2 に置きかえる建物（その建物の中心点）
+const L2G = new Map();
+if (lod2) for (const t of lod2.tiles) for (const [x, z] of t.pts) { const k = Math.floor(x / 20) * 100003 + Math.floor(z / 20); (L2G.get(k) || L2G.set(k, []).get(k)).push([x, z]); }
+function hasLod2(xs, zs, minx, maxx, minz, maxz) {
+  for (let a = Math.floor(minx / 20); a <= Math.floor(maxx / 20); a++) for (let c = Math.floor(minz / 20); c <= Math.floor(maxz / 20); c++)
+    for (const [x, z] of L2G.get(a * 100003 + c) || []) { if (x < minx || x > maxx || z < minz || z > maxz) continue; let ins = false; const n = xs.length;
+      for (let i = 0, j = n - 1; i < n; j = i++) if ((zs[i] > z) !== (zs[j] > z) && x < (xs[j] - xs[i]) * (z - zs[i]) / (zs[j] - zs[i]) + xs[i]) ins = !ins; if (ins) return true; }
+  return false;
+}
 // ---------- 建物 ----------
 prog('建物を組み立てています');
 const PAL = {
@@ -234,6 +245,7 @@ function minRect(xs, zs) {
       const b = { xs, zs, minx: Math.min(...xs), maxx: Math.max(...xs), minz: Math.min(...zs), maxz: Math.max(...zs) };
       bld.push(b); addCollider(b);
     }
+    if (lod2 && hasLod2(xs, zs, Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs))) continue;
     const ci = Math.max(0, Math.min(CX - 1, Math.floor((cx - EX0) / tW * CH))), cj = Math.max(0, Math.min(CZ - 1, Math.floor((cz - EZ0) / tH * CH)));
     const ch = chunks[cj * CX + ci];
     const pal = kind === 2 || kind === 3 ? PAL.wood : kind === 1 || kind === 4 ? PAL.white : kind === 11 && r2 < .3 ? PAL.brick : houseLike ? PAL.house : PAL.city;
@@ -668,6 +680,31 @@ function showPath(pts0) {
   pathMesh = new THREE.Mesh(g, pathMat); pathMesh.renderOrder = 3; pathMesh.frustumCulled = false; scene.add(pathMesh);
 }
 
+// ---------- PLATEAU LOD2（写真を貼った本物の建物） ----------
+const L2 = [];
+if (lod2) (async () => {
+  const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([import('./lib/jsm/loaders/GLTFLoader.js'), import('./lib/jsm/loaders/DRACOLoader.js')]);
+  const dl = new DRACOLoader().setDecoderPath('./lib/draco/').setDecoderConfig({ type: 'wasm' });
+  const gl = new GLTFLoader().setDRACOLoader(dl);
+  const todo = lod2.tiles.map(t => { const xs = t.pts.map(p => p[0]), zs = t.pts.map(p => p[1]); return { t, x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2 }; });
+  for (;;) {
+    let bi = -1, bd = 1e9; todo.forEach((o, i) => { const d = Math.hypot(o.x - px, o.z - pz); if (d < bd) { bd = d; bi = i; } });
+    if (bi < 0) break;
+    if (bd > (lowGPU ? 650 : 950)) { await new Promise(r => setTimeout(r, 1500)); continue; }
+    const { t } = todo.splice(bi, 1)[0];
+    try {
+      const g = await gl.loadAsync('lod2/' + t.file);
+      const root = g.scene; root.matrixAutoUpdate = false; root.matrix.fromArray(t.matrix); root.updateMatrixWorld(true);
+      root.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true;
+        const fix = m => { m.metalness = 0; m.roughness = 1; if (m.map) { m.map.anisotropy = maxAniso; m.map.colorSpace = THREE.SRGBColorSpace; } m.side = THREE.DoubleSide; m.needsUpdate = true; };
+        Array.isArray(o.material) ? o.material.forEach(fix) : fix(o.material); } });
+      const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3());
+      root.userData.c = c; root.userData.r = box.getSize(new THREE.Vector3()).length() / 2;
+      scene.add(root); L2.push(root);
+    } catch (e) { console.warn('lod2', t.file, e); }
+  }
+})();
+
 // ---------- 車（左側通行） ----------
 const carLanes = roadsD.filter(r => r.w >= 7.4 && r.q.length > 3).map(r => { let acc = 0; const d = [0]; for (let i = 1; i < r.q.length; i++) { acc += Math.hypot(r.q[i].x - r.q[i - 1].x, r.q[i].z - r.q[i - 1].z); d.push(acc); } return { r, d, len: acc }; });
 const NCAR = carLanes.length ? (lowGPU ? 28 : 60) : 0;
@@ -927,6 +964,7 @@ function frame() {
   if (t > nextBird) { nextBird = t + 4 + Math.random() * 9; bird(); }
   ringMat.opacity = .4 + .2 * Math.sin(t * 2.4);
   if (!(frameN++ % 10)) for (const m of LOD) { const c = m.geometry.boundingSphere.center; m.visible = Math.hypot(c.x - camera.position.x, c.z - camera.position.z) - m.geometry.boundingSphere.radius < VIS; }
+  if (frameN % 10 === 7) for (const o of L2) o.visible = Math.hypot(o.userData.c.x - camera.position.x, o.userData.c.z - camera.position.z) - o.userData.r < VIS;
   if (frameN % 10 === 5) for (const m of LODS) { const bs = m.boundingSphere || m.geometry.boundingSphere; m.visible = Math.hypot(bs.center.x - camera.position.x, bs.center.z - camera.position.z) - bs.radius < VIS_S; }
   // 近くのスポット
   let ni = -1, nd = 1e9;
