@@ -80,7 +80,8 @@ for ti, (url, tr) in enumerate(tiles):
         for c in n.get('children', []): wn(c, M2)
     scn = gl.get('scenes', [{'nodes': list(range(len(gl.get('nodes', []))))}])[gl.get('scene', 0)]
     for ni in scn['nodes']: wn(ni, np.eye(4))
-    allP = []; allB = []
+    allP = []; allB = []; boff = 0
+    rtc2 = np.array(gl.get('extensions', {}).get('CESIUM_RTC', {}).get('center', [0, 0, 0]), float)
     for mi, M in meshes_nodes:
         for pr in gl['meshes'][mi]['primitives']:
             at = pr['attributes']
@@ -88,25 +89,29 @@ for ti, (url, tr) in enumerate(tiles):
                 import DracoPy
                 d = pr['extensions']['KHR_draco_mesh_compression']; bv = gl['bufferViews'][d['bufferView']]
                 m = DracoPy.decode(binb[bv.get('byteOffset', 0): bv.get('byteOffset', 0) + bv['byteLength']])
-                P = np.array(m.points, float).reshape(-1, 3)
-                bid_attr = d['attributes'].get('_BATCHID')
-                Bt = None
-                if bid_attr is not None:
-                    for att in m.attributes if hasattr(m, 'attributes') else []:
-                        if att.get('unique_id') == bid_attr: Bt = np.array(att['data']).reshape(-1)
-                if Bt is None: Bt = np.zeros(len(P))
+                P = np.array(m.points, float).reshape(-1, 3); Fc = np.array(m.faces, int).reshape(-1, 3)
             else:
                 P = accessor(gl, binb, at['POSITION'])
-                Bt = accessor(gl, binb, at['_BATCHID'])[:, 0] if '_BATCHID' in at else np.zeros(len(P))
-            Ph = np.c_[P, np.ones(len(P))] @ (T @ yup @ M).T
-            allP.append(Ph[:, :3] + rtc); allB.append(Bt)
+                Fc = accessor(gl, binb, pr['indices']).astype(int).reshape(-1, 3) if 'indices' in pr else np.arange(len(P)).reshape(-1, 3)
+            # つながっている面ごとに1棟とみなす
+            from scipy.sparse import coo_matrix
+            from scipy.sparse.csgraph import connected_components
+            # 同じ位置の頂点をまとめる
+            _, inv = np.unique(np.round(P, 3), axis=0, return_inverse=True); inv = inv.reshape(-1)
+            Fv = inv[Fc]; nv = inv.max() + 1
+            r_ = np.r_[Fv[:, 0], Fv[:, 1], Fv[:, 2]]; c_ = np.r_[Fv[:, 1], Fv[:, 2], Fv[:, 0]]
+            ncomp, lab = connected_components(coo_matrix((np.ones(len(r_)), (r_, c_)), shape=(nv, nv)), directed=False)
+            Bt = lab[inv] + boff; boff += ncomp
+            Ph = (np.c_[P, np.ones(len(P))] @ (yup @ M).T)[:, :3] + rtc + rtc2
+            Ph = (np.c_[Ph, np.ones(len(Ph))] @ T.T)[:, :3]
+            allP.append(Ph); allB.append(Bt)
     if not allP: continue
     P = np.vstack(allP); Bt = np.concatenate(allB).astype(int)
     lat, lon, h = ecef2llh(P[:, 0], P[:, 1], P[:, 2])
     nb = Bt.max() + 1
     cnt = np.bincount(Bt, minlength=nb); sl = np.bincount(Bt, lat, nb); so = np.bincount(Bt, lon, nb)
     hmax = np.full(nb, -1e9); hmin = np.full(nb, 1e9); np.maximum.at(hmax, Bt, h); np.minimum.at(hmin, Bt, h)
-    mh = None
+    mh = None; bt = {}
     for k in ('bldg:measuredHeight', 'measuredHeight', '計測高さ'):
         if k in bt and isinstance(bt[k], list): mh = bt[k]; break
     use = None
