@@ -77,67 +77,78 @@ print('extent m', x1 - x0, z1 - z0)
 
 # ---------- 1. 航空写真（z17、4x4 に分割） ----------
 GSI_PHOTO = 'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg'
-photo = mosaic(GSI_PHOTO, 17, S_, W_, N_, E_)
-print('photo', photo.size)
-GX, GY = 4, 4; pw, ph = photo.size
-for j in range(GY):
+HAVE = os.path.exists(f'{OUT}/far.webp') and os.path.exists(f'{OUT}/meta_img.json')
+if HAVE: meta.update(json.load(open(f'{OUT}/meta_img.json')))
+photo = None if HAVE else mosaic(GSI_PHOTO, 17, S_, W_, N_, E_)
+if not HAVE:
+ print('photo', photo.size)
+ GX, GY = 4, 4; pw, ph = photo.size
+ for j in range(GY):
     for i in range(GX):
         c = photo.crop((i * pw // GX, j * ph // GY, (i + 1) * pw // GX, (j + 1) * ph // GY))
         c.save(f'{OUT}/photo_{j}_{i}.webp', quality=78, method=6)
-photo.resize((512, int(512 * ph / pw)), Image.LANCZOS).save(f'{OUT}/photo_low.webp', quality=80)
-meta['photo'] = {'grid': [GX, GY], 'size': [pw, ph]}
+ photo.resize((512, int(512 * ph / pw)), Image.LANCZOS).save(f'{OUT}/photo_low.webp', quality=80)
+ meta['photo'] = {'grid': [GX, GY], 'size': [pw, ph]}
 
-# ---------- 2. 標高（街なか：dem5a z15 / 遠景：dem10b z12） ----------
-dem = mosaic('https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png', 15, S_, W_, N_, E_, 'dem')
-if np.isnan(dem).mean() > 0.5:
-    dem = mosaic('https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png', 14, S_, W_, N_, E_, 'dem')
-dem = fill_nan(dem)
-# 約8mメッシュに縮める
-gw = int((x1 - x0) / 8); gh = int((z1 - z0) / 8)
-demS = np.asarray(Image.fromarray(dem).resize((gw, gh), Image.BILINEAR), np.float32)
-meta['dem'] = {'w': gw, 'h': gh, 'min': float(demS.min()), 'max': float(demS.max())}
-open(f'{OUT}/dem.bin', 'wb').write(np.round((demS - demS.min()) * 100).astype('<u2').tobytes())
-print('dem', gw, gh, demS.min(), demS.max())
+if not HAVE:
+ # ---------- 2. 標高（街なか：dem5a z15 / 遠景：dem10b z12） ----------
+ dem = mosaic('https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/{z}/{x}/{y}.png', 15, S_, W_, N_, E_, 'dem')
+ if np.isnan(dem).mean() > 0.5:
+     dem = mosaic('https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png', 14, S_, W_, N_, E_, 'dem')
+ dem = fill_nan(dem)
+ # 約8mメッシュに縮める
+ gw = int((x1 - x0) / 8); gh = int((z1 - z0) / 8)
+ demS = np.asarray(Image.fromarray(dem).resize((gw, gh), Image.BILINEAR), np.float32)
+ meta['dem'] = {'w': gw, 'h': gh, 'min': float(demS.min()), 'max': float(demS.max())}
+ open(f'{OUT}/dem.bin', 'wb').write(np.round((demS - demS.min()) * 100).astype('<u2').tobytes())
+ print('dem', gw, gh, demS.min(), demS.max())
 
-# 遠景（赤城山・榛名山・利根川まで）
-FS, FW, FN, FE = 36.22, 138.84, 36.62, 139.30
-far = mosaic('https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png', 12, FS, FW, FN, FE, 'dem')
-far = fill_nan(far)
-fx0, fz0 = xy(FN, FW); fx1, fz1 = xy(FS, FE)
-fw, fh = 320, int(320 * (fz1 - fz0) / (fx1 - fx0))
-farS = np.asarray(Image.fromarray(far).resize((fw, fh), Image.BILINEAR), np.float32)
-meta['far'] = {'ext': [fx0, fz0, fx1, fz1], 'w': fw, 'h': fh, 'min': float(farS.min()), 'max': float(farS.max())}
-open(f'{OUT}/far.bin', 'wb').write(np.round((farS - farS.min()) * 10).astype('<u2').tobytes())
-farp = mosaic(GSI_PHOTO, 12, FS, FW, FN, FE)
-farp.resize((1024, int(1024 * farp.size[1] / farp.size[0])), Image.LANCZOS).save(f'{OUT}/far.webp', quality=78)
-print('far', fw, fh, farS.min(), farS.max())
+ # 遠景（赤城山・榛名山・利根川まで）
+ FS, FW, FN, FE = 36.22, 138.84, 36.62, 139.30
+ far = mosaic('https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png', 12, FS, FW, FN, FE, 'dem')
+ far = fill_nan(far)
+ fx0, fz0 = xy(FN, FW); fx1, fz1 = xy(FS, FE)
+ fw, fh = 320, int(320 * (fz1 - fz0) / (fx1 - fx0))
+ farS = np.asarray(Image.fromarray(far).resize((fw, fh), Image.BILINEAR), np.float32)
+ meta['far'] = {'ext': [fx0, fz0, fx1, fz1], 'w': fw, 'h': fh, 'min': float(farS.min()), 'max': float(farS.max())}
+ open(f'{OUT}/far.bin', 'wb').write(np.round((farS - farS.min()) * 10).astype('<u2').tobytes())
+ farp = mosaic(GSI_PHOTO, 12, FS, FW, FN, FE)
+ farp.resize((1024, int(1024 * farp.size[1] / farp.size[0])), Image.LANCZOS).save(f'{OUT}/far.webp', quality=78)
+ print('far', fw, fh, farS.min(), farS.max())
 
+
+ if True:
+  json.dump({k: meta[k] for k in ('photo','dem','far')}, open(f'{OUT}/meta_img.json','w'))
 # ---------- 3. OpenStreetMap ----------
-Q = f"""[out:json][timeout:240];
-(
- way["building"]({S_},{W_},{N_},{E_});
- relation["building"]({S_},{W_},{N_},{E_});
- node["natural"="tree"]({S_},{W_},{N_},{E_});
- way["leisure"~"park|garden"]({S_},{W_},{N_},{E_});
- way["landuse"~"forest|grass|cemetery|recreation_ground"]({S_},{W_},{N_},{E_});
- way["natural"~"wood|scrub"]({S_},{W_},{N_},{E_});
- way["highway"]({S_},{W_},{N_},{E_});
- way["waterway"~"river|canal|stream"]({S_},{W_},{N_},{E_});
- nwr["name"]["amenity"]({S_},{W_},{N_},{E_});
- nwr["name"]["tourism"]({S_},{W_},{N_},{E_});
- nwr["name"]["historic"]({S_},{W_},{N_},{E_});
- nwr["name"]["leisure"]({S_},{W_},{N_},{E_});
- nwr["name"]["railway"="station"]({S_},{W_},{N_},{E_});
- nwr["name"]["office"]({S_},{W_},{N_},{E_});
-);
-out tags geom;"""
-data = None
-for ep in ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter']:
-    try:
-        r = S.post(ep, data={'data': Q}, timeout=300); r.raise_for_status(); data = r.json(); print('overpass ok', ep); break
-    except Exception as e: print('overpass fail', ep, e)
-if not data: sys.exit('overpass failed')
-els = data['elements']; print('elements', len(els))
+EPS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
+def op(body, bb):
+    q = f"[out:json][timeout:180][bbox:{bb[0]},{bb[1]},{bb[2]},{bb[3]}];({body});out tags geom;"
+    for rnd in range(3):
+        for ep in EPS:
+            try:
+                r = S.post(ep, data={'data': q}, timeout=240)
+                if r.status_code != 200: print('op', ep, r.status_code); continue
+                j = r.json(); print('op ok', ep, len(j['elements'])); return j['elements']
+            except Exception as e: print('op fail', ep, e)
+        time.sleep(20 * (rnd + 1))
+    sys.exit('overpass failed')
+els = []; seen = set()
+NS, NW = 3, 3
+for a in range(NS):
+    for b in range(NW):
+        bb = (S_ + (N_ - S_) * a / NS, W_ + (E_ - W_) * b / NW, S_ + (N_ - S_) * (a + 1) / NS, W_ + (E_ - W_) * (b + 1) / NW)
+        for e in op('way["building"];relation["building"];', bb):
+            k = (e['type'], e['id'])
+            if k not in seen: seen.add(k); els.append(e)
+        time.sleep(3)
+BB = (S_, W_, N_, E_)
+for body in ['way["highway"];', 'node["natural"="tree"];way["leisure"~"park|garden"];way["landuse"~"forest|grass|cemetery|recreation_ground"];way["natural"~"wood|scrub"];way["waterway"~"river|canal|stream"];',
+             'nwr["name"]["amenity"];nwr["name"]["tourism"];nwr["name"]["historic"];nwr["name"]["leisure"];nwr["name"]["railway"="station"];nwr["name"]["office"];']:
+    for e in op(body, BB):
+        k = (e['type'], e['id'])
+        if k not in seen: seen.add(k); els.append(e)
+    time.sleep(3)
+print('elements', len(els))
 
 def ring_of(el):
     if 'geometry' in el: return [(p['lat'], p['lon']) for p in el['geometry'] if p]
