@@ -131,6 +131,12 @@
   allMarks.push(new maplibregl.Marker({ element: stEl }).setLngLat([T.start.lon, T.start.lat]).addTo(map));
 
   await loaded; hideFar();
+  clearTimeout(window.__ldT); $('#loading').classList.remove('on');
+  // 地図のタイルの読み込みが長引いたら、地図の真ん中にパラパラ漫画
+  let mlT = 0;
+  const mlOn = () => { clearTimeout(mlT); mlT = setTimeout(() => { if (!map.areTilesLoaded()) $('#mloading').classList.add('on'); }, 700); };
+  const mlOff = () => { clearTimeout(mlT); $('#mloading').classList.remove('on'); };
+  map.on('dataloading', mlOn); map.on('idle', mlOff);
   const foldAttr = () => document.querySelectorAll('.maplibregl-ctrl-attrib').forEach(a => { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); });
   foldAttr(); setTimeout(foldAttr, 800);
   map.setPadding(pad()); addEventListener('resize', () => map.setPadding(pad()));
