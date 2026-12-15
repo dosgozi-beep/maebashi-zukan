@@ -252,8 +252,6 @@ a{color:inherit}
 @keyframes jit{0%{translate:0 0}25%{translate:.6px -.4px}50%{translate:-.4px .5px}75%{translate:.3px .2px}}
 .flipcard b{display:block;margin-top:12px;font-family:var(--mincho);font-size:15px;letter-spacing:.2em;color:#f3ead6}
 .flipcard small{display:block;margin-top:4px;font-size:11.5px;color:#a9c7be}
-.flipcard b span{display:inline-block;animation:dot 1.2s steps(4) infinite;width:2.4em;text-align:left;overflow:hidden;vertical-align:bottom;white-space:nowrap}
-@keyframes dot{from{width:0}to{width:2.4em}}
 .mapbox .loading{position:absolute;z-index:6;background:rgba(227,224,216,.55)}
 .mapbox .flipcard{transform:scale(.8)}
 .mapbox .flipcard b{color:var(--ink)}.mapbox .flipcard small{color:#5d6c67}
@@ -341,7 +339,7 @@ a{color:inherit}
  <symbol id="corner" viewBox="0 0 46 46"><path d="M3 43V14C3 7.9 7.9 3 14 3h29" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 43V17c0-5 4-9 9-9h26" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="14" cy="14" r="4.5" fill="currentColor"/><path d="M14 4.5l2 5.5-2 2-2-2zM4.5 14l5.5-2 2 2-2 2z" fill="currentColor"/></symbol>
 </svg>
 
-<div class="loading" id="loading" role="status" aria-live="polite"><div class="flipcard"><div class="pages"><i></i><i></i><i></i><div class="flip"></div></div><b>読み込み中<span>…</span></b><small>まゆ吉が、地図を取りに行っています</small></div></div>
+<div class="loading" id="loading" role="status" aria-live="polite"><div class="flipcard"><div class="pages"><i></i><i></i><i></i><div class="flip"></div></div><b>読み込み中…</b><small>まゆ吉が、地図を取りに行っています</small></div></div>
 <header class="top"><div class="wrap">
  <div class="logo" aria-hidden="true"></div>
  <div class="tt"><div class="kick">前橋図鑑 ・ WALKING TOUR</div><h1>ゆかりの地散歩</h1></div>
@@ -355,7 +353,7 @@ a{color:inherit}
    <div class="cartouche"><b>前橋 ゆかりの地散歩図</b><small>MAEBASHI</small></div>
    <div class="mapbox">
     <div id="map"></div>
-    <div class="loading" id="mloading" role="status"><div class="flipcard"><div class="pages"><i></i><i></i><i></i><div class="flip"></div></div><b>読み込み中<span>…</span></b><small>地図を描いています</small></div></div>
+    <div class="loading" id="mloading" role="status"><div class="flipcard"><div class="pages"><i></i><i></i><i></i><div class="flip"></div></div><b>読み込み中…</b><small>地図を描いています</small></div></div>
     <div class="now hide" id="now"><div class="no" id="now-no">序</div><div><small id="now-k">はじまり</small><b id="now-n"></b></div></div>
     <div class="zoom"><button id="z-in" aria-label="拡大"><i class="ic" style="--i:url(img/ic/plus.png)"></i></button><button id="z-out" aria-label="縮小"><i class="ic" style="--i:url(img/ic/minus.png)"></i></button></div>
     <svg class="compass" id="compass" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="rgba(251,247,238,.92)" stroke="#14302b" stroke-width="1.5"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c89b3c" stroke-width=".8"/><path d="M32 8l5 24-5 24-5-24z" fill="#e8dcc0" stroke="#14302b" stroke-width=".8"/><path d="M32 8l5 24h-10z" fill="#a2412c"/><path d="M8 32l24-4 24 4-24 4z" fill="#14302b" opacity=".25"/><circle cx="32" cy="32" r="2.6" fill="#c89b3c"/><text x="32" y="6.6" text-anchor="middle" font-size="7" font-weight="700" fill="#14302b" font-family="serif">北</text></svg>
