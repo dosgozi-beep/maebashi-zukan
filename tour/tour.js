@@ -34,7 +34,7 @@
   const abs = u => new URL(u, location.href).href;
   const map = new maplibregl.Map({
     container: 'map', maxPitch: 75, minZoom: 10.5, maxZoom: 19.5,
-    style: MZ_STYLE({ mz: abs('map/mz.pmtiles?v=1'), glyphs: abs('map/glyphs/') + '{fontstack}/{range}.pbf', gsi: !/[?&]nogsi/.test(location.search) }),
+    style: MZ_STYLE({ mz: abs('map/mz.pmtiles?v=2'), photo: { S: 36.376, W: 139.038, N: 36.424, E: 139.11, pw: 5200, ph: 4307, url: abs('../walk/data/') }, glyphs: abs('map/glyphs/') + '{fontstack}/{range}.pbf', gsi: !/[?&]nogsi/.test(location.search) }),
     center: [T.start.lon, T.start.lat], zoom: 13.4, attributionControl: { compact: true },
     canvasContextAttributes: { antialias: true, preserveDrawingBuffer: /[?&]shot/.test(location.search) }
   });
@@ -46,7 +46,7 @@
   const allB = allC.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(allC[0], allC[0]));
   const coreB = LEGS.slice(0, 10).flatMap(g => g.c).reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(allC[0], allC[0]));
 
-  let flat = false; // 2D（真上から）
+  let flat = true; // 2D（真上から）が基本。3Dボタンで立体に
   const PITCH = () => flat ? 0 : 60;
   map.on('zoom', () => $('#map').classList.toggle('zoomed', map.getZoom() >= 15.3));
 
@@ -83,6 +83,8 @@
   allMarks.push(...marks, new maplibregl.Marker({ element: stEl }).setLngLat([T.start.lon, T.start.lat]).addTo(map));
 
   await loaded; hideFar();
+  const foldAttr = () => document.querySelectorAll('.maplibregl-ctrl-attrib').forEach(a => { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); });
+  foldAttr(); setTimeout(foldAttr, 800);
   const fc = f => ({ type: 'FeatureCollection', features: f });
   const line = c => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c } });
   map.getSource('route-all').setData(fc(LEGS.map(g => line(g.c))));
@@ -155,7 +157,16 @@
   }
   $('#b-snd').onclick = () => switchMode(mode === 'voice' ? 'cap' : 'voice');
   $('#b-cc').onclick = () => { cc = !cc; paintTools(); if (!cc) showCap(null); };
-  $('#b-3d').onclick = () => { flat = !flat; paintTools(); map.easeTo({ pitch: PITCH(), bearing: flat ? 0 : map.getBearing(), duration: 900 }); };
+  function applyFlat() {
+    const v = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+    v('bld', !flat); v('bld-sh', flat); v('bld-sh-hi', flat); v('canopy-sh', flat);
+  }
+  $('#b-3d').onclick = () => { flat = !flat; paintTools(); applyFlat(); stopAnim(); map.easeTo({ pitch: PITCH(), bearing: flat ? 0 : -20, duration: 900 }); };
+  let photo = false;
+  $('#b-ph').onclick = () => {
+    photo = !photo; $('#b-ph').classList.toggle('on', photo);
+    for (const l of map.getStyle().layers) if (/^ph/.test(l.id)) map.setLayoutProperty(l.id, 'visibility', photo ? 'visible' : 'none');
+  };
 
   // ===== 人物の声（図鑑の音声） =====
   let pAudio = null, pBtn = null;
@@ -225,7 +236,7 @@
     anim = requestAnimationFrame(step);
   }
   const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-  const walkZoom = m => m < 400 ? 17.1 : m < 900 ? 16.5 : m < 1500 ? 16 : m < 3000 ? 15.2 : 14.1;
+  const walkZoom = m => (m < 400 ? 17.1 : m < 900 ? 16.5 : m < 1500 ? 16 : m < 3000 ? 15.2 : 14.1) + (flat ? .2 : 0);
 
   function go(i, opt = {}) {
     if (i < 0 || i >= N) return;
@@ -271,7 +282,7 @@
     let begun = false;
     const startNar = () => { if (my !== token || begun) return; begun = true; if (!quiet && !gps) orbit(); playNar('s' + pad(i), narDoneSpot); };
     if (quiet) return startNar();
-    map.easeTo({ center: [S[i].lon, S[i].lat], zoom: flat ? 17.2 : 17.4, pitch: flat ? 0 : 62, bearing: flat ? 0 : map.getBearing() + 25, duration: 2200, essential: true });
+    map.easeTo({ center: [S[i].lon, S[i].lat], zoom: flat ? 17.6 : 17.4, pitch: flat ? 0 : 62, bearing: flat ? 0 : map.getBearing() + 25, duration: 2200, essential: true });
     map.once('moveend', startNar); setTimeout(startNar, 2600);
   }
   function narDoneSpot() {
@@ -320,8 +331,8 @@
   const core = T.legs.slice(0, 10).reduce((a, l) => a + l.m, 0);
   $('#stats').innerHTML = `<div><b>${N}か所</b>ゆかりの地</div><div><b>${ids.length}人</b>の先人</div><div><b>${km(core)}</b>まちなか</div><div><b>${km(T.total_m)}</b>ぜんぶ</div>`;
   setRoute(LEGS); setProgress(1);
-  map.jumpTo({ center: coreB.getCenter(), zoom: 14.2, pitch: 50, bearing: -20 });
-  let introSpin = !reduced; (function spin() { if (!introSpin) return; map.setBearing(map.getBearing() + .05); requestAnimationFrame(spin); })();
+  map.jumpTo({ center: coreB.getCenter(), zoom: 14.6, pitch: 0, bearing: 0 });
+  let introSpin = !reduced; (function spin() { if (!introSpin) return; map.setZoom(Math.min(15.4, map.getZoom() + .0004)); requestAnimationFrame(spin); })();
   const startI = S.findIndex(s => '#' + s.id === location.hash);
   function start(m) {
     mode = m; cc = m === 'cap'; paintTools(); introSpin = false;
@@ -329,11 +340,11 @@
     if (startI >= 0) return go(startI);
     const my = ++token;
     plate('序', 'はじまり', '前橋駅から');
-    map.flyTo({ center: [T.start.lon, T.start.lat], zoom: 16.3, pitch: 58, bearing: -28, duration: reduced ? 0 : 11000, curve: 1.1, essential: true });
+    map.flyTo({ center: [T.start.lon, T.start.lat], zoom: 17, pitch: PITCH() ? 58 : 0, bearing: flat ? 0 : -28, duration: reduced ? 0 : 9000, curve: 1.1, essential: true });
     playNar('intro', () => { if (my === token) go(0); });
   }
   $('#m-voice').onclick = () => start('voice');
   $('#m-cap').onclick = () => start('cap');
-  paintTools();
-  window.__tour = { go, finale, map, LEGS, get cur() { return cur; }, playNar, NAR, setFlat: v => { flat = v; paintTools(); } };
+  paintTools(); applyFlat();
+  window.__tour = { go, finale, map, LEGS, get cur() { return cur; }, playNar, NAR, setFlat: v => { flat = v; paintTools(); applyFlat(); } };
 })();
