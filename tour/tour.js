@@ -7,30 +7,28 @@
   const km = m => m >= 1000 ? (m / 1000).toFixed(1) + 'km' : Math.round(m / 10) * 10 + 'm';
   const tmin = m => { const x = Math.max(1, Math.round(m / 75)); return x >= 60 ? Math.floor(x / 60) + '時間' + (x % 60 ? x % 60 + '分' : '') : x + '分'; };
   const face = id => '../img/' + id + '.webp';
-  const ic = (id, cls = 'ic') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+  const IC = { 'i-route': 'pin' };
+  const icu = id => `url(img/ic/${IC[id] || id.replace('i-', '')}.png)`;
+  const ic = id => `<i class="ic" style="--i:${icu(id)}"></i>`;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KANJI = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三'];
-  const [T, PEOPLE, NAR, GSVG] = await Promise.all([
+  const [T, PEOPLE, NAR] = await Promise.all([
     fetch('tour.json?v=2').then(r => r.json()), fetch('people.json?v=1').then(r => r.json()),
-    fetch('nar.json?v=2').then(r => r.json()), fetch('guide.svg?v=1').then(r => r.text())]);
+    fetch('nar.json?v=2').then(r => r.json())]);
   const P = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
   const S = T.spots, N = S.length;
 
   // ===== 案内人まゆ吉 =====
-  $('#medal').innerHTML = GSVG; $('#medal2').innerHTML = GSVG;
-  const G = $('#medal svg'), mouthC = G.querySelector('.g-mouth-c'), mouthO = G.querySelector('.g-mouth-o'), eyes = G.querySelector('.g-eyes');
-  eyes.style.transformOrigin = '120px 119px'; eyes.style.transition = 'transform .08s';
-  (function blink() { eyes.style.transform = 'scaleY(.1)'; setTimeout(() => eyes.style.transform = '', 120); setTimeout(blink, 2600 + Math.random() * 3200); })();
-  let talking = false, mouthT = 0;
+  const gt = $('#medal .gt');
+  let talking = false, mouthT = 0, open = false;
   function setTalk(on) {
     talking = on; $('#medal').classList.toggle('talk', on); $('#g-state').classList.toggle('on', on);
-    if (!on) { mouthC.setAttribute('opacity', 1); mouthO.setAttribute('opacity', 0); }
+    if (!on && open) { open = false; gt.style.opacity = 0; }
   }
   function mouthTick(now) {
     if (talking && now > mouthT) {
-      const open = mouthO.getAttribute('opacity') !== '1' && Math.random() > .18;
-      mouthO.setAttribute('opacity', open ? 1 : 0); mouthC.setAttribute('opacity', open ? 0 : 1);
-      mouthT = now + 70 + Math.random() * 110;
+      open = !open && Math.random() > .15; gt.style.opacity = open ? 1 : 0;
+      mouthT = now + (open ? 90 + Math.random() * 120 : 60 + Math.random() * 100);
     }
     requestAnimationFrame(mouthTick);
   }
@@ -216,7 +214,7 @@
     paintTools(); bgmLevel();
   }
   function paintTools() {
-    const tv = $('#t-voice'); tv.classList.toggle('on', mode === 'voice'); tv.querySelector('use').setAttribute('href', mode === 'voice' ? '#i-voice' : '#i-mute');
+    const tv = $('#t-voice'); tv.classList.toggle('on', mode === 'voice'); tv.querySelector('.ic').style.setProperty('--i', icu(mode === 'voice' ? 'i-voice' : 'i-mute'));
     $('#t-cc').classList.toggle('on', cc); $('#t-bgm').classList.toggle('on', bgmOn);
     $('#t-3d').classList.toggle('on', !flat); $('#t-photo').classList.toggle('on', photo); $('#t-gps').classList.toggle('on', gps !== null);
   }

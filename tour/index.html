@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 a{color:inherit}
 .mincho{font-family:var(--mincho)}
 .ib{display:inline-block}
-svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic{display:inline-block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;vertical-align:middle}
 .wrap{max-width:1320px;margin:0 auto;padding:0 22px}
 
 /* ===== 上の帯 ===== */
@@ -39,7 +39,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .top h1 small{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:#9fbcb3;margin-left:12px;font-weight:600}
 .top .back{display:inline-flex;align-items:center;gap:6px;padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(232,201,122,.45);color:var(--gold3);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s}
 .top .back:hover{background:rgba(232,201,122,.12)}
-.top .back svg{width:16px;height:16px}
+.top .back .ic{width:16px;height:16px}
 
 /* ===== 舞台（地図＋案内） ===== */
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:22px;align-items:stretch;margin-top:20px}
@@ -74,11 +74,11 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .zoom button{width:38px;height:38px;display:grid;place-items:center;color:var(--ink)}
 .zoom button+button{border-top:1px solid var(--line)}
 .zoom button:hover{background:#f1e8d4}
-.zoom svg{width:18px;height:18px}
+.zoom .ic{width:18px;height:18px}
 .walk{position:absolute;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:5px 5px 5px 14px;border-radius:999px;background:rgba(16,36,31,.9);color:#f3ead6;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .walk.on{display:flex}
 .walk button{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:var(--gold);color:#2a1f05;font-size:12.5px}
-.walk svg{width:14px;height:14px}
+.walk .ic{width:14px;height:14px}
 .maplibregl-ctrl-bottom-right{right:4px;bottom:2px}
 .maplibregl-ctrl-scale{background:rgba(251,247,238,.85);border-color:var(--ink);color:var(--ink);font-size:10.5px;font-family:var(--sans)}
 .maplibregl-ctrl-attrib{font-size:10px}
@@ -91,9 +91,10 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .guide::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,155,60,.35);border-radius:11px;pointer-events:none}
 .g-head{display:flex;align-items:center;gap:14px}
 .medal{position:relative;flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffaf0,#efe3c5);box-shadow:0 0 0 3px var(--gold),0 0 0 7px var(--paper),0 0 0 8px rgba(200,155,60,.5),0 10px 20px rgba(20,48,43,.25);overflow:hidden}
-.medal svg{position:absolute;left:-4px;top:2px;width:100px;height:auto}
-.medal.talk svg .g-head{animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(1.5px)}}
+.medal img{position:absolute;left:50%;top:4%;width:118%;transform:translateX(-50%);max-width:none}
+.medal .gt{opacity:0}
+.medal.talk img{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,1.5px)}}
 .g-name small{display:block;font-size:11px;letter-spacing:.22em;color:#8a7a55;font-weight:700}
 .g-name b{display:block;font-family:var(--mincho);font-size:22px;letter-spacing:.12em}
 .g-name span{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px;color:var(--teal);font-weight:700}
@@ -123,11 +124,12 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .ctl .main{display:flex;align-items:center;justify-content:center;gap:16px}
 .ctl .main button{display:grid;place-items:center;border-radius:50%;transition:transform .15s,background .2s}
 .ctl .main button:active{transform:scale(.94)}
+#c-prev .ic,#c-next .ic{width:20px;height:20px}
 #c-prev,#c-next{width:48px;height:48px;border:1px solid rgba(232,201,122,.5);color:var(--gold3)}
 #c-prev:hover,#c-next:hover{background:rgba(232,201,122,.12)}
 #c-prev[disabled]{opacity:.35;cursor:default}
 #c-play{width:62px;height:62px;background:radial-gradient(circle at 35% 30%,#f6e3b0,var(--gold) 70%);color:#2a1f05;box-shadow:0 0 0 4px rgba(200,155,60,.25),0 8px 18px rgba(0,0,0,.35)}
-#c-play svg{width:26px;height:26px;stroke-width:2.2}
+#c-play .ic{width:26px;height:26px}
 #c-next.ready{animation:ring 1.6s ease-out infinite;background:rgba(232,201,122,.18)}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(232,201,122,.55)}100%{box-shadow:0 0 0 14px rgba(232,201,122,0)}}
 .ctl .main .lbl{font-size:10px;letter-spacing:.12em;color:#9fbcb3;text-align:center;margin-top:4px}
@@ -136,9 +138,9 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .ctl .sub{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .tg{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 0 5px;border-radius:12px;color:#c9d8d3;font-size:10.5px;letter-spacing:.06em;transition:background .2s,color .2s}
 .tg:hover{background:rgba(255,255,255,.06)}
-.tg svg{width:21px;height:21px}
+.tg .ic{width:21px;height:21px}
 .tg.on{color:var(--gold2)}
-.tg.on svg{filter:drop-shadow(0 0 6px rgba(232,201,122,.45))}
+.tg.on .ic{filter:drop-shadow(0 0 6px rgba(232,201,122,.45))}
 .tg .dot{width:4px;height:4px;border-radius:50%;background:transparent;margin-top:-1px}
 .tg.on .dot{background:var(--gold2)}
 
@@ -174,16 +176,16 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .spot small.k{display:block;font-size:11px;letter-spacing:.24em;color:var(--gold);font-weight:800}
 .spot h2{margin:2px 0 4px;font-family:var(--mincho);font-size:27px;line-height:1.35;letter-spacing:.04em}
 .spot .addr{display:flex;align-items:center;gap:5px;font-size:12.5px;color:#6b7b76}
-.spot .addr svg{width:14px;height:14px}
+.spot .addr .ic{width:14px;height:14px}
 .spot .leg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 4px;padding:7px 13px;border-radius:999px;background:#f1ead9;font-size:12.5px;color:#5d6c67}
 .spot .leg b{color:var(--ink)}
 .spot .leg .far{color:#9a5a1f;font-weight:800}
-.spot .leg svg{width:15px;height:15px}
+.spot .leg .ic{width:15px;height:15px}
 .spot p.t{font-size:15px;line-height:2;margin:12px 0 18px}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);transition:transform .15s,box-shadow .2s,background .2s}
 .btn:hover{box-shadow:0 6px 14px -6px rgba(20,48,43,.35);transform:translateY(-1px)}
-.btn svg{width:16px;height:16px}
+.btn .ic{width:16px;height:16px}
 .btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent;color:#2a1f05}
 .btn.done{background:#e3f1ec;border-color:#bfdcd2;color:var(--teal)}
 .people{display:grid;gap:14px;align-content:start}
@@ -209,7 +211,6 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 #intro h2{margin:6px 0 18px;font-family:var(--mincho);font-size:clamp(30px,8vw,44px);letter-spacing:.2em;font-weight:600;white-space:nowrap}
 #intro .hello{display:flex;align-items:center;gap:16px;text-align:left;margin:0 auto 18px;max-width:480px}
 #intro .medal{width:104px;height:104px}
-#intro .medal svg{width:112px;left:-4px}
 #intro .hb{position:relative;flex:1;background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 16px;font-family:var(--mincho);font-size:15px;line-height:1.85}
 #intro .hb::before{content:"";position:absolute;left:-7px;top:40%;width:14px;height:14px;background:var(--paper);transform:rotate(45deg)}
 #intro .hb b{color:var(--rust)}
@@ -274,7 +275,6 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
  .g-name b{font-size:13px;letter-spacing:.06em}
  .g-name span{font-size:9.5px;gap:4px;margin-top:2px}
  .medal{grid-column:1;grid-row:1;width:58px;height:58px;box-shadow:0 0 0 2px var(--gold),0 0 0 4px var(--paper),0 6px 12px rgba(20,48,43,.2)}
- .medal svg{width:64px;left:-3px;top:1px}
  .bubble{grid-column:2;grid-row:1/3;min-height:92px;padding:10px 13px}
  .bubble::before{left:-8px;top:22px;border:0;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
  #say{font-size:14.5px;line-height:1.8}
@@ -284,11 +284,11 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
  .ctl .main .lbl{display:none}
  #c-prev,#c-next{width:42px;height:42px}
  #c-play{width:52px;height:52px}
- #c-play svg{width:22px;height:22px}
+ #c-play .ic{width:22px;height:22px}
  .ctl hr{margin:7px 0 4px}
  .ctl .sub{grid-template-columns:repeat(7,1fr)}
  .tg{font-size:9.5px;padding:6px 0 4px}
- .tg svg{width:19px;height:19px}
+ .tg .ic{width:19px;height:19px}
  .line{padding:14px 12px 12px;margin-top:14px}
  .line h2{flex-wrap:wrap}
  .line h2 small{order:3;width:100%}
@@ -305,7 +305,6 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
  #intro .modes{grid-template-columns:1fr}
  #intro .hello{gap:12px}
  #intro .medal{width:84px;height:84px}
- #intro .medal svg{width:92px}
  #intro .hb{font-size:13.5px;padding:12px 13px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -314,34 +313,13 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 <body>
 <!-- アイコン -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
- <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
- <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
- <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3.2"/></symbol>
- <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
- <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
- <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M10.5 10.2a2.3 2.3 0 1 0 0 3.6M17 10.2a2.3 2.3 0 1 0 0 3.6"/></symbol>
- <symbol id="i-bgm" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
- <symbol id="i-photo" viewBox="0 0 24 24"><path d="M3 7.5l6-3 6 3 6-3v12l-6 3-6-3-6 3z"/><path d="M9 4.5v12M15 7.5v12"/></symbol>
- <symbol id="i-3d" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
- <symbol id="i-all" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></symbol>
- <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
- <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
- <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
- <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
- <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M12 15l-1-5 4 2 2 3M11 10l-3 2-1 3"/></symbol>
- <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM13 6l7 6-7 6z" fill="currentColor"/></symbol>
- <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
- <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
- <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></symbol>
  <symbol id="corner" viewBox="0 0 46 46"><path d="M3 43V14C3 7.9 7.9 3 14 3h29" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 43V17c0-5 4-9 9-9h26" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="14" cy="14" r="4.5" fill="currentColor"/><path d="M14 4.5l2 5.5-2 2-2-2zM4.5 14l5.5-2 2 2-2 2z" fill="currentColor"/></symbol>
 </svg>
 
 <header class="top"><div class="wrap">
  <div class="logo" aria-hidden="true"></div>
  <div class="tt"><div class="kick">前橋図鑑 ・ WALKING TOUR</div><h1>ゆかりの地散歩</h1></div>
- <a class="back" href="../"><svg class="ic"><use href="#i-book"/></svg><span>図鑑へ戻る</span></a>
+ <a class="back" href="../"><i class="ic" style="--i:url(img/ic/book.png)"></i><span>図鑑へ戻る</span></a>
 </div></header>
 
 <main class="wrap">
@@ -352,37 +330,37 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
    <div class="mapbox">
     <div id="map"></div>
     <div class="now hide" id="now"><div class="no" id="now-no">序</div><div><small id="now-k">はじまり</small><b id="now-n"></b></div></div>
-    <div class="zoom"><button id="z-in" aria-label="拡大"><svg class="ic"><use href="#i-plus"/></svg></button><button id="z-out" aria-label="縮小"><svg class="ic"><use href="#i-minus"/></svg></button></div>
+    <div class="zoom"><button id="z-in" aria-label="拡大"><i class="ic" style="--i:url(img/ic/plus.png)"></i></button><button id="z-out" aria-label="縮小"><i class="ic" style="--i:url(img/ic/minus.png)"></i></button></div>
     <svg class="compass" id="compass" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="rgba(251,247,238,.92)" stroke="#14302b" stroke-width="1.5"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c89b3c" stroke-width=".8"/><path d="M32 8l5 24-5 24-5-24z" fill="#e8dcc0" stroke="#14302b" stroke-width=".8"/><path d="M32 8l5 24h-10z" fill="#a2412c"/><path d="M8 32l24-4 24 4-24 4z" fill="#14302b" opacity=".25"/><circle cx="32" cy="32" r="2.6" fill="#c89b3c"/><text x="32" y="6.6" text-anchor="middle" font-size="7" font-weight="700" fill="#14302b" font-family="serif">北</text></svg>
-    <div class="walk" id="walk"><svg class="ic"><use href="#i-walk"/></svg><span id="walk-t"></span><button id="skip"><svg class="ic"><use href="#i-skip"/></svg>到着まで飛ばす</button></div>
+    <div class="walk" id="walk"><i class="ic" style="--i:url(img/ic/walk.png)"></i><span id="walk-t"></span><button id="skip"><i class="ic" style="--i:url(img/ic/skip.png)"></i>到着まで飛ばす</button></div>
    </div>
   </section>
 
   <aside class="deck">
    <div class="card guide">
     <div class="g-head">
-     <div class="medal" id="medal"></div>
+     <div class="medal" id="medal"><img class="gf" src="img/guide.webp?v=1" alt="案内人まゆ吉"><img class="gt" src="img/guide_talk.webp?v=1" alt=""></div>
      <div class="g-name"><small>案内人</small><b>まゆ吉</b><span id="g-state"><i></i><em style="font-style:normal" id="g-st">ごあいさつ</em></span></div>
     </div>
     <div class="bubble"><p id="say"><span class="hint">はじめの画面で、案内のしかたを選んでください。</span></p></div>
     <div class="prog"><i id="prog"></i></div>
    </div>
-   <div class="card nowcard" id="nowcard"><small>いまのゆかりの地</small><b id="nc-n">前橋駅から出発</b><div class="nf" id="nc-f"></div><p id="nc-t">先人たちのゆかりの地、13か所をめぐります。</p><a class="btn" href="#detail"><svg class="ic"><use href="#i-next"/></svg>くわしく見る</a></div>
+   <div class="card nowcard" id="nowcard"><small>いまのゆかりの地</small><b id="nc-n">前橋駅から出発</b><div class="nf" id="nc-f"></div><p id="nc-t">先人たちのゆかりの地、13か所をめぐります。</p><a class="btn" href="#detail"><i class="ic" style="--i:url(img/ic/next.png)"></i>くわしく見る</a></div>
    <div class="card ctl">
     <div class="main">
-     <div><button id="c-prev" aria-label="前のゆかりの地"><svg class="ic"><use href="#i-prev"/></svg></button><div class="lbl">まえ</div></div>
-     <div><button id="c-play" aria-label="案内を再生・一時停止"><svg class="ic"><use href="#i-play"/></svg></button><div class="lbl" id="c-play-l">案内</div></div>
-     <div><button id="c-next" aria-label="次のゆかりの地"><svg class="ic"><use href="#i-next"/></svg></button><div class="lbl">つぎ</div></div>
+     <div><button id="c-prev" aria-label="前のゆかりの地"><i class="ic" style="--i:url(img/ic/prev.png)"></i></button><div class="lbl">まえ</div></div>
+     <div><button id="c-play" aria-label="案内を再生・一時停止"><i class="ic" style="--i:url(img/ic/play.png)"></i></button><div class="lbl" id="c-play-l">案内</div></div>
+     <div><button id="c-next" aria-label="次のゆかりの地"><i class="ic" style="--i:url(img/ic/next.png)"></i></button><div class="lbl">つぎ</div></div>
     </div>
     <hr>
     <div class="sub">
-     <button class="tg" id="t-voice"><svg class="ic"><use href="#i-voice"/></svg>声<i class="dot"></i></button>
-     <button class="tg" id="t-cc"><svg class="ic"><use href="#i-cc"/></svg>字幕<i class="dot"></i></button>
-     <button class="tg" id="t-bgm"><svg class="ic"><use href="#i-bgm"/></svg>BGM<i class="dot"></i></button>
-     <button class="tg" id="t-photo"><svg class="ic"><use href="#i-photo"/></svg>写真<i class="dot"></i></button>
-     <button class="tg" id="t-3d"><svg class="ic"><use href="#i-3d"/></svg>立体<i class="dot"></i></button>
-     <button class="tg" id="t-all"><svg class="ic"><use href="#i-all"/></svg>全体<i class="dot"></i></button>
-     <button class="tg" id="t-gps"><svg class="ic"><use href="#i-gps"/></svg>現在地<i class="dot"></i></button>
+     <button class="tg" id="t-voice"><i class="ic" style="--i:url(img/ic/voice.png)"></i>声<i class="dot"></i></button>
+     <button class="tg" id="t-cc"><i class="ic" style="--i:url(img/ic/cc.png)"></i>字幕<i class="dot"></i></button>
+     <button class="tg" id="t-bgm"><i class="ic" style="--i:url(img/ic/bgm.png)"></i>BGM<i class="dot"></i></button>
+     <button class="tg" id="t-photo"><i class="ic" style="--i:url(img/ic/photo.png)"></i>写真<i class="dot"></i></button>
+     <button class="tg" id="t-3d"><i class="ic" style="--i:url(img/ic/3d.png)"></i>立体<i class="dot"></i></button>
+     <button class="tg" id="t-all"><i class="ic" style="--i:url(img/ic/all.png)"></i>全体<i class="dot"></i></button>
+     <button class="tg" id="t-gps"><i class="ic" style="--i:url(img/ic/gps.png)"></i>現在地<i class="dot"></i></button>
     </div>
    </div>
   </aside>
@@ -394,7 +372,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 
  <footer class="foot">
   地図：© OpenStreetMap contributors／建物の高さ：PLATEAU（国土交通省）／屋根・緑の色と空中写真：国土地理院（地理院タイル）／国土地理院最適化ベクトルタイル<br>
-  案内の声：VOICEVOX:青山龍星／BGM・案内人まゆ吉：前橋図鑑オリジナル<br>
+  案内の声：VOICEVOX:青山龍星／BGM：前橋図鑑オリジナル／案内人まゆ吉・アイコン：Geminiで作成<br>
   寺社や学校、教会は、外から静かに見学しましょう。
  </footer>
 </main>
@@ -402,12 +380,12 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 <div id="intro"><div class="in">
  <div class="kick">前橋図鑑 ・ WALKING TOUR</div>
  <h2>ゆかりの地散歩</h2>
- <div class="hello"><div class="medal" id="medal2"></div><div class="hb">はじめまして。案内人の<b>まゆ吉</b>です。<br>前橋の先人たちのゆかりの地を、いっしょに歩きましょう。</div></div>
+ <div class="hello"><div class="medal" id="medal2"><img class="gf" src="img/guide.webp?v=1" alt="案内人まゆ吉"><img class="gt" src="img/guide_talk.webp?v=1" alt=""></div><div class="hb">はじめまして。案内人の<b>まゆ吉</b>です。<br>前橋の先人たちのゆかりの地を、いっしょに歩きましょう。</div></div>
  <div id="faces"></div>
  <div class="stats" id="stats"></div>
  <div class="modes">
-  <button id="m-voice"><span class="ico"><svg class="ic"><use href="#i-voice"/></svg></span><span><b>音声で案内</b><small>声とBGMで、まゆ吉が案内します</small></span></button>
-  <button id="m-cap"><span class="ico"><svg class="ic"><use href="#i-cc"/></svg></span><span><b>字幕で案内</b><small>音を出さずに、吹き出しの文字で</small></span></button>
+  <button id="m-voice"><span class="ico"><i class="ic" style="--i:url(img/ic/voice.png)"></i></span><span><b>音声で案内</b><small>声とBGMで、まゆ吉が案内します</small></span></button>
+  <button id="m-cap"><span class="ico"><i class="ic" style="--i:url(img/ic/cc.png)"></i></span><span><b>字幕で案内</b><small>音を出さずに、吹き出しの文字で</small></span></button>
  </div>
  <label><input type="checkbox" id="auto"> 自動で次のゆかりの地へ進む（おうちで見るとき）</label>
  <div class="note">声：VOICEVOX:青山龍星／地図：OpenStreetMap・PLATEAU・国土地理院</div>
@@ -415,7 +393,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;str
 
 <script src="lib/maplibre-gl.js"></script>
 <script src="lib/pmtiles.js"></script>
-<script src="style.js?v=5"></script>
-<script src="tour.js?v=5"></script>
+<script src="style.js?v=6"></script>
+<script src="tour.js?v=6"></script>
 </body>
 </html>
