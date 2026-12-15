@@ -3,36 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>前橋ゆかりの地さんぽツアー｜前橋図鑑</title>
-<meta name="description" content="前橋図鑑の先人24人のゆかりの地13か所を、地図と音声でめぐる街歩きツアー。現地で使える現在地表示つき。">
-<meta property="og:title" content="前橋ゆかりの地さんぽツアー｜前橋図鑑">
-<meta property="og:description" content="先人たちのゆかりの地13か所を、地図と音声でめぐる街歩きツアー。">
-<meta property="og:image" content="https://dosgozi-beep.github.io/maebashi-zukan/og.jpg">
+<title>前橋ゆかりの地散歩｜前橋図鑑</title>
+<meta name="description" content="前橋図鑑の先人24人のゆかりの地13か所を、立体の地図と音声案内でめぐる街歩きツアー。字幕でも楽しめます。">
+<meta property="og:title" content="前橋ゆかりの地散歩｜前橋図鑑">
+<meta property="og:description" content="先人たちのゆかりの地13か所を、立体の地図と音声案内でめぐる街歩きツアー。">
+<meta property="og:image" content="https://dosgozi-beep.github.io/maebashi-zukan/tour/thumb.webp">
+<meta name="theme-color" content="#14302b">
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
-:root{--ink:#14302b;--gold:#c89b3c;--gold2:#e8c97a;--paper:#fbf7ee;--line:#e6dfcf;--teal:#1f7a6d}
+:root{--ink:#14302b;--gold:#c89b3c;--gold2:#e8c97a;--paper:#fbf7ee;--line:#e6dfcf;--teal:#1f7a6d;--sheet:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;color:var(--ink);background:#e9efe9;word-break:keep-all;overflow-wrap:anywhere}
-button{font:inherit;cursor:pointer}
+html,body{margin:0;height:100%;font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;color:var(--ink);background:#efe6d3;word-break:keep-all;overflow-wrap:anywhere;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
 .mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
-#app{position:fixed;inset:0;display:grid;grid-template-columns:1fr 420px}
-#map{position:relative;z-index:1;height:100%}
-#side{position:relative;z-index:2;background:var(--paper);display:flex;flex-direction:column;min-height:0;box-shadow:-10px 0 30px rgba(0,0,0,.08)}
-/* ヘッダー */
-#hd{padding:14px 18px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-#hd a.back{color:var(--ink);text-decoration:none;font-size:13px;opacity:.7;white-space:nowrap}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:1fr 410px}
+#mapwrap{position:relative;min-height:0}
+#map{position:absolute;inset:0}
+#mapwrap::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(40,48,38,.16) 100%),linear-gradient(rgba(244,230,204,.22),transparent 18%)}
+#side{position:relative;z-index:5;background:var(--paper);display:flex;flex-direction:column;min-height:0;box-shadow:-10px 0 30px rgba(0,0,0,.08)}
+/* 上の看板 */
+#plate{position:absolute;z-index:4;left:16px;top:16px;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(251,247,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(20,48,43,.18);max-width:calc(100% - 100px);transition:opacity .4s,transform .4s}
+#plate.hide{opacity:0;transform:translateY(-10px);pointer-events:none}
+#plate .no{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold2);font-weight:800;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px}
+#plate small{display:block;font-size:11px;color:#8a7a55;letter-spacing:.14em;font-weight:700}
+#plate b{display:block;font-size:17px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 地図の道具 */
+.tools{position:absolute;z-index:4;right:14px;top:14px;display:flex;flex-direction:column;gap:8px}
+.tools button{width:44px;height:44px;border-radius:14px;border:0;background:rgba(251,247,238,.94);box-shadow:0 4px 14px rgba(20,48,43,.2);font-size:17px;color:var(--ink);display:grid;place-items:center;font-weight:800}
+.tools button.on{background:var(--ink);color:var(--gold2)}
+.tools button small{font-size:11px;letter-spacing:.02em}
+#gpsmsg{position:absolute;z-index:4;left:50%;top:76px;transform:translateX(-50%);background:rgba(20,48,43,.92);color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;display:none;white-space:nowrap}
+/* 字幕 */
+#cap{position:absolute;z-index:4;left:50%;bottom:calc(28px + var(--sheet));transform:translate(-50%,8px);width:min(760px,calc(100% - 28px));text-align:center;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s}
+#cap.on{opacity:1;transform:translate(-50%,0)}
+#cap span{display:inline;padding:.32em .8em;line-height:2.05;font-size:clamp(16px,2.1vw,21px);color:#fff;background:rgba(14,32,29,.78);-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:8px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.04em;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+/* 歩いている間のボタン */
+#skip{position:absolute;z-index:4;right:14px;bottom:calc(28px + var(--sheet));border:0;border-radius:999px;padding:9px 16px;background:rgba(20,48,43,.88);color:#fff;font-weight:800;font-size:13px;display:none}
+#walkinfo{position:absolute;z-index:4;left:16px;bottom:calc(28px + var(--sheet));border-radius:999px;padding:8px 14px;background:rgba(251,247,238,.94);font-size:13px;font-weight:700;display:none;box-shadow:0 4px 14px rgba(20,48,43,.2)}
+/* マーカー */
+.mk{width:54px;height:76px;cursor:pointer}
+.mk .face{position:absolute;left:3px;top:0;width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 6px 16px rgba(20,48,43,.35);transition:transform .35s}
+.mk .face img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.mk .stem{position:absolute;left:26px;top:47px;width:2px;height:22px;background:linear-gradient(#fff,rgba(255,255,255,.4))}
+.mk .dot{position:absolute;left:21px;top:66px;width:12px;height:8px;border-radius:50%;background:rgba(20,48,43,.35);filter:blur(1px)}
+.mk i{position:absolute;right:-2px;top:-4px;min-width:21px;height:21px;border-radius:11px;background:var(--ink);color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.mk .nm{position:absolute;left:50%;top:76px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;background:rgba(251,247,238,.94);padding:3px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.zoomed .mk .nm,.mk.cur .nm{display:block}
+.mk.cur{z-index:3}
+.mk.cur .face{transform:scale(1.32) translateY(-6px);border-color:var(--gold2);box-shadow:0 0 0 5px rgba(200,155,60,.45),0 10px 26px rgba(20,48,43,.45)}
+.mk.cur .face::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--gold2);animation:pulse 2s ease-out infinite}
+.mk.cur i{background:var(--gold)}
+.mk.cur .nm{top:84px;background:var(--ink);color:#fff}
+.mk.done .face{filter:saturate(.75)}
+@keyframes pulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+.mk.far .face{width:38px;height:38px;left:8px;top:10px}
+.st{position:absolute;background:#d9472f;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:6px 11px;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);white-space:nowrap}
+.me{width:18px;height:18px;border-radius:50%;background:#2f7de1;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,125,225,.25)}
+/* 右（下）のパネル */
+#hd{padding:14px 18px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;position:relative}
 #hd .ttl{flex:1;min-width:0}
 #hd .ttl b{display:block;font-size:18px;white-space:nowrap}
-#hd .ttl small{display:block;font-size:12px;color:#6b7b76}
-/* 進み具合 */
+#hd .ttl small{display:block;font-size:12px;color:#6b7b76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hd a.back{color:var(--ink);text-decoration:none;font-size:13px;opacity:.7;white-space:nowrap}
+#hd .more{display:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;white-space:nowrap}
 #dots{display:flex;gap:4px;padding:10px 18px 0;flex-wrap:wrap}
 #dots button{width:26px;height:26px;border-radius:50%;border:0;background:#e6dfcf;color:#6b7b76;font-size:12px;font-weight:800;padding:0}
 #dots button.done{background:#cfe6df;color:var(--teal)}
 #dots button.cur{background:var(--gold);color:#fff}
-/* カード */
 #card{flex:1;overflow:auto;padding:14px 18px 18px}
-.leg{display:flex;align-items:center;gap:8px;font-size:13px;color:#5d6c67;background:#f1ead9;border-radius:12px;padding:8px 12px;margin-bottom:12px}
+.leg{display:flex;align-items:center;gap:8px;font-size:13px;color:#5d6c67;background:#f1ead9;border-radius:12px;padding:8px 12px;margin-bottom:12px;flex-wrap:wrap}
 .leg b{color:var(--ink)}
 .leg .far{color:#9a5a1f;font-weight:700}
 .sp-no{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.1em}
@@ -50,62 +90,85 @@ button{font:inherit;cursor:pointer}
 .who .bt a{background:#eee6d4;color:var(--ink)}
 .acts{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
 .acts a,.acts button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
-/* 下のボタン */
 #nav{display:flex;gap:8px;padding:12px 18px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
 #nav button{border:0;border-radius:14px;padding:13px 14px;font-weight:800;font-size:15px}
-#prev{background:#efe8d8;color:var(--ink)}
+#prev{background:#efe8d8}
 #next{flex:1;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2a1f05}
-/* 地図の上の道具 */
-.tools{position:absolute;z-index:500;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
-.tools button{width:44px;height:44px;border-radius:12px;border:0;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.2);font-size:18px;color:var(--ink)}
-.tools button.on{background:var(--teal);color:#fff}
-#gpsmsg{position:absolute;z-index:500;left:50%;top:12px;transform:translateX(-50%);background:rgba(20,48,43,.9);color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;display:none;white-space:nowrap}
-/* マーカー */
-.mk{position:relative;width:46px;height:46px}
-.mk img{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35);background:var(--c);object-fit:cover}
-.mk i{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;padding:0 4px}
-.mk.cur img{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,155,60,.45),0 4px 14px rgba(0,0,0,.35)}
-.mk.cur i{background:var(--gold)}
-.mk.done img{filter:saturate(.6)}
-.mk.start{width:auto;height:auto}
-.mk.start span{display:block;background:#d9472f;color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:5px 10px;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);white-space:nowrap}
-.me{width:18px;height:18px;border-radius:50%;background:#2f7de1;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,125,225,.25)}
+#next.ready{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{box-shadow:0 0 0 6px rgba(200,155,60,.35)}}
 /* はじめの画面 */
-#intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,rgba(31,74,66,.92),rgba(10,26,23,.96));color:#fff;padding:20px;transition:opacity .5s}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,rgba(31,74,66,.9),rgba(10,26,23,.96));color:#fff;padding:20px;transition:opacity .7s;overflow:auto}
 #intro.hide{opacity:0;pointer-events:none}
-#intro .in{width:min(520px,100%);text-align:center}
+#intro .in{width:min(540px,100%);text-align:center}
 #intro .logo{width:min(220px,55vw)}
-#intro h1{font-size:clamp(24px,6vw,32px);margin:12px 0 4px;letter-spacing:.08em;white-space:nowrap}
+#intro h1{font-size:clamp(28px,7vw,40px);margin:10px 0 4px;letter-spacing:.14em;white-space:nowrap;font-weight:700}
 #intro .lead{color:#d6ebe5;font-size:14.5px;line-height:1.9;margin:0 0 14px}
 #faces{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0 auto 16px;max-width:440px}
 #faces img{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s}
 #faces img.on{opacity:1;transform:none}
-#intro .stats{display:flex;justify-content:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
-#intro .stats div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;font-size:12px;color:#cfe3dc}
-#intro .stats b{display:block;font-size:18px;color:#fff}
-#intro .go{border:0;border-radius:999px;padding:14px 34px;font-size:17px;font-weight:800;color:#2a1f05;background:linear-gradient(135deg,var(--gold),#f3dc98);box-shadow:0 10px 30px rgba(200,155,60,.45)}
-#intro .note{font-size:12px;color:#a9c7be;margin-top:12px;line-height:1.7}
-.leaflet-container{font-family:inherit}
+#intro .stats{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+#intro .stats div{background:rgba(255,255,255,.1);border-radius:12px;padding:7px 12px;font-size:12px;color:#cfe3dc}
+#intro .stats b{display:block;font-size:17px;color:#fff}
+#intro .modes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#intro .modes button{border:0;border-radius:18px;padding:13px 20px;min-width:220px;text-align:left;display:flex;gap:12px;align-items:center}
+#intro .modes button b{display:block;font-size:16.5px}
+#intro .modes button small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+#intro .modes .ic{font-size:24px}
+#m-voice{color:#2a1f05;background:linear-gradient(135deg,var(--gold),#f3dc98);box-shadow:0 10px 30px rgba(200,155,60,.4)}
+#m-cap{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)!important}
+#intro label{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#cfe3dc;margin-top:14px;cursor:pointer}
+#intro label input{width:18px;height:18px;accent-color:var(--gold)}
+#intro .note{font-size:11.5px;color:#a9c7be;margin-top:12px;line-height:1.7}
+.maplibregl-ctrl-attrib{font-size:10.5px}
+.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:var(--sheet)}
 @media (max-width:820px){
- #app{grid-template-columns:1fr;grid-template-rows:1fr auto}
- #side{max-height:56vh;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.15);margin-top:-18px}
+ #app{grid-template-columns:1fr}
+ #side{position:fixed;left:0;right:0;bottom:0;max-height:62vh;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
  #side.min #card,#side.min #dots{display:none}
- #hd{padding:10px 14px 8px;cursor:pointer}
- #hd::before{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;border-radius:2px;background:#d8cfbb;transform:translateX(-50%)}
+ #hd{padding:12px 14px 8px}
+ #hd::before{content:"";position:absolute;left:50%;top:5px;width:40px;height:4px;border-radius:2px;background:#d8cfbb;transform:translateX(-50%)}
  #hd .ttl b{font-size:16px}
+ #hd .more{display:block}
+ #hd a.back{display:none}
  #card{padding:12px 14px 14px}
  #dots{padding:8px 14px 0}
  #dots button{width:24px;height:24px}
- #nav{padding:10px 14px max(12px,env(safe-area-inset-bottom))}
+ #nav{padding:8px 14px max(10px,env(safe-area-inset-bottom))}
+ #nav button{padding:12px}
  .sp-name{font-size:21px}
+ #plate{left:10px;top:10px;padding:7px 14px 7px 7px;max-width:calc(100% - 80px)}
+ #plate .no{width:34px;height:34px;font-size:15px}
+ #plate b{font-size:15px}
+ .tools{right:10px;top:10px}
+ .tools button{width:40px;height:40px}
+ #cap{bottom:calc(14px + var(--sheet))}
+ #cap span{font-size:15.5px}
+ #skip,#walkinfo{bottom:calc(14px + var(--sheet))}
+ #skip{right:10px}
+ #walkinfo{left:10px}
 }
+@media (prefers-reduced-motion:reduce){.mk.cur .face::after,#next.ready{animation:none}}
 </style>
 </head>
 <body>
 <div id="app">
- <div id="map"><div class="tools"><button id="b-gps" title="現在地">◎</button><button id="b-layer" title="地図／写真">🛰</button><button id="b-all" title="全体を見る">⤢</button></div><div id="gpsmsg"></div></div>
- <aside id="side">
-  <div id="hd"><div class="ttl"><b class="mincho">前橋ゆかりの地さんぽ</b><small id="hd-sub"></small></div><a class="back" href="../">図鑑へ ›</a></div>
+ <div id="mapwrap">
+  <div id="map"></div>
+  <div id="plate" class="hide"><div class="no" id="pl-no">1</div><div><small id="pl-k">ゆかりの地</small><b class="mincho" id="pl-n"></b></div></div>
+  <div class="tools">
+   <button id="b-snd" title="音声のオン・オフ">🔊</button>
+   <button id="b-cc" title="字幕のオン・オフ"><small>字幕</small></button>
+   <button id="b-3d" title="立体／平面" class="on"><small>3D</small></button>
+   <button id="b-all" title="全体を見る">⤢</button>
+   <button id="b-gps" title="現在地">◎</button>
+  </div>
+  <div id="gpsmsg"></div>
+  <div id="walkinfo"></div>
+  <button id="skip">着いたところへ ▸▸</button>
+  <div id="cap" aria-live="polite"><span></span></div>
+ </div>
+ <aside id="side" class="min">
+  <div id="hd"><div class="ttl"><b class="mincho">前橋ゆかりの地散歩</b><small id="hd-sub"></small></div><button class="more" id="more">くわしく ▲</button><a class="back" href="../">図鑑へ ›</a></div>
   <div id="dots"></div>
   <div id="card"></div>
   <div id="nav"><button id="prev">‹ 前へ</button><button id="next">次のゆかりの地へ ›</button></div>
@@ -113,14 +176,20 @@ button{font:inherit;cursor:pointer}
 </div>
 <div id="intro"><div class="in">
  <img class="logo" src="../img/logo-white.svg?v=1" alt="前橋図鑑">
- <h1 class="mincho">ゆかりの地さんぽ</h1>
- <p class="lead">前橋の先人24人のゆかりの地を、<wbr>地図と音声でめぐります。<wbr>現地では、いまいる場所も地図に出ます。</p>
+ <h1 class="mincho">ゆかりの地散歩</h1>
+ <p class="lead">前橋の先人24人のゆかりの地を、<wbr>立体の地図と案内でめぐります。<wbr>現地では、いまいる場所も地図に出ます。</p>
  <div id="faces"></div>
  <div class="stats" id="stats"></div>
- <button class="go" id="go">さんぽをはじめる</button>
- <div class="note">地図：国土地理院（地理院タイル）／道：OpenStreetMap<br>寺社や学校、教会は、外から静かに見学しましょう。</div>
+ <div class="modes">
+  <button id="m-voice"><span class="ic">🔊</span><span><b>音声で案内</b><small>青山龍星の声でガイドします</small></span></button>
+  <button id="m-cap"><span class="ic">💬</span><span><b>字幕で案内</b><small>音を出さずに、文字で読みます</small></span></button>
+ </div>
+ <label><input type="checkbox" id="auto"> 自動で次のゆかりの地へ進む（おうちで見るとき）</label>
+ <div class="note">地図：OpenStreetMap・PLATEAU（国土交通省）・国土地理院最適化ベクトルタイルをもとに作成<br>音声：VOICEVOX:青山龍星／寺社や学校、教会は、外から静かに見学しましょう。</div>
 </div></div>
-<script src="lib/leaflet.js"></script>
-<script src="tour.js?v=1"></script>
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/pmtiles.js"></script>
+<script src="style.js?v=2"></script>
+<script src="tour.js?v=2"></script>
 </body>
 </html>

@@ -1,172 +1,339 @@
-// 前橋ゆかりの地さんぽ（2Dツアー）
+// 前橋ゆかりの地散歩（2Dツアー／MapLibre）
 (async () => {
   const COL = { bu: '#a2412c', ma: '#0f6e67', it: '#b0841c', sh: '#3c58a3' };
   const GN = { bu: '武士と藩', ma: 'まちと国', it: '糸と土', sh: '詩と言葉' };
-  const [T, PEOPLE] = await Promise.all([fetch('tour.json?v=1').then(r => r.json()), fetch('people.json?v=1').then(r => r.json())]);
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const km = m => m >= 1000 ? (m / 1000).toFixed(1) + 'km' : Math.round(m / 10) * 10 + 'm';
+  const tmin = m => { const x = Math.max(1, Math.round(m / 75)); return x >= 60 ? Math.floor(x / 60) + '時間' + (x % 60 ? x % 60 + '分' : '') : x + '分'; };
+  const face = id => '../img/' + id + '.webp';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [T, PEOPLE, NAR] = await Promise.all(['tour.json?v=2', 'people.json?v=1', 'nar.json?v=1'].map(u => fetch(u).then(r => r.json())));
   const P = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
   const S = T.spots, N = S.length;
-  const $ = s => document.querySelector(s);
-  const km = m => m >= 1000 ? (m / 1000).toFixed(1) + 'km' : Math.round(m / 10) * 10 + 'm';
-  const tmin = m => { const x = Math.round(m / 75); return x >= 60 ? Math.floor(x / 60) + '時間' + (x % 60 ? x % 60 + '分' : '') : x + '分'; };
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const face = id => '../img/' + id + '.webp';
+
+  // ===== 距離と向きの計算 =====
+  const R = 6371008.8, rad = Math.PI / 180;
+  const dist = (a, b) => { const x = (b[0] - a[0]) * rad * Math.cos((a[1] + b[1]) / 2 * rad), y = (b[1] - a[1]) * rad; return Math.hypot(x, y) * R; };
+  const bear = (a, b) => { const x = (b[0] - a[0]) * Math.cos((a[1] + b[1]) / 2 * rad), y = b[1] - a[1]; return Math.atan2(x, y) / rad; };
+  const LEGS = T.legs.map(l => {
+    const c = l.pts.map(p => [p[1], p[0]]); const cum = [0];
+    for (let k = 1; k < c.length; k++) cum.push(cum[k - 1] + dist(c[k - 1], c[k]));
+    return { ...l, c, cum, L: cum[cum.length - 1] };
+  });
+  function along(g, d) {
+    d = Math.max(0, Math.min(g.L, d)); let k = 1;
+    while (k < g.cum.length - 1 && g.cum[k] < d) k++;
+    const a = g.c[k - 1], b = g.c[k], s = (d - g.cum[k - 1]) / ((g.cum[k] - g.cum[k - 1]) || 1);
+    return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];
+  }
+  const angDiff = (a, b) => ((a - b + 540) % 360) - 180;
 
   // ===== 地図 =====
-  const map = L.map('map', { zoomControl: false, attributionControl: true, minZoom: 11, maxZoom: 18 });
-  L.control.zoom({ position: 'bottomright' }).addTo(map);
-  const att = '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>｜道：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
-  const pale = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', { maxZoom: 18, maxNativeZoom: 18, attribution: att });
-  const photo = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg', { maxZoom: 18, maxNativeZoom: 18, attribution: att });
-  pale.addTo(map);
-  map.attributionControl.setPrefix('');
-  let isPhoto = false;
-  $('#b-layer').onclick = () => {
-    isPhoto = !isPhoto;
-    map.removeLayer(isPhoto ? pale : photo); (isPhoto ? photo : pale).addTo(map);
-    $('#b-layer').classList.toggle('on', isPhoto);
-  };
-
-  // ルート：全体はうすく、いまの区間はこく
-  const all = [];
-  T.legs.forEach(l => {
-    L.polyline(l.pts, { color: '#fff', weight: 7, opacity: .7 }).addTo(map);
-    all.push(L.polyline(l.pts, { color: '#1f7a6d', weight: 4, opacity: .45, dashArray: '2 8', lineCap: 'round' }).addTo(map));
+  const proto = new pmtiles.Protocol(); maplibregl.addProtocol('pmtiles', proto.tile);
+  const abs = u => new URL(u, location.href).href;
+  const map = new maplibregl.Map({
+    container: 'map', maxPitch: 75, minZoom: 10.5, maxZoom: 19.5,
+    style: MZ_STYLE({ mz: abs('map/mz.pmtiles?v=1'), glyphs: abs('map/glyphs/') + '{fontstack}/{range}.pbf', gsi: !/[?&]nogsi/.test(location.search) }),
+    center: [T.start.lon, T.start.lat], zoom: 13.4, attributionControl: { compact: true },
+    canvasContextAttributes: { antialias: true, preserveDrawingBuffer: /[?&]shot/.test(location.search) }
   });
-  const curGlow = L.polyline([], { color: '#fff', weight: 11, opacity: .9 }).addTo(map);
-  const curLine = L.polyline([], { color: '#c89b3c', weight: 6, opacity: 1, lineCap: 'round' }).addTo(map);
+  window.__map = map;
+  if (innerWidth > 820) map.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showZoom: true }), 'bottom-right');
+  const loaded = new Promise(r => map.on('load', r));
+  map.on('error', e => console.warn('map', e.error && e.error.message));
+  const allC = LEGS.flatMap(g => g.c);
+  const allB = allC.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(allC[0], allC[0]));
+  const coreB = LEGS.slice(0, 10).flatMap(g => g.c).reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(allC[0], allC[0]));
 
-  // 出発点
-  L.marker([T.start.lat, T.start.lon], { icon: L.divIcon({ className: '', html: '<div class="mk start"><span>出発 前橋駅</span></div>', iconSize: [90, 28], iconAnchor: [45, 14] }) }).addTo(map);
+  let flat = false; // 2D（真上から）
+  const PITCH = () => flat ? 0 : 60;
+  map.on('zoom', () => $('#map').classList.toggle('zoomed', map.getZoom() >= 15.3));
 
-  // ゆかりの地のマーカー
+  // ===== マーカー =====
+  // 傾けたとき、地平線より向こうの地点は画面の下に映りこむので隠す
+  const allMarks = [];
+  function hideFar() {
+    const pitch = map.getPitch();
+    if (pitch < 20) { for (const m of allMarks) { const el = m.getElement(); if (el._ok !== true) { el._ok = true; el.style.visibility = ''; } } return; }
+    const cam = map.getCenter(), b = map.getBearing() * rad, dx = Math.sin(b), dy = Math.cos(b);
+    const depth = ll => { const x = (ll.lng - cam.lng) * rad * Math.cos(cam.lat * rad) * R, y = (ll.lat - cam.lat) * rad * R; return x * dx + y * dy; };
+    const c = map.getCanvas(), maxD = depth(map.unproject([c.clientWidth / 2, 8])) + 80, minD = depth(map.unproject([c.clientWidth / 2, c.clientHeight - 2])) - 150;
+    for (const m of allMarks) {
+      const d = depth(m.getLngLat()), ok = d > minD && d < maxD;
+      const el = m.getElement(); if (el._ok !== ok) { el._ok = ok; el.style.visibility = ok ? '' : 'hidden'; }
+    }
+  }
+  map.on('move', hideFar); map.on('resize', hideFar);
   const marks = S.map((s, i) => {
-    const p = P[s.who[0]];
-    const el = L.divIcon({ className: '', iconSize: [46, 46], iconAnchor: [23, 23], html: `<div class="mk" id="mk${i}" style="--c:${COL[p.g]}"><img src="${face(p.id)}" alt=""><i>${i + 1}</i></div>` });
-    const m = L.marker([s.lat, s.lon], { icon: el, title: s.n, riseOnHover: true }).addTo(map);
-    m.on('click', () => go(i));
-    return m;
+    const p = P[s.who[0]], el = document.createElement('div');
+    el.className = 'mk'; el.style.setProperty('--c', COL[p.g]);
+    el.innerHTML = `<div class="dot"></div><div class="stem"></div><div class="face"><img src="${face(p.id)}" alt=""></div><i>${i + 1}</i><div class="nm">${esc(s.n.replace(/（.*?）/, ''))}</div>`;
+    el.onclick = e => { e.stopPropagation(); go(i); };
+    return new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 4] }).setLngLat([s.lon, s.lat]).addTo(map);
   });
-  // 少し遠いゆかりの地
   T.far.forEach(f => {
-    const p = P[f.who[0]];
-    L.marker([f.lat, f.lon], { icon: L.divIcon({ className: '', iconSize: [36, 36], iconAnchor: [18, 18], html: `<div class="mk" style="--c:${COL[p.g]};width:36px;height:36px;opacity:.85"><img src="${face(p.id)}" alt="" style="width:36px;height:36px"></div>` }) })
-      .bindPopup(`<b>${esc(f.n)}</b><br>${f.who.map(w => esc(P[w].name)).join('・')}<br><small>${esc(f.note)}</small>`).addTo(map);
+    const p = P[f.who[0]], el = document.createElement('div');
+    el.className = 'mk far'; el.style.setProperty('--c', COL[p.g]);
+    el.innerHTML = `<div class="dot"></div><div class="stem"></div><div class="face"><img src="${face(p.id)}" alt=""></div>`;
+    allMarks.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([f.lon, f.lat])
+      .setPopup(new maplibregl.Popup({ offset: 60, closeButton: false }).setHTML(`<b>${esc(f.n)}</b><br>${f.who.map(w => esc(P[w].name)).join('・')}<br><small>${esc(f.note)}</small>`)).addTo(map));
   });
+  const stEl = document.createElement('div'); stEl.className = 'st'; stEl.textContent = '出発 前橋駅';
+  allMarks.push(...marks, new maplibregl.Marker({ element: stEl }).setLngLat([T.start.lon, T.start.lat]).addTo(map));
 
-  const allBounds = L.latLngBounds(T.legs.flatMap(l => l.pts));
-  const fitAll = () => map.fitBounds(allBounds, { padding: [30, 30] });
-  $('#b-all').onclick = fitAll;
+  await loaded; hideFar();
+  const fc = f => ({ type: 'FeatureCollection', features: f });
+  const line = c => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c } });
+  map.getSource('route-all').setData(fc(LEGS.map(g => line(g.c))));
+  map.addSource('halo', { type: 'geojson', data: fc([]) });
+  const mpx = r => ['interpolate', ['exponential', 2], ['zoom'], 12, r * 4096 / 63000, 20, r * 1048576 / 63000];
+  map.addLayer({ id: 'halo-fill', type: 'circle', source: 'halo', paint: { 'circle-radius': mpx(70), 'circle-color': '#e8c97a', 'circle-opacity': .28, 'circle-blur': .5, 'circle-pitch-alignment': 'map' } }, 'bld');
+  map.addLayer({ id: 'halo-ring', type: 'circle', source: 'halo', paint: { 'circle-radius': mpx(70), 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#c89b3c', 'circle-stroke-width': 2.5, 'circle-stroke-opacity': .8, 'circle-pitch-alignment': 'map' } }, 'bld');
+  const setHalo = i => map.getSource('halo').setData(fc(i >= 0 && i < N ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [S[i].lon, S[i].lat] } }] : []));
+  map.addSource('walker', { type: 'geojson', data: fc([]) });
+  map.addLayer({ id: 'walker-glow', type: 'circle', source: 'walker', paint: { 'circle-radius': 18, 'circle-color': '#ffe9a8', 'circle-opacity': .55, 'circle-blur': .9, 'circle-pitch-alignment': 'map' } });
+  map.addLayer({ id: 'walker', type: 'circle', source: 'walker', paint: { 'circle-radius': 6.5, 'circle-color': '#c89b3c', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3, 'circle-pitch-alignment': 'map' } });
+  const setWalker = p => map.getSource('walker').setData(fc(p ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: p } }] : []));
+  function setProgress(p) {
+    const g = c => p <= 0 ? ['step', ['line-progress'], 'rgba(0,0,0,0)', 0, 'rgba(0,0,0,0)'] : p >= 1 ? ['interpolate', ['linear'], ['line-progress'], 0, c, 1, c] : ['step', ['line-progress'], c, p, 'rgba(0,0,0,0)'];
+    map.setPaintProperty('route', 'line-gradient', g('#c89b3c'));
+    map.setPaintProperty('route-glow', 'line-gradient', g('#ffe9a8'));
+  }
+  function setRoute(gs) { map.getSource('route').setData(fc(gs.map(g => line(g.c)))); }
 
-  // ===== カード =====
-  let cur = -1, audio = null, playing = null;
-  const visited = new Set(JSON.parse(localStorage.getItem('mz-tour-v') || '[]'));
-  const saveV = () => { try { localStorage.setItem('mz-tour-v', JSON.stringify([...visited])); } catch (e) { } };
+  // ===== スマホ：下のパネルの高さ =====
+  const side = $('#side'), small = () => innerWidth <= 820;
+  function layout() {
+    const h = small() ? side.getBoundingClientRect().height : 0;
+    $('#mapwrap').style.setProperty('--sheet', h + 'px');
+    map.setPadding({ top: small() ? 50 : 60, bottom: h + (small() ? 20 : 40), left: 20, right: small() ? 50 : 70 });
+  }
+  new ResizeObserver(layout).observe(side); addEventListener('resize', layout); layout();
+  $('#more').onclick = () => { side.classList.toggle('min'); $('#more').textContent = side.classList.contains('min') ? 'くわしく ▲' : 'とじる ▼'; };
 
-  $('#dots').innerHTML = S.map((s, i) => `<button data-i="${i}" title="${esc(s.n)}">${i + 1}</button>`).join('');
-  $('#dots').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+  // ===== 案内（音声・字幕） =====
+  let mode = 'voice', cc = false, narKey = null, narT0 = 0, narOff = 0, narEnd = null, narRaf = 0;
+  const player = new Audio(); player.preload = 'auto';
+  const cap = $('#cap'), capS = cap.querySelector('span');
+  const narTime = () => mode === 'voice' ? player.currentTime : narOff + (performance.now() - narT0) / 1000;
+  function showCap(t) {
+    if (!cc || !t) { cap.classList.remove('on'); return; }
+    if (capS.textContent !== t) capS.textContent = t;
+    cap.classList.add('on');
+  }
+  function narTick() {
+    if (!narKey) return;
+    const n = NAR[narKey], t = narTime(), ln = n.lines.find(l => t >= l.s - .05 && t < l.e + .5);
+    showCap(ln && ln.t);
+    if (mode === 'cap' && t > n.dur + .8) return narDone();
+    narRaf = requestAnimationFrame(narTick);
+  }
+  function narDone() { const f = narEnd; stopNar(); f && f(); }
+  function stopNar() { cancelAnimationFrame(narRaf); narKey = null; narEnd = null; player.pause(); showCap(null); }
+  function playNar(key, onEnd) {
+    stopNar(); if (!NAR[key]) { onEnd && onEnd(); return; }
+    narKey = key; narEnd = onEnd;
+    if (mode === 'voice') { player.src = NAR[key].src; player.currentTime = 0; player.play().catch(() => switchMode('cap')); }
+    else { narOff = 0; narT0 = performance.now(); }
+    narTick();
+  }
+  player.onended = () => { if (narKey && mode === 'voice') narDone(); };
+  function switchMode(m) {
+    if (m === mode) return;
+    const t = narKey ? narTime() : 0; mode = m;
+    if (narKey) {
+      if (m === 'voice') { player.src = NAR[narKey].src; player.currentTime = t; player.play().catch(() => { }); }
+      else { player.pause(); narOff = t; narT0 = performance.now(); }
+    }
+    if (m === 'cap') cc = true;
+    paintTools();
+  }
+  function paintTools() {
+    $('#b-snd').textContent = mode === 'voice' ? '🔊' : '🔇'; $('#b-snd').classList.toggle('on', mode === 'voice');
+    $('#b-cc').classList.toggle('on', cc); $('#b-3d').classList.toggle('on', !flat);
+  }
+  $('#b-snd').onclick = () => switchMode(mode === 'voice' ? 'cap' : 'voice');
+  $('#b-cc').onclick = () => { cc = !cc; paintTools(); if (!cc) showCap(null); };
+  $('#b-3d').onclick = () => { flat = !flat; paintTools(); map.easeTo({ pitch: PITCH(), bearing: flat ? 0 : map.getBearing(), duration: 900 }); };
 
-  function stopAudio() { if (audio) { audio.pause(); audio = null; } if (playing) { playing.textContent = '▶ 声で聞く'; playing = null; } }
-  function play(btn, id) {
-    if (playing === btn) { stopAudio(); return; }
-    stopAudio();
-    audio = new Audio('../audio/p_' + id + '.mp3?v=2'); audio.play().catch(() => { });
-    playing = btn; btn.textContent = '■ とめる';
-    audio.onended = () => stopAudio();
+  // ===== 人物の声（図鑑の音声） =====
+  let pAudio = null, pBtn = null;
+  function stopP() { if (pAudio) { pAudio.pause(); pAudio = null; } if (pBtn) { pBtn.textContent = '▶ 声で聞く'; pBtn = null; } }
+  function playP(btn, id) {
+    if (pBtn === btn) { stopP(); return; }
+    stopP(); stopNar(); pAudio = new Audio('../audio/p_' + id + '.mp3?v=2'); pAudio.play().catch(() => { });
+    pBtn = btn; btn.textContent = '■ とめる'; pAudio.onended = stopP;
   }
 
+  // ===== カード =====
+  let cur = -1;
+  const visited = new Set((() => { try { return JSON.parse(localStorage.getItem('mz-tour-v') || '[]'); } catch (e) { return []; } })());
+  const saveV = () => { try { localStorage.setItem('mz-tour-v', JSON.stringify([...visited])); } catch (e) { } };
+  $('#dots').innerHTML = S.map((s, i) => `<button data-i="${i}" title="${esc(s.n)}">${i + 1}</button>`).join('');
+  $('#dots').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+  const pad = i => String(i + 1).padStart(2, '0');
   function render(i) {
-    const s = S[i], leg = T.legs[i];
-    const from = i === 0 ? '前橋駅（出発）' : S[i - 1].n;
-    const longLeg = leg.m > 2000;
+    const s = S[i], leg = LEGS[i], from = i === 0 ? '前橋駅（出発）' : S[i - 1].n;
     const who = s.who.map(id => {
-      const p = P[id], c = COL[p.g];
-      return `<div class="who" style="--c:${c}"><img src="${face(id)}" alt="${esc(p.name)}" loading="lazy">
-      <div><small>${GN[p.g]}｜${esc(p.yr)}</small><h3 class="mincho">${esc(p.name)}</h3><em>${esc(p.catch.replace('|', ''))}</em>
-      <p>${esc(p.body)}</p>
-      <div class="bt"><button data-a="${id}">▶ 声で聞く</button><a href="../#${id}">図鑑で見る</a></div></div></div>`;
+      const p = P[id];
+      return `<div class="who" style="--c:${COL[p.g]}"><img src="${face(id)}" alt="${esc(p.name)}" loading="lazy">
+      <div><small>${GN[p.g]}｜${esc(p.yr)}</small><h3 class="mincho">${esc(p.name)}</h3><em>${esc(p.catch.replace(/\|/g, ''))}</em>
+      <p>${esc(p.body)}</p><div class="bt"><button data-a="${id}">▶ 声で聞く</button><a href="../#${id}">図鑑で見る</a></div></div></div>`;
     }).join('');
     $('#card').innerHTML = `
-      <div class="leg">🚶 ${esc(from)} から <b>${km(leg.m)}</b>・徒歩 <b>${tmin(leg.m)}</b>${longLeg ? '　<span class="far">バス・車がおすすめ</span>' : ''}</div>
+      <div class="leg">🚶 ${esc(from)} から <b>${km(leg.m)}</b>・徒歩 <b>${tmin(leg.m)}</b>${leg.m > 2000 ? '<span class="far">バス・車がおすすめ</span>' : ''}</div>
       <div class="sp-no">ゆかりの地 ${i + 1} / ${N}</div>
       <h2 class="sp-name mincho">${esc(s.n)}</h2>
       <div class="sp-addr">📍 ${esc(s.addr)}</div>
       <p class="sp-t">${esc(s.t)}</p>
-      <div class="acts"><a href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=walking" target="_blank" rel="noopener">Googleマップで道案内</a>${visited.has(i) ? '<button disabled>✓ 行きました</button>' : `<button data-v="${i}">ここに来た！</button>`}</div>
-      ${who}
-      ${i === N - 1 ? endCard() : ''}`;
+      <div class="acts"><button data-r="1">↻ 案内をもう一度</button><a href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=walking" target="_blank" rel="noopener">Googleマップで道案内</a>${visited.has(i) ? '<button disabled>✓ 行きました</button>' : `<button data-v="1">ここに来た！</button>`}</div>
+      ${who}${i === N - 1 ? endCard() : ''}`;
     $('#card').scrollTop = 0;
-    $('#card').querySelectorAll('[data-a]').forEach(b => b.onclick = () => play(b, b.dataset.a));
+    $('#card').querySelectorAll('[data-a]').forEach(b => b.onclick = () => playP(b, b.dataset.a));
+    $('#card').querySelector('[data-r]').onclick = () => { stopP(); playNar('s' + pad(i), narDoneSpot); };
     const v = $('#card').querySelector('[data-v]');
     if (v) v.onclick = () => { visited.add(i); saveV(); render(i); paint(); };
     $('#hd-sub').textContent = `${i + 1}/${N}　${s.n}`;
     $('#prev').disabled = i === 0; $('#prev').style.opacity = i === 0 ? .4 : 1;
-    $('#next').textContent = i === N - 1 ? 'はじめから見る ↺' : '次のゆかりの地へ ›';
+    $('#next').textContent = i === N - 1 ? 'おわりのあいさつ ›' : '次のゆかりの地へ ›';
   }
   function endCard() {
     return `<div style="margin-top:14px;padding:14px;border-radius:14px;background:#f1ead9;font-size:13.5px;line-height:1.8">
-      <b class="mincho" style="font-size:16px">おつかれさまでした！</b><br>
-      行ったゆかりの地：<b>${visited.size}</b> / ${N}<br>
+      <b class="mincho" style="font-size:16px">おつかれさまでした！</b><br>行ったゆかりの地：<b>${visited.size}</b> / ${N}<br>
       もっと足をのばすなら：${T.far.map(f => `<b>${esc(f.n)}</b>（${f.who.map(w => esc(P[w].name)).join('・')}）`).join('、')}</div>`;
   }
   function paint() {
-    S.forEach((_, j) => {
-      const el = document.getElementById('mk' + j); if (!el) return;
-      el.classList.toggle('cur', j === cur); el.classList.toggle('done', visited.has(j) && j !== cur);
-      marks[j].setZIndexOffset(j === cur ? 1000 : 0);
-    });
+    marks.forEach((m, j) => { const el = m.getElement(); el.classList.toggle('cur', j === cur); el.classList.toggle('done', visited.has(j) && j !== cur); });
     $('#dots').querySelectorAll('button').forEach((b, j) => { b.className = j === cur ? 'cur' : visited.has(j) ? 'done' : ''; });
   }
-  function go(i) {
-    stopAudio(); cur = i;
-    const leg = T.legs[i];
-    curLine.setLatLngs(leg.pts); curGlow.setLatLngs(leg.pts);
-    render(i); paint();
-    map.invalidateSize();
-    const b = L.latLngBounds(leg.pts);
-    const small = innerWidth <= 820;
-    map.flyToBounds(b, { paddingTopLeft: [40, 40], paddingBottomRight: [40, small ? 40 : 40], maxZoom: 17, duration: .8 });
-    try { history.replaceState(null, '', '#' + S[i].id); } catch (e) { }
-  }
-  $('#prev').onclick = () => cur > 0 && go(cur - 1);
-  $('#next').onclick = () => go(cur >= N - 1 ? 0 : cur + 1);
+  function plate(no, k, n) { $('#pl-no').textContent = no; $('#pl-k').textContent = k; $('#pl-n').textContent = n; $('#plate').classList.remove('hide'); }
 
-  // スマホ：見出しを押すとカードをたたむ
-  $('#hd').addEventListener('click', e => {
-    if (innerWidth > 820 || e.target.closest('a')) return;
-    $('#side').classList.toggle('min'); setTimeout(() => map.invalidateSize(), 250);
-  });
+  // ===== カメラ演出 =====
+  let anim = 0, orbiting = false, token = 0, gps = null;
+  const stopAnim = () => { cancelAnimationFrame(anim); anim = 0; orbiting = false; };
+  ['dragstart', 'wheel', 'touchstart', 'pitchstart'].forEach(ev => map.on(ev, e => { if (e.originalEvent) orbiting = false; }));
+  function orbit() {
+    if (reduced || flat) return;
+    orbiting = true; let last = performance.now();
+    const step = t => {
+      if (!orbiting) return;
+      const dt = Math.min(.05, (t - last) / 1000); last = t;
+      if (!map.isMoving()) map.setBearing(map.getBearing() + 2.4 * dt);
+      anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
+  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const walkZoom = m => m < 400 ? 17.1 : m < 900 ? 16.5 : m < 1500 ? 16 : m < 3000 ? 15.2 : 14.1;
+
+  function go(i, opt = {}) {
+    if (i < 0 || i >= N) return;
+    const my = ++token; stopAnim(); stopNar(); stopP();
+    cur = i; render(i); paint(); setHalo(i); $('#next').classList.remove('ready');
+    try { history.replaceState(null, '', '#' + S[i].id); } catch (e) { }
+    const g = LEGS[i]; setRoute([g]); setProgress(0);
+    if (opt.instant || reduced || gps) {
+      setProgress(1); setWalker(null);
+      const b = g.c.reduce((bb, p) => bb.extend(p), new maplibregl.LngLatBounds(g.c[0], g.c[0]));
+      map.fitBounds(b, { pitch: flat ? 0 : 45, maxZoom: 17, duration: reduced ? 0 : 1200 });
+      return arrive(i, my, true);
+    }
+    plate(i + 1, '向かっています', S[i].n);
+    $('#walkinfo').textContent = `🚶 ${km(g.m)}・徒歩${tmin(g.m)}`; $('#walkinfo').style.display = 'block'; $('#skip').style.display = 'block';
+    const Z = walkZoom(g.L), D = Math.min(11, Math.max(4.5, 2.5 + g.L / 230)) * 1000;
+    const b0 = flat ? 0 : bear(g.c[0], along(g, Math.min(g.L, 160)));
+    let bS = b0, t0 = 0, started = false;
+    $('#skip').onclick = () => { if (my === token) { stopAnim(); arrive(i, my); } };
+    const startWalk = () => {
+      if (my !== token || started) return; started = true;
+      const step = now => {
+        if (my !== token) return;
+        if (!t0) t0 = now;
+        const u = Math.min(1, (now - t0) / D), p = ease(u), d = p * g.L;
+        const head = along(g, d), look = along(g, d + Math.min(260, g.L * .25));
+        setProgress(p); setWalker(head);
+        if (!flat && dist(head, look) > 5) bS += angDiff(bear(head, look), bS) * .035;
+        map.jumpTo({ center: along(g, d + Math.min(90, g.L * .08)), bearing: flat ? 0 : bS, pitch: PITCH(), zoom: Z });
+        if (u < 1) anim = requestAnimationFrame(step); else arrive(i, my);
+      };
+      anim = requestAnimationFrame(step);
+    };
+    map.easeTo({ center: g.c[0], zoom: Z, pitch: PITCH(), bearing: b0, duration: 1600, essential: true });
+    map.once('moveend', () => setTimeout(startWalk, 250));
+    setTimeout(startWalk, 2600);
+  }
+  function arrive(i, my, quiet) {
+    if (my !== token) return;
+    stopAnim(); setProgress(1); setWalker(null);
+    $('#skip').style.display = 'none'; $('#walkinfo').style.display = 'none';
+    plate(i + 1, `ゆかりの地 ${i + 1} / ${N}`, S[i].n);
+    let begun = false;
+    const startNar = () => { if (my !== token || begun) return; begun = true; if (!quiet && !gps) orbit(); playNar('s' + pad(i), narDoneSpot); };
+    if (quiet) return startNar();
+    map.easeTo({ center: [S[i].lon, S[i].lat], zoom: flat ? 17.2 : 17.4, pitch: flat ? 0 : 62, bearing: flat ? 0 : map.getBearing() + 25, duration: 2200, essential: true });
+    map.once('moveend', startNar); setTimeout(startNar, 2600);
+  }
+  function narDoneSpot() {
+    $('#next').classList.add('ready');
+    if ($('#auto').checked) setTimeout(() => { if (!narKey && $('#next').classList.contains('ready')) $('#next').click(); }, 1800);
+  }
+  function finale() {
+    const my = ++token; stopAnim(); stopNar(); cur = N; paint(); setHalo(-1);
+    plate('終', 'おつかれさまでした', 'ゆかりの地散歩'); $('#next').classList.remove('ready');
+    setRoute(LEGS); setProgress(1);
+    map.fitBounds(allB, { pitch: flat ? 0 : 40, bearing: flat ? 0 : -15, duration: 3000, essential: true });
+    let begun = false; const f = () => { if (my !== token || begun) return; begun = true; orbit(); playNar('end'); };
+    map.once('moveend', f); setTimeout(f, 3400);
+  }
+  $('#prev').onclick = () => go(Math.max(0, cur - 1));
+  $('#next').onclick = () => cur >= N - 1 ? finale() : go(cur + 1);
+  $('#b-all').onclick = () => { stopAnim(); map.fitBounds(cur >= 0 && cur < 10 ? coreB : allB, { pitch: 0, bearing: 0, duration: 1400 }); };
 
   // ===== 現在地 =====
-  let watch = null, me = null, acc = null, notified = new Set();
+  let me = null;
   const msg = (t, ms = 4000) => { const m = $('#gpsmsg'); m.textContent = t; m.style.display = 'block'; clearTimeout(msg.t); if (ms) msg.t = setTimeout(() => m.style.display = 'none', ms); };
+  const notified = new Set();
   $('#b-gps').onclick = () => {
-    if (watch !== null) { navigator.geolocation.clearWatch(watch); watch = null; $('#b-gps').classList.remove('on'); if (me) { map.removeLayer(me); map.removeLayer(acc); me = null; } msg('現在地の表示をやめました', 2000); return; }
+    if (gps !== null) { navigator.geolocation.clearWatch(gps); gps = null; $('#b-gps').classList.remove('on'); if (me) { me.remove(); me = null; } msg('現在地の表示をやめました', 2000); return; }
     if (!navigator.geolocation) { msg('この端末では現在地が使えません'); return; }
-    $('#b-gps').classList.add('on'); msg('現在地をさがしています…', 0);
+    $('#b-gps').classList.add('on'); msg('現在地をさがしています…', 0); stopAnim();
     let first = true;
-    watch = navigator.geolocation.watchPosition(pos => {
-      const ll = [pos.coords.latitude, pos.coords.longitude];
-      if (!me) { acc = L.circle(ll, { radius: pos.coords.accuracy, color: '#2f7de1', weight: 1, fillOpacity: .1 }).addTo(map); me = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), zIndexOffset: 2000 }).addTo(map); }
-      else { me.setLatLng(ll); acc.setLatLng(ll).setRadius(pos.coords.accuracy); }
-      if (first) { first = false; if (allBounds.pad(.3).contains(ll)) map.setView(ll, 17); else msg('いまは前橋の外にいるようです'); }
-      const t = cur >= 0 ? cur : 0, d = map.distance(ll, [S[t].lat, S[t].lon]);
+    gps = navigator.geolocation.watchPosition(pos => {
+      const ll = [pos.coords.longitude, pos.coords.latitude];
+      if (!me) { const el = document.createElement('div'); el.className = 'me'; me = new maplibregl.Marker({ element: el }).setLngLat(ll).addTo(map); } else me.setLngLat(ll);
+      if (first) { first = false; if (dist(ll, [T.start.lon, T.start.lat]) < 12000) map.easeTo({ center: ll, zoom: 17, pitch: flat ? 0 : 45, duration: 1200 }); else msg('いまは前橋の外にいるようです'); }
+      const t = Math.max(0, Math.min(N - 1, cur)), d = dist(ll, [S[t].lon, S[t].lat]);
       if (d < 40 && !notified.has(t)) {
-        notified.add(t); visited.add(t); saveV(); if (cur !== t) go(t); else { render(t); paint(); }
-        msg(`「${S[t].n}」に着きました！`, 6000);
+        notified.add(t); visited.add(t); saveV(); paint(); msg(`「${S[t].n}」に着きました！`, 6000);
         if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+        if (cur !== t) go(t); else playNar('s' + pad(t), narDoneSpot);
       } else if (!first) msg(`${S[t].n}まで あと${km(d)}`, 0);
-    }, err => { msg(err.code === 1 ? '位置情報の許可が必要です（ブラウザの設定から）' : '現在地がわかりませんでした'); $('#b-gps').classList.remove('on'); watch = null; },
+    }, err => { msg(err.code === 1 ? '位置情報の許可が必要です（ブラウザの設定から）' : '現在地がわかりませんでした'); $('#b-gps').classList.remove('on'); gps = null; },
       { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
   };
 
   // ===== はじめの画面 =====
   const ids = [...new Set(S.flatMap(s => s.who).concat(T.far.flatMap(f => f.who)))];
   $('#faces').innerHTML = ids.map(id => `<img src="${face(id)}" alt="" style="background:${COL[P[id].g]}">`).join('');
-  [...$('#faces').children].forEach((im, k) => setTimeout(() => im.classList.add('on'), 200 + k * 90));
+  [...$('#faces').children].forEach((im, k) => setTimeout(() => im.classList.add('on'), 200 + k * 80));
   const core = T.legs.slice(0, 10).reduce((a, l) => a + l.m, 0);
-  $('#stats').innerHTML = `<div><b>${N}か所</b>ゆかりの地</div><div><b>${ids.length}人</b>の先人</div><div><b>${km(core)}</b>まちなか（1〜10）</div><div><b>${km(T.total_m)}</b>ぜんぶ</div>`;
-  fitAll();
-  const startI = Math.max(0, S.findIndex(s => '#' + s.id === location.hash));
-  $('#go').onclick = () => { $('#intro').classList.add('hide'); setTimeout(() => $('#intro').remove(), 600); go(startI); };
-  if (location.hash && S.some(s => '#' + s.id === location.hash)) $('#go').click();
+  $('#stats').innerHTML = `<div><b>${N}か所</b>ゆかりの地</div><div><b>${ids.length}人</b>の先人</div><div><b>${km(core)}</b>まちなか</div><div><b>${km(T.total_m)}</b>ぜんぶ</div>`;
+  setRoute(LEGS); setProgress(1);
+  map.jumpTo({ center: coreB.getCenter(), zoom: 14.2, pitch: 50, bearing: -20 });
+  let introSpin = !reduced; (function spin() { if (!introSpin) return; map.setBearing(map.getBearing() + .05); requestAnimationFrame(spin); })();
+  const startI = S.findIndex(s => '#' + s.id === location.hash);
+  function start(m) {
+    mode = m; cc = m === 'cap'; paintTools(); introSpin = false;
+    $('#intro').classList.add('hide'); setTimeout(() => $('#intro').remove(), 800);
+    if (startI >= 0) return go(startI);
+    const my = ++token;
+    plate('序', 'はじまり', '前橋駅から');
+    map.flyTo({ center: [T.start.lon, T.start.lat], zoom: 16.3, pitch: 58, bearing: -28, duration: reduced ? 0 : 11000, curve: 1.1, essential: true });
+    playNar('intro', () => { if (my === token) go(0); });
+  }
+  $('#m-voice').onclick = () => start('voice');
+  $('#m-cap').onclick = () => start('cap');
+  paintTools();
+  window.__tour = { go, finale, map, LEGS, get cur() { return cur; }, playNar, NAR, setFlat: v => { flat = v; paintTools(); } };
 })();

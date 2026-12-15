@@ -1,0 +1,4 @@
+maplibre-gl.js — BSD-3-Clause (MapLibre contributors), see maplibre-LICENSE.txt
+pmtiles.js — BSD-3-Clause (Protomaps LLC)
+map/glyphs/NotoSerifJP-SemiBold — Noto Serif JP, SIL Open Font License 1.1 (glyph PBFs from gsi-cyberjapan/optimal_bvmap)
+map/mz.pmtiles — © OpenStreetMap contributors (ODbL); building heights: PLATEAU (MLIT, CC BY 4.0); 国土地理院
