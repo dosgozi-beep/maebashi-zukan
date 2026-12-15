@@ -22,6 +22,6 @@ for g, items in groups.items():
         if k < len(items) - 1: files.append('gap.wav'); tt += GAP
     open('list.txt', 'w').write(''.join(f"file '{f}'\n" for f in files))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'list.txt', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '1', '-b:a', '64k', f'/home/claude/mz-repo/tour/audio/{g}.mp3'], check=True)
-    out[g] = {'src': f'audio/{g}.mp3', 'dur': round(tt, 2), 'lines': lines}
+    out[g] = {'src': f'audio/{g}.mp3?v=3', 'dur': round(tt, 2), 'lines': lines}
     print(g, round(tt, 1), 's', len(lines))
 json.dump(out, open('/home/claude/mz-repo/tour/nar.json', 'w'), ensure_ascii=False, separators=(',', ':'))

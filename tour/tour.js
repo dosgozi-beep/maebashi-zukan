@@ -14,7 +14,7 @@
   const KANJI = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三'];
   const [T, PEOPLE, NAR] = await Promise.all([
     fetch('tour.json?v=2').then(r => r.json()), fetch('people.json?v=1').then(r => r.json()),
-    fetch('nar.json?v=2').then(r => r.json())]);
+    fetch('nar.json?v=3').then(r => r.json())]);
   const P = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
   const S = T.spots, N = S.length;
 
