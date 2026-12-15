@@ -401,6 +401,28 @@ function ribbon(B, q, w, y, dz0 = 0) {
     if (i) { const k = base + i * 2; B.I.push(k - 2, k - 1, k, k - 1, k + 1, k); }
   }
 }
+// 一段高い歩道（縁石つき）。交差点の近くでは切って横断歩道につなぐ
+function sidewalk(B, q, w, side) {
+  const in0 = w / 2, out0 = w / 2 + 2.8, top = 0.17;
+  let run = [];
+  const flush = () => {
+    if (run.length < 2) { run = []; return; }
+    const base = B.P.length / 3;
+    for (let i = 0; i < run.length; i++) {
+      const c = run[i], a = run[Math.max(0, i - 1)], b = run[Math.min(run.length - 1, i + 1)];
+      let dx = b.x - a.x, dz = b.z - a.z; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+      const nx = dz * side, nz = -dx * side;
+      const ix = c.x + nx * in0, iz = c.z + nz * in0, ox = c.x + nx * out0, oz = c.z + nz * out0, hi = Hg(ix, iz), ho = Hg(ox, oz);
+      // 上面（内→外）と縁石の立ち上がり（下→上）
+      B.P.push(ix, hi + top, iz, ox, ho + top, oz, ix, hi + 0.02, iz, ix, hi + top, iz);
+      B.U.push(0, 0, 1, 0, -1, 0, -1, 0); B.A.push(0, 0, 0, 0, 0, 0, 0, 0);
+      if (i) { const k = base + i * 4, p = k - 4; B.I.push(p, p + 1, k, p + 1, k + 1, k, p + 2, p + 3, k + 2, p + 3, k + 3, k + 2); }
+    }
+    run = [];
+  };
+  for (const c of q) { if (c.jd > w * 0.5 + 6) run.push(c); else flush(); }
+  flush();
+}
 const blockKey = (x, z) => Math.floor((x - EX0) / 500) * 100 + Math.floor((z - EZ0) / 500);
 function buildBlocks(map, mat, order, opts = {}) {
   for (const B of map.values()) {
@@ -428,15 +450,15 @@ const newB = () => ({ P: [], U: [], A: [], I: [] });
       float zebra=(1.-step(wv*.55+1.,jd))*step(wv*.55-2.5,jd)*step(.5,fract(u*wv/.9))*step(7.4,wv)*step(.06,u)*step(u,.94);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.85,.8),clamp((cl+el)*ok+zebra,0.,1.)*.9);`);
   };
-  const walkMat = new THREE.MeshLambertMaterial({ map: paver, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  walkMat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;').replace('#include <map_fragment>', 'diffuseColor*=texture2D(map,vWp.xz/2.4);'); };
+  const walkMat = new THREE.MeshLambertMaterial({ map: paver, side: THREE.DoubleSide });
+  walkMat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;varying vec2 vSw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;vSw=uv;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;varying vec2 vSw;').replace('#include <map_fragment>', 'diffuseColor*=texture2D(map,vWp.xz/2.4);float curb=step(vSw.x,.07);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.77,.74),curb);diffuseColor.rgb*=1.-.35*step(vSw.x,-.5);'); };
   const RB = new Map(), SB = new Map();
   for (const r of roadsD) {
     const bk = blockKey(r.q[0].x, r.q[0].z);
     if (!RB.has(bk)) { RB.set(bk, newB()); SB.set(bk, newB()); }
     ribbon(RB.get(bk), r.q, r.w, 0.07);
-    if (r.w >= 7.4) ribbon(SB.get(bk), r.q, r.w + 5.2, 0.05);
+    if (r.w >= 7.4) { sidewalk(SB.get(bk), r.q, r.w, 1); sidewalk(SB.get(bk), r.q, r.w, -1); }
   }
   buildBlocks(RB, roadMat, 1); buildBlocks(SB, walkMat, 0);
   // 川（広瀬川など）
@@ -485,7 +507,7 @@ const crownCluster = (() => { const parts = [[0, 0, 0, 1], [0.55, -0.25, 0.3, 0.
         } else prev = null;
       }
       if (r.w >= 9.5 && i % 3 === 0 && q[i].jd > 9) for (const sd of [-1, 1]) {
-        const off = r.w / 2 + 1.5, x = q[i].x + dz * off * sd, z = q[i].z - dx * off * sd;
+        const off = r.w / 2 + 2.35, x = q[i].x + dz * off * sd, z = q[i].z - dx * off * sd;
         if (sideOK(x, z, 1.2)) { get(blockKey(x, z)).trees.push([x, Hg(x, z), z, 0.9 + hash(i, sd + 5) * 0.4]); addPost(x, z, 0.25); }
       }
     }
@@ -495,7 +517,7 @@ const crownCluster = (() => { const parts = [[0, 0, 0, 1], [0.55, -0.25, 0.3, 0.
   for (const r of roadsD) if (r.w >= 9.5) for (let i = 0; i < r.q.length; i++) if (r.q[i].j) {
     const k = jk(r.q[i].x, r.q[i].z); if (sigDone.has(k)) continue; sigDone.add(k);
     const a = r.q[Math.max(0, i - 1)], b = r.q[Math.min(r.q.length - 1, i + 1)]; let dx = b.x - a.x, dz = b.z - a.z; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
-    for (const [s1, s2] of [[1, 1], [-1, -1]]) { const off = r.w / 2 + 1.2, x = r.q[i].x + dz * off * s1 + dx * (r.w / 2 + 2) * s2, z = r.q[i].z - dx * off * s1 + dz * (r.w / 2 + 2) * s2;
+    for (const [s1, s2] of [[1, 1], [-1, -1]]) { const off = r.w / 2 + 2.45, x = r.q[i].x + dz * off * s1 + dx * (r.w / 2 + 2) * s2, z = r.q[i].z - dx * off * s1 + dz * (r.w / 2 + 2) * s2;
       if (sideOK(x, z, 0.4)) { get(blockKey(x, z)).sig.push([x, Hg(x, z), z, Math.atan2(dx, dz) + (s2 > 0 ? Math.PI : 0)]); addPost(x, z, 0.2); } }
   }
   // 広瀬川の柳（詩の道）
@@ -643,31 +665,65 @@ const NP = [];
 function nid(x, z) { const k = nkey(x, z); let i = nodes.get(k); if (i === undefined) { i = NP.length; NP.push([x, z]); adj.push([]); nodes.set(k, i); } return i; }
 for (const r of osm.roads) {
   if (['motorway', 'motorway_link', 'trunk_link'].includes(r.k)) continue;
-  let prev = -1;
-  for (const [x, z] of r.p) { const i = nid(x, z); if (prev >= 0 && prev !== i) { const d = Math.hypot(NP[i][0] - NP[prev][0], NP[i][1] - NP[prev][1]); adj[i].push([prev, d]); adj[prev].push([i, d]); } prev = i; }
+  let prev = -1; const w = WID[r.k] || 4;
+  for (const [x, z] of r.p) { const i = nid(x, z); if (prev >= 0 && prev !== i) { const d = Math.hypot(NP[i][0] - NP[prev][0], NP[i][1] - NP[prev][1]); adj[i].push([prev, d, w]); adj[prev].push([i, d, w]); } prev = i; }
 }
+// いちばん大きくつながった道のまとまりだけを使う（駅前広場の切れた通路などに吸い付かないように）
+const mainNet = (() => { const comp = new Int32Array(NP.length).fill(-1); let best = -1, bestN = 0, c = 0;
+  for (let i = 0; i < NP.length; i++) { if (comp[i] >= 0 || !adj[i].length) continue; let n = 0; const st = [i]; comp[i] = c;
+    while (st.length) { const u = st.pop(); n++; for (const e of adj[u]) if (comp[e[0]] < 0) { comp[e[0]] = c; st.push(e[0]); } }
+    if (n > bestN) { bestN = n; best = c; } c++; }
+  return i => comp[i] === best; })();
 const ngrid = new Map(); NP.forEach(([x, z], i) => { const k = gkey(Math.floor(x / 60), Math.floor(z / 60)); (ngrid.get(k) || ngrid.set(k, []).get(k)).push(i); });
 function nearNode(x, z) {
   let best = -1, bd = 1e9; const a0 = Math.floor(x / 60), b0 = Math.floor(z / 60);
-  for (let r = 1; r <= 4 && best < 0; r++) for (let a = a0 - r; a <= a0 + r; a++) for (let b = b0 - r; b <= b0 + r; b++) {
-    for (const i of ngrid.get(gkey(a, b)) || []) { const d = Math.hypot(NP[i][0] - x, NP[i][1] - z); if (d < bd && adj[i].length) { bd = d; best = i; } }
+  for (let r = 1; r <= 8 && best < 0; r++) for (let a = a0 - r; a <= a0 + r; a++) for (let b = b0 - r; b <= b0 + r; b++) {
+    for (const i of ngrid.get(gkey(a, b)) || []) { const d = Math.hypot(NP[i][0] - x, NP[i][1] - z); if (d < bd && adj[i].length && mainNet(i)) { bd = d; best = i; } }
   }
   return best;
 }
 function route(x, z, tx, tz) {
   const s = nearNode(x, z), t = nearNode(tx, tz); if (s < 0 || t < 0) return [[x, z], [tx, tz]];
-  const dist = new Float64Array(NP.length).fill(Infinity), prev = new Int32Array(NP.length).fill(-1); dist[s] = 0;
+  const dist = new Float64Array(NP.length).fill(Infinity), prev = new Int32Array(NP.length).fill(-1), prevW = new Float32Array(NP.length); dist[s] = 0;
   const heap = [[Math.hypot(NP[s][0] - tx, NP[s][1] - tz), s]];
   const push = (e) => { heap.push(e); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
   const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { let l = 2 * i + 1, r = l + 1, m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
   let guard = 0;
   while (heap.length && guard++ < 400000) {
     const [, u] = pop(); if (u === t) break;
-    for (const [v, w] of adj[u]) { const nd = dist[u] + w; if (nd < dist[v]) { dist[v] = nd; prev[v] = u; push([nd + Math.hypot(NP[v][0] - tx, NP[v][1] - tz), v]); } }
+    for (const [v, w, rw] of adj[u]) { const nd = dist[u] + w; if (nd < dist[v]) { dist[v] = nd; prev[v] = u; prevW[v] = rw; push([nd + Math.hypot(NP[v][0] - tx, NP[v][1] - tz), v]); } }
   }
   if (prev[t] < 0 && s !== t) return [[x, z], [tx, tz]];
-  const path = []; for (let v = t; v >= 0; v = prev[v]) { path.push(NP[v]); if (v === s) break; }
-  path.reverse(); return [[x, z], ...path, [tx, tz]];
+  const path = [], ws = []; for (let v = t; v >= 0; v = prev[v]) { path.push(NP[v]); ws.push(prevW[v]); if (v === s) break; }
+  path.reverse(); ws.reverse(); ws.shift();   // ws[k] = path[k]→path[k+1] の道幅
+  return [[x, z], ...walkSide(path, ws), [tx, tz]];
+}
+// 歩道（歩道のない道は道の端）を歩くように、道の右側へずらす
+const sideOff = w => w >= 7.4 ? w / 2 + 1.1 : Math.max(0.9, w / 2 - 0.6);
+function walkSide(p, ws) {
+  if (p.length < 2) return p;
+  const seg = []; let lastSide = 1;
+  for (let k = 0; k < p.length - 1; k++) {
+    let dx = p[k + 1][0] - p[k][0], dz = p[k + 1][1] - p[k][1]; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L; const w = ws[k] || 4, o = sideOff(w);
+    let sd = lastSide;
+    if (w >= 7.4) { // 中央分離帯や反対車線に出ないよう、車道でない側を選ぶ
+      const mx = (p[k][0] + p[k + 1][0]) / 2, mz = (p[k][1] + p[k + 1][1]) / 2;
+      const bad = side => onRoad(mx - dz * o * side, mz + dx * o * side, -0.2) || blocked(mx - dz * o * side, mz + dx * o * side, 0.5);
+      const r = bad(1), l = bad(-1); sd = r && !l ? -1 : l && !r ? 1 : lastSide;
+    }
+    lastSide = sd; seg.push({ dx, dz, nx: -dz * o * sd, nz: dx * o * sd, o });
+  }
+  const out = [[p[0][0] + seg[0].nx, p[0][1] + seg[0].nz]];
+  for (let k = 1; k < p.length - 1; k++) {
+    const a = seg[k - 1], b = seg[k], P1 = [p[k][0] + a.nx, p[k][1] + a.nz], P2 = [p[k][0] + b.nx, p[k][1] + b.nz];
+    const cr = a.dx * b.dz - a.dz * b.dx;
+    if (Math.abs(cr) < 0.25) { out.push(Math.abs(cr) < 0.05 ? P1 : [(P1[0] + P2[0]) / 2, (P1[1] + P2[1]) / 2]); continue; }
+    // 2本のずらした線の交点（交差点の角）
+    const t = ((P2[0] - P1[0]) * b.dz - (P2[1] - P1[1]) * b.dx) / cr, X = [P1[0] + a.dx * t, P1[1] + a.dz * t];
+    if (Math.hypot(X[0] - p[k][0], X[1] - p[k][1]) < Math.max(a.o, b.o) * 2.2) out.push(X); else out.push(P1, P2);
+  }
+  const L = seg[seg.length - 1]; out.push([p[p.length - 1][0] + L.nx, p[p.length - 1][1] + L.nz]);
+  return out;
 }
 // 地面に描く案内の帯
 const pathMat = new THREE.ShaderMaterial({
@@ -792,7 +848,7 @@ function updatePeds(dt, t) {
     const off = r.w >= 7.4 ? r.w / 2 + 1.4 + (c.side > 0 ? .5 : 0) : r.w / 2 - 0.5;
     const x = a.x + (b.x - a.x) * tt + dz * off * c.side, z = a.z + (b.z - a.z) * tt - dx * off * c.side;
     c.x = x; c.z = z; const bob = Math.abs(Math.sin(t * 6 * c.v + c.ph)) * 0.04;
-    _M.compose(_P.set(x, Hg(x, z) + bob, z), _Q.setFromEuler(_E.set(0, Math.atan2(dx, dz), 0)), _S); m1.setMatrixAt(i, _M); m2.setMatrixAt(i, _M);
+    _M.compose(_P.set(x, Hg(x, z) + bob + (r.w >= 7.4 ? 0.17 : 0), z), _Q.setFromEuler(_E.set(0, Math.atan2(dx, dz), 0)), _S); m1.setMatrixAt(i, _M); m2.setMatrixAt(i, _M);
   });
   m1.instanceMatrix.needsUpdate = true; m2.instanceMatrix.needsUpdate = true;
 }
@@ -1008,5 +1064,5 @@ setTarget(0);
 yaw = start.yaw ?? Math.atan2(-(spots[0].x - px), -(spots[0].z - pz));
 const startWalk = () => { audioInit(); $('#loading').classList.add('done'); setTimeout(() => $('#loading')?.remove(), 900); };
 if (window.__ldReady) window.__ldReady(startWalk); else startWalk();
-window.__walk = { renderer, camera, scene, Hg, get pos() { return [px, pz, yaw]; }, spots, blocked, H, setTarget, openPanel, counts: meta.counts, bld: bld.length };
+window.__walk = { renderer, camera, scene, Hg, route, onRoad, roadsD, nearNode, adj, NP, get pos() { return [px, pz, yaw]; }, spots, blocked, H, setTarget, openPanel, counts: meta.counts, bld: bld.length };
 frame();
